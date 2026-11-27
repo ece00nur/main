@@ -2,210 +2,739 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<title>Efe'nin Doğum Günü</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efe'nin Doğum Günü 🐾</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Great+Vibes&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --pink: #ff6b9d;
-    --purple: #a66bff;
-    --yellow: #ffd93d;
-    --blue: #4ecdc4;
+    --maroon: #9e1f35;
+    --maroon-dark: #7a1428;
+    --red: #b8233d;
+    --cream: #f7eee2;
+    --pink: #f3a9bb;
+    --pink-box: #d9667f;
+    --pink-ribbon: #b8435f;
+    --ink: #3a1f1f;
   }
   * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
   body {
-    margin: 0;
     min-height: 100vh;
-    background: linear-gradient(135deg, #2b1055, #7597de);
-    font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+    background-color: #fff6f6;
+    background-image:
+      linear-gradient(90deg, rgba(184, 35, 61, .55) 50%, transparent 50%),
+      linear-gradient(rgba(184, 35, 61, .55) 50%, transparent 50%);
+    background-size: 30px 30px;
+    font-family: 'Fredoka', 'Comic Sans MS', sans-serif;
+    color: var(--maroon);
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
+    padding: 18px 12px;
     overflow-x: hidden;
-    color: white;
-    text-align: center;
-    padding: 20px;
-    position: relative;
-  }
-
-  .balloon {
-    position: fixed;
-    bottom: -150px;
-    font-size: 50px;
-    animation: rise linear infinite;
-    opacity: 0.9;
-    z-index: 0;
-    pointer-events: none;
-  }
-  @keyframes rise {
-    0% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-60vh) rotate(10deg); }
-    100% { transform: translateY(-120vh) rotate(-10deg); }
   }
 
   .card {
-    background: rgba(255,255,255,0.08);
-    border: 3px dashed var(--yellow);
-    border-radius: 30px;
-    padding: 40px 30px;
-    max-width: 600px;
-    backdrop-filter: blur(6px);
-    box-shadow: 0 0 40px rgba(255,255,255,0.15);
-    z-index: 1;
-    animation: pop 0.6s ease-out;
+    position: relative;
+    width: min(100%, 800px);
+    min-height: min(86vh, 560px);
+    background: var(--cream);
+    background-image: radial-gradient(circle at 12% 18%, #fff 0, transparent 40%),
+                      radial-gradient(circle at 90% 90%, #f9e1dc 0, transparent 45%);
+    border-radius: 38px 46px 36px 50px / 46px 36px 50px 38px;
+    box-shadow: 0 0 0 6px var(--cream), 0 0 0 9px var(--maroon), 0 18px 40px rgba(60, 10, 20, .35);
+    padding: 26px 22px 30px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
-  @keyframes pop {
-    from { transform: scale(0.7); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
-  }
-
-  h1 {
-    font-size: 2.6em;
-    margin: 0 0 10px;
-    background: linear-gradient(90deg, var(--pink), var(--yellow), var(--blue));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: wiggle 2s ease-in-out infinite;
-  }
-  @keyframes wiggle {
-    0%, 100% { transform: rotate(-2deg); }
-    50% { transform: rotate(2deg); }
-  }
-
-  .cake {
-    font-size: 4em;
-    animation: bounce 1.2s infinite;
-  }
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
-  }
-
-  p.msg {
-    font-size: 1.15em;
-    line-height: 1.6;
-    margin: 20px 0;
-  }
-
-  .joke {
-    background: rgba(0,0,0,0.25);
-    border-radius: 16px;
-    padding: 15px;
-    margin: 20px 0;
-    font-style: italic;
-    display: none;
-  }
-  .joke.show { display: block; animation: pop 0.4s ease-out; }
-
-  button {
-    background: var(--pink);
-    border: none;
-    color: white;
-    font-size: 1.1em;
-    font-weight: bold;
-    padding: 14px 28px;
-    border-radius: 50px;
-    cursor: pointer;
-    margin: 8px;
-    box-shadow: 0 6px 0 #c23d73;
-    transition: transform 0.1s;
-  }
-  button:active { transform: translateY(6px); box-shadow: none; }
-  button:hover { background: var(--purple); box-shadow: 0 6px 0 #6b3fb8; }
-
-  .confetti {
-    position: fixed;
-    top: -20px;
-    width: 10px;
-    height: 10px;
-    z-index: 2;
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 2px solid rgba(158, 31, 53, .28);
+    border-radius: 30px 38px 28px 42px / 38px 28px 42px 30px;
     pointer-events: none;
-    animation: fall linear forwards;
-  }
-  @keyframes fall {
-    to { transform: translateY(110vh) rotate(720deg); opacity: 0.3; }
   }
 
-  footer {
-    margin-top: 20px;
-    opacity: 0.7;
-    font-size: 0.9em;
-    z-index: 1;
+  .doodle { position: absolute; pointer-events: none; color: var(--maroon); opacity: .55; font-size: 22px; }
+
+  .scene { display: none; flex-direction: column; align-items: center; text-align: center; position: relative; z-index: 1; width: 100%; }
+  .scene.active { display: flex; animation: sceneIn .6s cubic-bezier(.2, 1.3, .4, 1); }
+  @keyframes sceneIn { from { opacity: 0; transform: translateY(26px) scale(.96); } to { opacity: 1; transform: none; } }
+
+  .arc-title { width: min(100%, 620px); height: auto; overflow: visible; margin-bottom: -6px; }
+  .arc-title text { font-family: 'Fredoka', sans-serif; font-weight: 700; fill: var(--maroon); }
+
+  h2.sub { font-weight: 700; font-size: clamp(1.4rem, 5vw, 2rem); margin: 8px 0 14px; }
+
+  .pill {
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    color: #fff;
+    background: var(--maroon);
+    border: none;
+    border-radius: 999px;
+    padding: 6px 30px 8px;
+    cursor: pointer;
+    box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .2), 0 0 0 3px var(--cream), 0 0 0 5px var(--maroon);
+    transition: transform .2s;
+  }
+  .pill:hover { background: var(--maroon-dark); }
+  .pill:active { transform: scale(.95); }
+  .pill u { text-underline-offset: 4px; }
+
+  .yesno { display: flex; gap: 22px; justify-content: center; align-items: center; min-height: 70px; }
+  #noBtn { transition: left .25s, top .25s; z-index: 5; }
+  #noBtn.runaway { position: absolute; }
+  .no-msg { font-family: 'Caveat', cursive; font-size: 1.5rem; min-height: 1.8rem; margin-top: 6px; color: var(--red); }
+
+  .next {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 54px; height: 54px;
+    border: none; background: none; cursor: pointer;
+    color: var(--maroon);
+    font-size: 52px; font-weight: 700; line-height: 1;
+    font-family: 'Fredoka', sans-serif;
+    z-index: 4;
+    animation: nudge 1.2s ease-in-out infinite;
+  }
+  .next[hidden] { display: none; }
+  @keyframes nudge { 0%, 100% { transform: translateY(-50%) translateX(0); } 50% { transform: translateY(-50%) translateX(6px); } }
+
+  /* dancing cats */
+  .dancing-cats { width: 250px; max-width: 64vw; }
+  .dancing-cats svg { width: 100%; height: auto; overflow: visible; display: block; }
+  .cat-left { transform-origin: 140px 260px; animation: danceL 1s ease-in-out infinite; }
+  .cat-right { transform-origin: 260px 260px; animation: danceR 1s ease-in-out infinite; }
+  @keyframes danceL { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(6deg) translateY(-12px); } }
+  @keyframes danceR { 0%, 100% { transform: rotate(8deg) translateY(-12px); } 50% { transform: rotate(-6deg); } }
+  .dance-heart { transform-origin: 200px 60px; animation: heartbeat .9s ease-in-out infinite; }
+  @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25) translateY(-8px); } }
+
+  /* gifts */
+  .gifts { display: flex; gap: clamp(14px, 4vw, 40px); justify-content: center; flex-wrap: wrap; margin: 18px 0 8px; }
+  .gift {
+    position: relative;
+    width: 130px; height: 140px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    animation: giftShake 2.4s ease-in-out infinite;
+  }
+  .gift:nth-child(2) { animation-delay: .4s; }
+  .gift:nth-child(3) { animation-delay: .8s; }
+  @keyframes giftShake {
+    0%, 75%, 100% { transform: rotate(0); }
+    80% { transform: rotate(-6deg); } 85% { transform: rotate(6deg); } 90% { transform: rotate(-3deg); }
+  }
+  .gift .box {
+    position: absolute; bottom: 0; left: 8px; width: 114px; height: 92px;
+    background: linear-gradient(90deg, #e07b92, var(--pink-box) 60%, #c8566f);
+    border-radius: 6px;
+    box-shadow: inset 0 -8px 0 rgba(0,0,0,.08);
+  }
+  .gift .box::before {
+    content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 20px; margin-left: -10px; background: var(--pink-ribbon);
+  }
+  .gift .lid {
+    position: absolute; top: 22px; left: 0; width: 130px; height: 32px;
+    background: linear-gradient(90deg, #e98aa0, #dc6f88 60%, #c95c74);
+    border-radius: 6px;
+    box-shadow: 0 4px 0 rgba(0,0,0,.08);
+    transition: transform .7s cubic-bezier(.3, 1.6, .5, 1), opacity .7s;
+    z-index: 2;
+  }
+  .gift .lid::before {
+    content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 20px; margin-left: -10px; background: var(--pink-ribbon);
+  }
+  .gift .bow { position: absolute; left: 50%; top: -24px; }
+  .gift .bow::before, .gift .bow::after {
+    content: ""; position: absolute; top: 0; width: 36px; height: 26px;
+    background: var(--pink-ribbon);
+    border: 5px solid #d0657f;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  }
+  .gift .bow::before { right: 0; transform: rotate(-22deg); transform-origin: right bottom; }
+  .gift .bow::after { left: 0; transform: rotate(22deg); transform-origin: left bottom; }
+  .gift.opened { animation: none; }
+  .gift.opened .lid { transform: translate(-30px, -120px) rotate(-35deg); opacity: 0; }
+  .gift.opened .box::after {
+    content: "✓"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 44px; font-weight: 700; text-shadow: 0 2px 0 rgba(0,0,0,.2);
+  }
+  .click-hint {
+    font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 2.2rem;
+    color: var(--maroon); align-self: flex-start; margin-left: 6%;
+    animation: blink 1.2s steps(2) infinite;
+  }
+  @keyframes blink { 50% { opacity: .35; } }
+
+  /* modal */
+  .modal {
+    position: fixed; inset: 0; z-index: 20;
+    background: rgba(60, 10, 20, .55);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal.show { display: flex; }
+  .modal-card {
+    background: var(--cream);
+    border-radius: 26px;
+    box-shadow: 0 0 0 5px var(--cream), 0 0 0 8px var(--maroon);
+    padding: 22px 20px 20px;
+    width: min(100%, 420px);
+    text-align: center;
+    animation: sceneIn .5s cubic-bezier(.2, 1.4, .4, 1);
+  }
+  .modal-card svg { width: 100%; height: auto; display: block; }
+  .modal-card p { font-size: 1.15rem; color: var(--ink); margin: 12px 0 16px; line-height: 1.45; }
+  .modal-card h3 { margin: 0 0 8px; font-size: 1.5rem; }
+  .coupon {
+    border: 3px dashed var(--maroon); border-radius: 16px; padding: 16px 12px; background: #fff;
+    font-size: 1.1rem; color: var(--ink);
+  }
+  .coupon b { display: block; font-size: 1.6rem; color: var(--maroon); margin-bottom: 4px; }
+
+  /* cake */
+  .cake-row { display: flex; align-items: flex-end; justify-content: center; gap: 10px; width: 100%; position: relative; }
+  .cake { position: relative; width: 280px; height: 270px; margin-top: 4px; flex-shrink: 0; }
+  .cake .tier1 {
+    position: absolute; bottom: 0; left: 0; width: 280px; height: 100px;
+    background: #e3a993; border-radius: 14px 14px 20px 20px;
+    box-shadow: inset 0 -10px 0 rgba(0,0,0,.08);
+  }
+  .cake .tier2 {
+    position: absolute; bottom: 92px; left: 40px; width: 200px; height: 92px;
+    background: #f0c3ad; border-radius: 14px 14px 10px 10px;
+  }
+  .cake .drip {
+    position: absolute; left: 0; right: 0; top: 0; height: 34px;
+    background: #fff4ea;
+    border-radius: 14px 14px 0 0;
+    -webkit-mask: radial-gradient(circle at 12px 34px, transparent 10px, #000 11px) 0 0 / 24px 100% repeat-x;
+            mask: radial-gradient(circle at 12px 34px, transparent 10px, #000 11px) 0 0 / 24px 100% repeat-x;
+  }
+  .cake .wave {
+    position: absolute; left: 10px; right: 10px; bottom: 26px; height: 14px;
+    background: radial-gradient(circle at 10px 0, transparent 7px, var(--maroon) 8px, var(--maroon) 10px, transparent 11px) 0 0 / 20px 14px repeat-x;
+    opacity: .7;
+  }
+  .cake .ear { position: absolute; top: -30px; border-left: 22px solid transparent; border-right: 22px solid transparent; border-bottom: 36px solid #f0c3ad; pointer-events: none; }
+  .cake .ear.l { left: 6px; } .cake .ear.r { right: 6px; }
+  .cake .ear::after { content: ""; position: absolute; left: -10px; top: 12px; border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 18px solid var(--pink); }
+  .cake .face { position: absolute; left: 0; right: 0; top: 44px; height: 40px; }
+  .cake .eye { position: absolute; top: 0; width: 18px; height: 10px; border: 3.5px solid var(--ink); border-top: none; border-radius: 0 0 18px 18px; }
+  .cake .eye.l { left: 58px; } .cake .eye.r { right: 58px; }
+  .cake .blush { position: absolute; top: 14px; width: 20px; height: 11px; border-radius: 50%; background: var(--pink); }
+  .cake .blush.l { left: 36px; } .cake .blush.r { right: 36px; }
+  .cake .mouth { position: absolute; top: 4px; left: 50%; transform: translateX(-50%); font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1; }
+  .candles { position: absolute; bottom: 180px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 2; }
+  .candle {
+    position: relative; width: 14px; height: 58px;
+    background: linear-gradient(90deg, #c9324d, var(--red) 50%, #8e1830);
+    border-radius: 4px 4px 2px 2px; cursor: pointer;
+  }
+  .candle:nth-child(odd) { height: 66px; }
+  .candle::before { content: ""; position: absolute; top: -8px; left: 50%; width: 2px; height: 8px; margin-left: -1px; background: var(--ink); }
+  .candle::after { content: ""; position: absolute; inset: -30px -10px 0; }
+  .flame {
+    position: absolute; left: 50%; top: -34px; width: 16px; height: 26px; margin-left: -8px;
+    background: radial-gradient(ellipse at 50% 70%, #fffbd6 0 25%, #ffd34d 45%, #ff8a3d 80%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: flicker .25s ease-in-out infinite alternate;
+    transform-origin: 50% 100%;
+    box-shadow: 0 0 20px 8px rgba(255, 200, 80, .45);
+  }
+  @keyframes flicker { from { transform: rotate(-4deg); } to { transform: rotate(4deg) scaleY(1.12); } }
+  .candle.out .flame { display: none; }
+  .smoke { position: absolute; left: 50%; top: -30px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #c9bdb4; animation: smoke 1.2s ease-out forwards; }
+  @keyframes smoke { to { transform: translateY(-60px) scale(2.4); opacity: 0; } }
+  .candle-hint { font-family: 'Caveat', cursive; font-size: 1.5rem; margin: 8px 0 0; color: var(--red); }
+  .love-text { position: absolute; left: 4%; top: 30%; font-family: 'Great Vibes', cursive; font-size: 2.2rem; line-height: .9; transform: rotate(-12deg); color: var(--maroon); }
+
+  .click-heart {
+    position: absolute; right: 4%; top: 12%;
+    width: 64px; height: 58px; cursor: pointer; border: none; background: none; padding: 0;
+    animation: heartbeat 1.1s ease-in-out infinite; z-index: 3;
+  }
+  .click-heart svg { width: 100%; height: 100%; display: block; }
+  .balloons { position: absolute; right: 8%; bottom: 8%; width: 90px; animation: floaty 3s ease-in-out infinite; }
+  @keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-12px) rotate(3deg); } }
+  .heart-pop {
+    position: absolute; right: 2%; top: 26%; z-index: 6;
+    background: #fff; border: 3px solid var(--maroon); border-radius: 18px;
+    padding: 8px 14px; font-family: 'Caveat', cursive; font-size: 1.4rem; color: var(--maroon);
+    display: none; max-width: 200px;
+  }
+  .heart-pop.show { display: block; animation: sceneIn .4s ease-out; }
+
+  /* final */
+  .final { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; align-items: center; width: 100%; padding: 0 30px 0 10px; text-align: left; }
+  .final .hb-small { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: clamp(1.6rem, 5vw, 2.4rem); letter-spacing: 2px; margin: 0; line-height: 1; }
+  .final .hb-script { font-family: 'Great Vibes', cursive; font-size: clamp(3.8rem, 14vw, 6rem); line-height: .9; margin: 0 0 6px; color: var(--maroon); }
+  .final p { color: var(--maroon); font-size: 1.05rem; line-height: 1.45; margin: 6px 0 12px; }
+  .ribbon {
+    display: inline-block; position: relative;
+    background: var(--maroon); color: #fff;
+    font-family: 'Great Vibes', cursive; font-size: 2.2rem; line-height: 1;
+    padding: 6px 40px 8px;
+    clip-path: polygon(0 0, 100% 0, 92% 50%, 100% 100%, 0 100%, 8% 50%);
+  }
+  .photo-wrap { position: relative; justify-self: center; }
+  .polaroid {
+    background: var(--maroon);
+    padding: 12px 12px 34px;
+    border-radius: 4px;
+    transform: rotate(4deg);
+    box-shadow: 10px 12px 0 rgba(158, 31, 53, .25);
+    width: min(240px, 60vw);
+    position: relative;
+  }
+  .polaroid .photo { background: linear-gradient(160deg, #fde6ec, #fff3dc); overflow: hidden; }
+  .polaroid img { width: 100%; display: block; mix-blend-mode: multiply; }
+  .polaroid .caption { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; color: #fff; font-family: 'Caveat', cursive; font-size: 1.35rem; }
+  .paperclip { position: absolute; top: -26px; right: 22px; width: 26px; z-index: 2; transform: rotate(8deg); }
+  .final-cats { position: absolute; right: 0; bottom: -100px; width: 150px; z-index: 3; }
+  .final-cats .dancing-cats { width: 100%; max-width: none; }
+  .small-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .small-btns .pill { font-size: 1.05rem; padding: 5px 18px 7px; }
+  .joke { display: none; background: #fff; border: 2px dashed var(--maroon); border-radius: 14px; padding: 8px 12px; margin-top: 10px; color: var(--ink); font-size: 1rem; }
+  .joke.show { display: block; animation: sceneIn .4s ease-out; }
+
+  .confetti { position: fixed; top: -24px; z-index: 30; pointer-events: none; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+  @media (max-width: 640px) {
+    .card { padding: 22px 12px 26px; }
+    .final { grid-template-columns: 1fr; text-align: center; padding: 0 8px; }
+    .final .small-btns { justify-content: center; }
+    .final-cats { position: relative; right: auto; bottom: auto; margin: -10px auto 0; width: 160px; }
+    .love-text { display: none; }
+    .balloons { width: 56px; left: 4%; top: 6%; right: auto; bottom: auto; }
+    .click-heart { right: 3%; top: 4%; width: 54px; height: 48px; }
+    .heart-pop { top: 16%; }
+    .next { right: 0; top: auto; bottom: 6px; transform: none; animation-name: nudgeMobile; }
+    @keyframes nudgeMobile { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+    .click-hint { font-size: 1.7rem; align-self: center; margin-left: 0; }
+    .gift { transform: scale(.85); }
   }
 </style>
 </head>
 <body>
 
-<h1>🎉 İYİ Kİ DOĞDUN EFE! 🎉</h1>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="halftone" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.2" fill="#3b2a20"/></pattern>
+    <pattern id="halftoneFine" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.1" fill="#3b2a20"/></pattern>
+    <pattern id="polkaGreen" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#ff4fb0"/><circle cx="9" cy="9" r="4.5" fill="#3fc79a"/></pattern>
+    <pattern id="starsYellow" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#4a63e0"/><path d="M11 4l2 4.5 5 .5-3.8 3.3 1.2 4.9L11 14.6 6.6 17.2l1.2-4.9L4 9l5-.5z" fill="#ffd23f"/></pattern>
+    <symbol id="htCat" viewBox="0 0 200 200">
+      <path d="M40 72 L52 12 L92 48 Q100 46 108 48 L148 12 L160 72 Q176 104 164 140 Q148 186 100 188 Q52 186 36 140 Q24 104 40 72 Z" fill="#f2d4b0" stroke="#f2d4b0" stroke-width="18" stroke-linejoin="round"/>
+      <path d="M40 72 L52 12 L92 48 Q100 46 108 48 L148 12 L160 72 Q176 104 164 140 Q148 186 100 188 Q52 186 36 140 Q24 104 40 72 Z" fill="url(#halftoneFine)"/>
+      <path d="M52 30 L60 70 L84 52 Z M148 30 L140 70 L116 52 Z" fill="url(#halftone)"/>
+      <path d="M100 120 Q70 140 72 168 Q100 186 128 168 Q130 140 100 120 Z" fill="#f2d4b0" opacity=".75"/>
+      <ellipse cx="72" cy="108" rx="13" ry="15" fill="#3b2a20"/><ellipse cx="128" cy="108" rx="13" ry="15" fill="#3b2a20"/>
+      <circle cx="76" cy="103" r="4" fill="#fff"/><circle cx="132" cy="103" r="4" fill="#fff"/>
+      <path d="M92 136 L108 136 L100 146 Z" fill="#3b2a20"/>
+      <path d="M100 146 q-6 10 -16 6 M100 146 q6 10 16 6" stroke="#3b2a20" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="hatPink" viewBox="0 0 100 110">
+      <path d="M50 10 L92 100 L8 100 Z" fill="#f2d4b0" stroke="#f2d4b0" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M50 10 L92 100 L8 100 Z" fill="url(#polkaGreen)"/><circle cx="50" cy="10" r="9" fill="#ffd23f" stroke="#f2d4b0" stroke-width="3"/>
+    </symbol>
+    <symbol id="hatBlue" viewBox="0 0 100 110">
+      <path d="M50 10 L92 100 L8 100 Z" fill="#f2d4b0" stroke="#f2d4b0" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M50 10 L92 100 L8 100 Z" fill="url(#starsYellow)"/><circle cx="50" cy="10" r="9" fill="#ff6fa8" stroke="#f2d4b0" stroke-width="3"/>
+    </symbol>
+    <symbol id="heartShape" viewBox="0 0 64 58">
+      <path d="M32 56C14 42 2 32 2 18 2 8 10 2 18 2c6 0 11 3 14 8 3-5 8-8 14-8 8 0 16 6 16 16 0 14-12 24-30 38z" fill="#f7b6c6" stroke="#9e1f35" stroke-width="3"/>
+    </symbol>
+  </defs>
+</svg>
 
-<div class="card">
-  <div class="cake">🎂🥳🎈</div>
-  <p class="msg">
-    Bugün takvimde kırmızıyla yazan, pastanede kuyruğun uzadığı,
-    mum üreticilerinin bayram ettiği gün: senin doğum günün!<br><br>
-    Bir yaş daha büyüdün Efe, tebrikler — artık resmi olarak
-    "daha deneyimli ama hâlâ aynı tatlı delilik" kategorisine terfi ettin. 😄
-  </p>
+<template id="dancingCatsTpl">
+  <svg viewBox="0 30 400 260" xmlns="http://www.w3.org/2000/svg">
+    <path class="dance-heart" d="M200 55c-10-18-40-14-40 6 0 16 22 28 40 42 18-14 40-26 40-42 0-20-30-24-40-6z" fill="#f08aa6"/>
+    <g class="cat-left">
+      <ellipse cx="110" cy="255" rx="24" ry="22" fill="#b9b9c2" stroke="#2a2a2a" stroke-width="4"/>
+      <ellipse cx="140" cy="200" rx="58" ry="42" fill="#b9b9c2" stroke="#2a2a2a" stroke-width="4"/>
+      <path d="M92 172 Q82 118 126 146" fill="#b9b9c2" stroke="#2a2a2a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M188 172 Q198 118 154 146" fill="#b9b9c2" stroke="#2a2a2a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M128 168 L128 186 M140 166 L140 186 M152 168 L152 186" stroke="#7d7d86" stroke-width="5" stroke-linecap="round"/>
+      <path d="M102 222 Q140 246 178 222 Q172 240 140 241 Q108 240 102 222 Z" fill="#f6f4f1"/>
+      <path d="M112 206 q6 6 12 0 M156 206 q6 6 12 0" stroke="#2a2a2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="106" cy="220" rx="9" ry="6" fill="#ffadc6"/><ellipse cx="174" cy="220" rx="9" ry="6" fill="#ffadc6"/>
+      <path d="M134 216 q6 6 12 0" stroke="#2a2a2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M72 204 L100 208 M72 216 L100 216 M208 204 L180 208 M208 216 L180 216" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M104 156 L132 92 L170 150 Q136 138 104 156 Z" fill="#7fb4ff" stroke="#2a2a2a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76 l5 10 11 1 -8 7 3 11 -11 -6 -10 6 3 -11 -8 -7 11 -1 z" fill="#ffe27a" stroke="#2a2a2a" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+    <g class="cat-right">
+      <ellipse cx="290" cy="255" rx="24" ry="22" fill="#d8bfae" stroke="#2a2a2a" stroke-width="4"/>
+      <ellipse cx="260" cy="200" rx="58" ry="42" fill="#d8bfae" stroke="#2a2a2a" stroke-width="4"/>
+      <path d="M212 172 Q202 118 246 146" fill="#d8bfae" stroke="#2a2a2a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M308 172 Q318 118 274 146" fill="#d8bfae" stroke="#2a2a2a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M248 168 L248 186 M260 166 L260 186 M272 168 L272 186" stroke="#a88672" stroke-width="5" stroke-linecap="round"/>
+      <path d="M222 222 Q260 246 298 222 Q292 240 260 241 Q228 240 222 222 Z" fill="#fbf7f2"/>
+      <path d="M232 206 q6 6 12 0 M276 206 q6 6 12 0" stroke="#2a2a2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="226" cy="220" rx="9" ry="6" fill="#ffadc6"/><ellipse cx="294" cy="220" rx="9" ry="6" fill="#ffadc6"/>
+      <path d="M254 216 q6 6 12 0" stroke="#2a2a2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M192 204 L220 208 M192 216 L220 216 M328 204 L300 208 M328 216 L300 216" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M230 150 L268 92 L296 156 Q264 138 230 150 Z" fill="#ff9ec8" stroke="#2a2a2a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M268 76 l5 10 11 1 -8 7 3 11 -11 -6 -10 6 3 -11 -8 -7 11 -1 z" fill="#ffe27a" stroke="#2a2a2a" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+  </svg>
+</template>
 
-  <div class="joke" id="joke">😂 Yüklüyor...</div>
+<template id="gift-0">
+  <h3>Kedilerden bir öpücük!</h3>
+  <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+    <rect width="400" height="260" rx="18" fill="#fde4ec"/>
+    <g fill="#f28cab">
+      <path d="M60 70c-4-8-16-6-16 3 0 7 9 12 16 18 7-6 16-11 16-18 0-9-12-11-16-3z"/>
+      <path d="M190 40c-3-6-12-5-12 2 0 5 7 9 12 13 5-4 12-8 12-13 0-7-9-8-12-2z"/>
+      <path d="M352 200c-4-8-16-6-16 3 0 7 9 12 16 18 7-6 16-11 16-18 0-9-12-11-16-3z"/>
+      <path d="M90 130c-3-6-12-5-12 2 0 5 7 9 12 13 5-4 12-8 12-13 0-7-9-8-12-2z"/>
+    </g>
+    <text x="300" y="70" font-family="Fredoka, sans-serif" font-weight="700" font-size="40" fill="#f28cab" stroke="#fff" stroke-width="6" paint-order="stroke" transform="rotate(14 300 60)">MWA!</text>
+    <path d="M70 250 Q40 220 60 190 Q50 170 70 160 Q60 150 80 140" fill="none" stroke="#1d1d1d" stroke-width="22" stroke-linecap="round"/>
+    <path d="M100 260 Q90 170 120 140 L110 80 L150 110 Q175 100 200 110 L232 78 L230 140 Q260 175 250 260 Z" fill="#1d1d1d"/>
+    <path d="M140 150 q8 7 16 0 M190 148 q8 7 16 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="136" cy="168" rx="10" ry="6" fill="#f7a1b7"/>
+    <ellipse cx="210" cy="166" rx="10" ry="6" fill="#f7a1b7"/>
+    <path d="M166 166 q7 6 14 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M222 260 Q214 180 236 150 L232 96 L268 124 Q292 116 312 126 L344 98 L338 156 Q360 190 352 260 Z" fill="#fff" stroke="#1d1d1d" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M240 106 L244 134 L260 124 Z M336 112 L330 140 L316 130 Z" fill="#f7a1b7"/>
+    <path d="M262 168 q8 -7 16 0 M300 166 q8 -7 16 0" stroke="#1d1d1d" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="248" cy="178" rx="10" ry="6" fill="#f7a1b7"/>
+    <ellipse cx="326" cy="178" rx="10" ry="6" fill="#f7a1b7"/>
+    <path d="M284 178 q6 6 12 0" stroke="#1d1d1d" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M346 176 L374 170 M346 186 L374 188" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <p>Mahalledeki bütün kediler sırayla öpmek için kuyruğa girdi. Şu an sıra 47. kedide. 😽</p>
+</template>
 
-  <button onclick="tellJoke()">Bana bir şaka anlat 🎁</button>
-  <button onclick="confettiBomb()">KONFETİ PATLAT 🎊</button>
+<template id="gift-1">
+  <h3>Kedi partisine davetlisin!</h3>
+  <svg viewBox="0 -30 420 230" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="-30" width="420" height="230" rx="18" fill="#fff8e6"/>
+    <g fill="#e05b9a"><text x="20" y="10" font-size="22">★</text><text x="380" y="30" font-size="18">★</text><text x="200" y="190" font-size="16" fill="#3fc79a">★</text><text x="60" y="180" font-size="20" fill="#4a63e0">★</text></g>
+    <use href="#htCat" x="10" y="60" width="120" height="120"/><use href="#hatBlue" x="45" y="22" width="50" height="56"/>
+    <use href="#htCat" x="130" y="20" width="160" height="160"/><use href="#hatPink" x="175" y="-28" width="70" height="76"/>
+    <use href="#htCat" x="290" y="60" width="120" height="120"/><use href="#hatBlue" x="325" y="22" width="50" height="56"/>
+  </svg>
+  <p>Dress code: bıyık zorunlu, kuyruk tercihen. Partide pasta var ama ilk dilim Efe'nin, gerisi kedilerin. 🎉</p>
+</template>
 
-  <p class="msg" style="margin-top:25px;">
-    Umarım bu yaşın sana sağlık, kahkaha, bol pasta ve
-    az ödev (ya da hiç) getirir. Nice yıllara koca adam! 🥂
-  </p>
+<template id="gift-2">
+  <h3>Özel kupon 🎟️</h3>
+  <div class="coupon">
+    <b>1 ADET KEDİ HAKKI</b>
+    Bu kuponla bugün her soruya sadece <b style="display:inline;font-size:inherit">"miyav"</b> diye cevap verme, 17 saat uyuma ve masadan bir şey düşürüp hiç pişman olmama hakkı kazandın.<br><br>
+    <small>Son kullanma tarihi: asla 🐾</small>
+  </div>
+  <p>Kuponu kaybedersen kediler yenisini basar. Ama önce bir kestirmeleri lazım.</p>
+</template>
+
+<div class="card" id="card">
+  <span class="doodle" style="left:24px; top:22px;">✦</span>
+  <span class="doodle" style="right:30px; bottom:26px;">✦</span>
+  <span class="doodle" style="right:60px; top:36px; font-size:16px;">♡</span>
+
+  <section class="scene active" id="s-ask">
+    <svg class="arc-title" viewBox="0 0 640 150" aria-label="Senin için bir şey hazırladım">
+      <path id="arc1" d="M40 140 Q320 -20 600 140" fill="none"/>
+      <text font-size="46"><textPath href="#arc1" startOffset="50%" text-anchor="middle">Senin için bir şey hazırladım</textPath></text>
+    </svg>
+    <div class="dancing-cats"></div>
+    <h2 class="sub">Görmek ister misin?</h2>
+    <div class="yesno">
+      <button class="pill" id="yesBtn"><u>EVET</u></button>
+      <button class="pill" id="noBtn"><u>HAYIR</u></button>
+    </div>
+    <div class="no-msg" id="noMsg"></div>
+  </section>
+
+  <section class="scene" id="s-gifts">
+    <svg class="arc-title" viewBox="0 0 640 140" aria-label="Her hediyede senin için bir şey var">
+      <path id="arc2" d="M30 130 Q320 -10 610 130" fill="none"/>
+      <text font-size="34"><textPath href="#arc2" startOffset="50%" text-anchor="middle">Her hediyede senin için bir şey var..</textPath></text>
+    </svg>
+    <div class="gifts">
+      <div class="gift" data-gift="0" role="button" aria-label="1. hediye"><div class="lid"><div class="bow"></div></div><div class="box"></div></div>
+      <div class="gift" data-gift="1" role="button" aria-label="2. hediye"><div class="lid"><div class="bow"></div></div><div class="box"></div></div>
+      <div class="gift" data-gift="2" role="button" aria-label="3. hediye"><div class="lid"><div class="bow"></div></div><div class="box"></div></div>
+    </div>
+    <div class="click-hint">TIKLA</div>
+    <button class="next" id="toCake" aria-label="İleri">›</button>
+  </section>
+
+  <section class="scene" id="s-cake">
+    <svg class="arc-title" viewBox="0 0 640 140" aria-label="Dilek tut">
+      <path id="arc3" d="M120 130 Q320 0 520 130" fill="none"/>
+      <text font-size="64" letter-spacing="3"><textPath href="#arc3" startOffset="50%" text-anchor="middle">DİLEK TUT</textPath></text>
+    </svg>
+    <div class="love-text">iyi ki<br>&nbsp;&nbsp;varsın</div>
+    <button class="click-heart" id="heartBtn" aria-label="Tıkla beni">
+      <svg viewBox="0 0 64 58"><use href="#heartShape"/><text x="32" y="26" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="10" fill="#9e1f35">TIKLA</text><text x="32" y="37" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="10" fill="#9e1f35">BENİ</text></svg>
+    </button>
+    <div class="heart-pop" id="heartPop"></div>
+    <div class="cake-row">
+      <div class="cake">
+        <div class="candles">
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+        </div>
+        <div class="tier2">
+          <div class="ear l"></div><div class="ear r"></div>
+          <div class="drip"></div>
+          <div class="face">
+            <div class="eye l"></div><div class="eye r"></div>
+            <div class="blush l"></div><div class="blush r"></div>
+            <div class="mouth">ω</div>
+          </div>
+        </div>
+        <div class="tier1"><div class="drip"></div><div class="wave"></div></div>
+      </div>
+    </div>
+    <svg class="balloons" viewBox="0 0 90 150" aria-hidden="true">
+      <path d="M40 70 Q44 110 48 150 M62 66 Q54 110 48 150" stroke="#9e1f35" stroke-width="1.5" fill="none"/>
+      <path d="M40 72C20 58 8 48 8 34 8 24 15 18 23 18c7 0 13 4 17 10 4-6 10-10 17-10 8 0 15 6 15 16 0 14-12 24-32 38z" fill="#8fd0f0" stroke="#9e1f35" stroke-width="2"/>
+      <path d="M62 68C46 56 36 48 36 36c0-8 6-14 13-14 6 0 10 3 13 8 3-5 7-8 13-8 7 0 13 6 13 14 0 12-10 20-26 32z" fill="#f28cab" stroke="#9e1f35" stroke-width="2"/>
+    </svg>
+    <p class="candle-hint" id="candleHint">Dilek tut ve mumlara dokunarak üfle 🕯️ (5 mum kaldı)</p>
+    <button class="next" id="toFinal" aria-label="İleri" hidden>›</button>
+  </section>
+
+  <section class="scene" id="s-final">
+    <div class="final">
+      <div>
+        <p class="hb-small">İYİ Kİ</p>
+        <p class="hb-script">Doğdun</p>
+        <p>Yeni yaşın kedi mırıltısı kadar huzurlu, kedi uykusu kadar uzun ve kedi maması kadar lezzetli geçsin. Kedi bilimine göre her doğum günü 7 kedi yılı eder, yani sen artık resmen bir efsanesin! 😼</p>
+        <div class="ribbon">Efe</div>
+        <div class="small-btns" style="margin-top:14px;">
+          <button class="pill" id="jokeBtn">Kedi şakası 😹</button>
+          <button class="pill" id="againBtn">Tekrar kutla 🎉</button>
+        </div>
+        <div class="joke" id="joke"></div>
+      </div>
+      <div class="photo-wrap">
+        <svg class="paperclip" viewBox="0 0 26 70" aria-hidden="true"><path d="M8 60V14a6 6 0 0 1 12 0v40a9 9 0 0 1-18 0V20" fill="none" stroke="#8a8a8a" stroke-width="3" stroke-linecap="round"/></svg>
+        <div class="polaroid">
+          <div class="photo"><img src="efe.jpg" alt="Elinde pasta ve lale buketi tutan turuncu yavru kedi"></div>
+          <div class="caption">Efe (temsili) 🎂</div>
+        </div>
+      </div>
+    </div>
+    <div class="final-cats"><div class="dancing-cats"></div></div>
+  </section>
 </div>
 
-<footer>— seni çok seven bir arkadaşın tarafından 💛</footer>
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <div id="modalBody"></div>
+    <button class="pill" id="modalClose">Kapat</button>
+  </div>
+</div>
 
 <script>
-  const jokes = [
-    "Efe'ye yaş sorulmaz, pasta mumlarına yangın söndürme tüpü hazırlanır. 🧯",
-    "Bilgisayarlar neden doğum günü kutlar? Çünkü onlar da bir yıl daha 'cache' biriktirdi, Efe gibi! 💾",
-    "Doktor Efe'ye dedi ki: 'Bol su iç.' Efe: 'Pasta da su içeriyor sayılır mı?' 🎂💧",
-    "Efe'nin yaşını hesaplamak matematik değil, mucizedir. 🧮✨",
-    "Mumları üflemek Efe için kardiyo sayılır, resmen spor yaptı bugün. 🏃‍♂️💨"
-  ];
-  function tellJoke(){
-    const j = document.getElementById('joke');
-    j.textContent = jokes[Math.floor(Math.random()*jokes.length)];
-    j.classList.remove('show');
-    requestAnimationFrame(()=> j.classList.add('show'));
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => document.querySelectorAll(s);
+
+  $$('.dancing-cats').forEach(el => el.appendChild($('#dancingCatsTpl').content.cloneNode(true)));
+
+  function show(id) {
+    $$('.scene').forEach(s => s.classList.remove('active'));
+    $(id).classList.add('active');
   }
 
-  function confettiBomb(){
-    const colors = ['#ff6b9d','#a66bff','#ffd93d','#4ecdc4','#ff914d'];
-    for(let i=0;i<60;i++){
+  function confetti(n = 80) {
+    const colors = ['#9e1f35', '#f3a9bb', '#ffffff', '#ffd34d', '#d9667f', '#8fd0f0'];
+    const emojis = ['🐾', '🐱', '♡', '✦'];
+    for (let i = 0; i < n; i++) {
       const c = document.createElement('div');
       c.className = 'confetti';
-      c.style.left = Math.random()*100 + 'vw';
-      c.style.background = colors[Math.floor(Math.random()*colors.length)];
-      c.style.width = c.style.height = (6+Math.random()*8)+'px';
-      c.style.borderRadius = Math.random()>0.5 ? '50%' : '2px';
-      c.style.animationDuration = (2+Math.random()*2)+'s';
+      if (Math.random() < 0.2) {
+        c.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        c.style.fontSize = (16 + Math.random() * 14) + 'px';
+        c.style.color = '#9e1f35';
+      } else {
+        const size = 7 + Math.random() * 8;
+        c.style.width = size + 'px';
+        c.style.height = (Math.random() < 0.5 ? size : size * 0.45) + 'px';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.borderRadius = Math.random() < 0.4 ? '50%' : '2px';
+      }
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.animationDuration = (2.4 + Math.random() * 2.2) + 's';
+      c.style.animationDelay = (Math.random() * 0.6) + 's';
       document.body.appendChild(c);
-      setTimeout(()=>c.remove(), 4500);
+      setTimeout(() => c.remove(), 5500);
     }
   }
 
-  // floating balloons in background
-  const balloonEmojis = ['🎈','🎈','🎈','🎉'];
-  for(let i=0;i<10;i++){
-    const b = document.createElement('div');
-    b.className = 'balloon';
-    b.textContent = balloonEmojis[Math.floor(Math.random()*balloonEmojis.length)];
-    b.style.left = Math.random()*100 + 'vw';
-    b.style.animationDuration = (8+Math.random()*10)+'s';
-    b.style.animationDelay = (Math.random()*8)+'s';
-    b.style.fontSize = (30+Math.random()*30)+'px';
-    document.body.appendChild(b);
+  let audioCtx;
+  function ctx() {
+    try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+    return audioCtx;
+  }
+  function playBirthdaySong() {
+    const ac = ctx(); if (!ac) return;
+    const N = { G4: 392, A4: 440, B4: 493.9, C5: 523.3, D5: 587.3, E5: 659.3, F5: 698.5, G5: 784 };
+    const song = [
+      ['G4', .75], ['G4', .25], ['A4', 1], ['G4', 1], ['C5', 1], ['B4', 2],
+      ['G4', .75], ['G4', .25], ['A4', 1], ['G4', 1], ['D5', 1], ['C5', 2],
+      ['G4', .75], ['G4', .25], ['G5', 1], ['E5', 1], ['C5', 1], ['B4', 1], ['A4', 2],
+      ['F5', .75], ['F5', .25], ['E5', 1], ['C5', 1], ['D5', 1], ['C5', 2.5]
+    ];
+    const beat = 0.38;
+    let t = ac.currentTime + 0.1;
+    song.forEach(([note, len]) => {
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = N[note];
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.22, t + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + len * beat * 0.95);
+      osc.connect(gain).connect(ac.destination);
+      osc.start(t);
+      osc.stop(t + len * beat);
+      t += len * beat;
+    });
+  }
+  function meow() {
+    const ac = ctx(); if (!ac) return;
+    const t = ac.currentTime;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    const filter = ac.createBiquadFilter();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(700, t);
+    osc.frequency.exponentialRampToValueAtTime(1100, t + 0.12);
+    osc.frequency.exponentialRampToValueAtTime(500, t + 0.45);
+    filter.type = 'lowpass';
+    filter.frequency.value = 1800;
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.12, t + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+    osc.connect(filter).connect(gain).connect(ac.destination);
+    osc.start(t);
+    osc.stop(t + 0.55);
   }
 
-  // auto confetti greeting
-  window.addEventListener('load', confettiBomb);
-</script>
+  // 1) Evet / Hayır
+  const noTexts = ['Emin misin? 🥺', 'Kediler ağlıyor... 😿', 'Bak bıyıkları titriyor', 'Bu buton seni sevmiyor', 'EVET\'e bas artık!', 'Kaçamazsın 😼'];
+  let noCount = 0;
+  const noBtn = $('#noBtn');
+  const yesBtn = $('#yesBtn');
+  function runAway(e) {
+    if (e) e.preventDefault();
+    const card = $('#card').getBoundingClientRect();
+    const b = noBtn.getBoundingClientRect();
+    noBtn.classList.add('runaway');
+    const maxX = card.width - b.width - 30;
+    const maxY = card.height - b.height - 30;
+    noBtn.style.left = (20 + Math.random() * maxX) + 'px';
+    noBtn.style.top = (20 + Math.random() * maxY) + 'px';
+    $('#noMsg').textContent = noTexts[noCount % noTexts.length];
+    noCount++;
+    yesBtn.style.transform = `scale(${Math.min(1 + noCount * 0.12, 1.8)})`;
+    meow();
+  }
+  noBtn.addEventListener('mouseenter', runAway);
+  noBtn.addEventListener('touchstart', runAway, { passive: false });
+  noBtn.addEventListener('click', runAway);
 
+  yesBtn.addEventListener('click', () => {
+    noBtn.classList.remove('runaway');
+    noBtn.style.left = noBtn.style.top = '';
+    confetti(60);
+    meow();
+    show('#s-gifts');
+  });
+
+  // 2) Hediyeler
+  const modal = $('#modal');
+  $$('.gift').forEach(g => {
+    g.addEventListener('click', () => {
+      g.classList.add('opened');
+      meow();
+      confetti(30);
+      setTimeout(() => {
+        $('#modalBody').innerHTML = '';
+        $('#modalBody').appendChild($('#gift-' + g.dataset.gift).content.cloneNode(true));
+        modal.classList.add('show');
+      }, 450);
+    });
+  });
+  $('#modalClose').addEventListener('click', () => modal.classList.remove('show'));
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('show'); });
+  $('#toCake').addEventListener('click', () => show('#s-cake'));
+
+  // 3) Pasta
+  const heartMsgs = ['İyi ki varsın Efe! 💗', 'Kediler onayladı: dünyanın en iyi Efe\'si sensin.', 'Mırr mırr = "seni seviyoruz" (kedi dilinde)', 'Bir dahaki doğum gününde de buradayız 🐾'];
+  let heartIdx = 0;
+  $('#heartBtn').addEventListener('click', () => {
+    const p = $('#heartPop');
+    p.textContent = heartMsgs[heartIdx++ % heartMsgs.length];
+    p.classList.remove('show'); void p.offsetWidth; p.classList.add('show');
+    confetti(25);
+  });
+
+  let lit = $$('.candle').length;
+  $$('.candle').forEach(candle => {
+    candle.addEventListener('click', () => {
+      if (candle.classList.contains('out')) return;
+      candle.classList.add('out');
+      const puff = document.createElement('div');
+      puff.className = 'smoke';
+      candle.appendChild(puff);
+      setTimeout(() => puff.remove(), 1300);
+      lit--;
+      if (lit > 0) {
+        $('#candleHint').textContent = `Üflemeye devam! (${lit} mum kaldı)`;
+      } else {
+        $('#candleHint').textContent = 'Dileğin kedilere iletildi! 🎉';
+        $('#toFinal').hidden = false;
+        confetti(100);
+        playBirthdaySong();
+      }
+    });
+  });
+  $('#toFinal').addEventListener('click', () => { show('#s-final'); confetti(120); });
+
+  // 4) Final
+  const jokes = [
+    'Kediler 9 canlıdır, Efe\'nin ise 9 dilim pastası var. Hangisi daha şanslı, tartışılır. 🍰',
+    'Efe\'ye yaşı sorulunca kediler bile "miyav" deyip konuyu değiştiriyor. 🙊',
+    'Bir kedi günde 16 saat uyur. Efe\'ye bugün özel izin: 17 saat. Doğum günü bonusu! 😴',
+    'Yeni yaşında boş bir kutu görünce içine oturmak istersen panik yapma, sadece kedileşiyorsun. 📦',
+    'Kedi yaşıyla hesaplarsak Efe şu an yaklaşık 150 yaşında. Ama hiç göstermiyor! 🐱',
+    'Kediler masadan bardak düşürür, Efe de bugün diyetini düşürecek. Pasta serbest! 🎂'
+  ];
+  let lastJoke = -1;
+  $('#jokeBtn').addEventListener('click', () => {
+    let i;
+    do { i = Math.floor(Math.random() * jokes.length); } while (i === lastJoke);
+    lastJoke = i;
+    const j = $('#joke');
+    j.textContent = jokes[i];
+    j.classList.remove('show'); void j.offsetWidth; j.classList.add('show');
+    meow();
+  });
+  $('#againBtn').addEventListener('click', () => { confetti(120); playBirthdaySong(); });
+</script>
 </body>
 </html>
