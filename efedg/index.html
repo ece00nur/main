@@ -197,11 +197,7 @@
   .modal-card p { font-size: 1.15rem; color: var(--ink); margin: 12px 0 16px; line-height: 1.45; }
   .modal-card h3 { margin: 0 0 12px; font-size: 1.6rem; }
   .modal-card svg + .pill, .modal-card div + .pill { margin-top: 16px; }
-  .coupon {
-    border: 3px dashed var(--maroon); border-radius: 16px; padding: 16px 12px; background: #fff;
-    font-size: 1.1rem; color: var(--ink);
-  }
-  .coupon b { display: block; font-size: 1.6rem; color: var(--maroon); margin-bottom: 4px; }
+  .gift-photo { width: 100%; display: block; border-radius: 18px; background: #fff; }
 
   /* cake */
   .cake-row { display: flex; align-items: flex-end; justify-content: center; gap: 10px; width: 100%; position: relative; }
@@ -342,28 +338,6 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <pattern id="halftone" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.2" fill="#3b2a20"/></pattern>
-    <pattern id="halftoneFine" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.1" fill="#3b2a20"/></pattern>
-    <pattern id="polkaGreen" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#ff4fb0"/><circle cx="9" cy="9" r="4.5" fill="#3fc79a"/></pattern>
-    <pattern id="starsYellow" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#4a63e0"/><path d="M11 4l2 4.5 5 .5-3.8 3.3 1.2 4.9L11 14.6 6.6 17.2l1.2-4.9L4 9l5-.5z" fill="#ffd23f"/></pattern>
-    <symbol id="htCat" viewBox="0 0 200 200">
-      <path d="M40 72 L52 12 L92 48 Q100 46 108 48 L148 12 L160 72 Q176 104 164 140 Q148 186 100 188 Q52 186 36 140 Q24 104 40 72 Z" fill="#f2d4b0" stroke="#f2d4b0" stroke-width="18" stroke-linejoin="round"/>
-      <path d="M40 72 L52 12 L92 48 Q100 46 108 48 L148 12 L160 72 Q176 104 164 140 Q148 186 100 188 Q52 186 36 140 Q24 104 40 72 Z" fill="url(#halftoneFine)"/>
-      <path d="M52 30 L60 70 L84 52 Z M148 30 L140 70 L116 52 Z" fill="url(#halftone)"/>
-      <path d="M100 120 Q70 140 72 168 Q100 186 128 168 Q130 140 100 120 Z" fill="#f2d4b0" opacity=".75"/>
-      <ellipse cx="72" cy="108" rx="13" ry="15" fill="#3b2a20"/><ellipse cx="128" cy="108" rx="13" ry="15" fill="#3b2a20"/>
-      <circle cx="76" cy="103" r="4" fill="#fff"/><circle cx="132" cy="103" r="4" fill="#fff"/>
-      <path d="M92 136 L108 136 L100 146 Z" fill="#3b2a20"/>
-      <path d="M100 146 q-6 10 -16 6 M100 146 q6 10 16 6" stroke="#3b2a20" stroke-width="3" fill="none" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="hatPink" viewBox="0 0 100 110">
-      <path d="M50 10 L92 100 L8 100 Z" fill="#f2d4b0" stroke="#f2d4b0" stroke-width="10" stroke-linejoin="round"/>
-      <path d="M50 10 L92 100 L8 100 Z" fill="url(#polkaGreen)"/><circle cx="50" cy="10" r="9" fill="#ffd23f" stroke="#f2d4b0" stroke-width="3"/>
-    </symbol>
-    <symbol id="hatBlue" viewBox="0 0 100 110">
-      <path d="M50 10 L92 100 L8 100 Z" fill="#f2d4b0" stroke="#f2d4b0" stroke-width="10" stroke-linejoin="round"/>
-      <path d="M50 10 L92 100 L8 100 Z" fill="url(#starsYellow)"/><circle cx="50" cy="10" r="9" fill="#ff6fa8" stroke="#f2d4b0" stroke-width="3"/>
-    </symbol>
     <symbol id="heartShape" viewBox="0 0 64 58">
       <path d="M32 56C14 42 2 32 2 18 2 8 10 2 18 2c6 0 11 3 14 8 3-5 8-8 14-8 8 0 16 6 16 16 0 14-12 24-30 38z" fill="#f7b6c6" stroke="#9e1f35" stroke-width="3"/>
     </symbol>
@@ -405,52 +379,15 @@
 </template>
 
 <template id="gift-0">
-  <h3>SANA BİR SÜRÜ ÖPÜCÜK</h3>
-  <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
-    <rect width="400" height="260" rx="18" fill="#fde4ec"/>
-    <g fill="#f28cab">
-      <path d="M60 70c-4-8-16-6-16 3 0 7 9 12 16 18 7-6 16-11 16-18 0-9-12-11-16-3z"/>
-      <path d="M190 40c-3-6-12-5-12 2 0 5 7 9 12 13 5-4 12-8 12-13 0-7-9-8-12-2z"/>
-      <path d="M352 200c-4-8-16-6-16 3 0 7 9 12 16 18 7-6 16-11 16-18 0-9-12-11-16-3z"/>
-      <path d="M90 130c-3-6-12-5-12 2 0 5 7 9 12 13 5-4 12-8 12-13 0-7-9-8-12-2z"/>
-    </g>
-    <text x="270" y="64" font-family="Fredoka, sans-serif" font-weight="700" font-size="40" fill="#f28cab" stroke="#fff" stroke-width="6" paint-order="stroke" transform="rotate(14 300 60)">MWA!</text>
-    <path d="M70 250 Q40 220 60 190 Q50 170 70 160 Q60 150 80 140" fill="none" stroke="#1d1d1d" stroke-width="22" stroke-linecap="round"/>
-    <path d="M100 260 Q90 170 120 140 L110 80 L150 110 Q175 100 200 110 L232 78 L230 140 Q260 175 250 260 Z" fill="#1d1d1d"/>
-    <path d="M140 150 q8 7 16 0 M190 148 q8 7 16 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <ellipse cx="136" cy="168" rx="10" ry="6" fill="#f7a1b7"/>
-    <ellipse cx="210" cy="166" rx="10" ry="6" fill="#f7a1b7"/>
-    <path d="M166 166 q7 6 14 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <path d="M222 260 Q214 180 236 150 L232 96 L268 124 Q292 116 312 126 L344 98 L338 156 Q360 190 352 260 Z" fill="#fff" stroke="#1d1d1d" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M240 106 L244 134 L260 124 Z M336 112 L330 140 L316 130 Z" fill="#f7a1b7"/>
-    <path d="M262 168 q8 -7 16 0 M300 166 q8 -7 16 0" stroke="#1d1d1d" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <ellipse cx="248" cy="178" rx="10" ry="6" fill="#f7a1b7"/>
-    <ellipse cx="326" cy="178" rx="10" ry="6" fill="#f7a1b7"/>
-    <path d="M284 178 q6 6 12 0" stroke="#1d1d1d" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <path d="M346 176 L374 170 M346 186 L374 188" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
-  </svg>
+  <img class="gift-photo" src="hediye1.jpg" alt="Fiyonk kostümlü yavru kedi">
 </template>
 
 <template id="gift-1">
-  <h3>Kedi partisine davetlisin!</h3>
-  <svg viewBox="0 -30 420 230" xmlns="http://www.w3.org/2000/svg">
-    <rect x="0" y="-30" width="420" height="230" rx="18" fill="#fff8e6"/>
-    <g fill="#e05b9a"><text x="20" y="10" font-size="22">★</text><text x="380" y="30" font-size="18">★</text><text x="200" y="190" font-size="16" fill="#3fc79a">★</text><text x="60" y="180" font-size="20" fill="#4a63e0">★</text></g>
-    <use href="#htCat" x="10" y="60" width="120" height="120"/><use href="#hatBlue" x="45" y="22" width="50" height="56"/>
-    <use href="#htCat" x="130" y="20" width="160" height="160"/><use href="#hatPink" x="175" y="-28" width="70" height="76"/>
-    <use href="#htCat" x="290" y="60" width="120" height="120"/><use href="#hatBlue" x="325" y="22" width="50" height="56"/>
-  </svg>
-  <p>Dress code: bıyık zorunlu, kuyruk tercihen. Partide pasta var ama ilk dilim Efe'nin, gerisi kedilerin. 🎉</p>
+  <img class="gift-photo" src="hediye2.jpg" alt="Doğum günü pastasının başında bekleyen beyaz kedi">
 </template>
 
 <template id="gift-2">
-  <h3>Özel kupon 🎟️</h3>
-  <div class="coupon">
-    <b>1 ADET KEDİ HAKKI</b>
-    Bu kuponla bugün her soruya sadece <b style="display:inline;font-size:inherit">"miyav"</b> diye cevap verme, 17 saat uyuma ve masadan bir şey düşürüp hiç pişman olmama hakkı kazandın.<br><br>
-    <small>Son kullanma tarihi: asla 🐾</small>
-  </div>
-  <p>Kuponu kaybedersen kediler yenisini basar. Ama önce bir kestirmeleri lazım.</p>
+  <img class="gift-photo" src="hediye3.jpg" alt="Parti şapkası takıp düdük öttüren tekir kedi">
 </template>
 
 <div class="card" id="card">
