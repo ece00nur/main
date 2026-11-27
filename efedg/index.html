@@ -195,7 +195,8 @@
   }
   .modal-card svg { width: 100%; height: auto; display: block; }
   .modal-card p { font-size: 1.15rem; color: var(--ink); margin: 12px 0 16px; line-height: 1.45; }
-  .modal-card h3 { margin: 0 0 8px; font-size: 1.5rem; }
+  .modal-card h3 { margin: 0 0 12px; font-size: 1.6rem; }
+  .modal-card svg + .pill, .modal-card div + .pill { margin-top: 16px; }
   .coupon {
     border: 3px dashed var(--maroon); border-radius: 16px; padding: 16px 12px; background: #fff;
     font-size: 1.1rem; color: var(--ink);
@@ -277,8 +278,18 @@
 
   /* final */
   .final { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; align-items: center; width: 100%; padding: 0 30px 0 10px; text-align: left; }
-  .final .hb-small { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: clamp(1.6rem, 5vw, 2.4rem); letter-spacing: 2px; margin: 0; line-height: 1; }
-  .final .hb-script { font-family: 'Great Vibes', cursive; font-size: clamp(3.8rem, 14vw, 6rem); line-height: .9; margin: 0 0 6px; color: var(--maroon); }
+  .final .hb-small { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: clamp(2.2rem, 7.5vw, 3.6rem); letter-spacing: 1px; margin: 0; line-height: 1; }
+  .final .hb-big {
+    font-family: 'Fredoka', sans-serif; font-weight: 700;
+    font-size: clamp(3.4rem, 14vw, 5.4rem); line-height: 1; letter-spacing: 1px; white-space: nowrap;
+    margin: 4px 0 16px; color: var(--maroon);
+    text-shadow: 4px 4px 0 #ffd34d, 8px 8px 0 rgba(158, 31, 53, .18);
+    animation: wiggle 1.6s ease-in-out infinite;
+    display: inline-block;
+  }
+  @keyframes wiggle { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+  .bolt { display: inline-block; text-shadow: none; animation: flash 1s steps(2) infinite; margin-left: 4px; }
+  @keyframes flash { 50% { opacity: .25; transform: scale(1.2) rotate(10deg); } }
   .final p { color: var(--maroon); font-size: 1.05rem; line-height: 1.45; margin: 6px 0 12px; }
   .ribbon {
     display: inline-block; position: relative;
@@ -301,7 +312,7 @@
   .polaroid img { width: 100%; display: block; mix-blend-mode: multiply; }
   .polaroid .caption { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; color: #fff; font-family: 'Caveat', cursive; font-size: 1.35rem; }
   .paperclip { position: absolute; top: -26px; right: 22px; width: 26px; z-index: 2; transform: rotate(8deg); }
-  .final-cats { position: absolute; right: 0; bottom: -100px; width: 150px; z-index: 3; }
+  .final-cats { position: absolute; right: 0; bottom: -60px; width: 150px; z-index: 3; }
   .final-cats .dancing-cats { width: 100%; max-width: none; }
   .small-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
   .small-btns .pill { font-size: 1.05rem; padding: 5px 18px 7px; }
@@ -394,7 +405,7 @@
 </template>
 
 <template id="gift-0">
-  <h3>Kedilerden bir öpücük!</h3>
+  <h3>SANA BİR SÜRÜ ÖPÜCÜK</h3>
   <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
     <rect width="400" height="260" rx="18" fill="#fde4ec"/>
     <g fill="#f28cab">
@@ -403,7 +414,7 @@
       <path d="M352 200c-4-8-16-6-16 3 0 7 9 12 16 18 7-6 16-11 16-18 0-9-12-11-16-3z"/>
       <path d="M90 130c-3-6-12-5-12 2 0 5 7 9 12 13 5-4 12-8 12-13 0-7-9-8-12-2z"/>
     </g>
-    <text x="300" y="70" font-family="Fredoka, sans-serif" font-weight="700" font-size="40" fill="#f28cab" stroke="#fff" stroke-width="6" paint-order="stroke" transform="rotate(14 300 60)">MWA!</text>
+    <text x="270" y="64" font-family="Fredoka, sans-serif" font-weight="700" font-size="40" fill="#f28cab" stroke="#fff" stroke-width="6" paint-order="stroke" transform="rotate(14 300 60)">MWA!</text>
     <path d="M70 250 Q40 220 60 190 Q50 170 70 160 Q60 150 80 140" fill="none" stroke="#1d1d1d" stroke-width="22" stroke-linecap="round"/>
     <path d="M100 260 Q90 170 120 140 L110 80 L150 110 Q175 100 200 110 L232 78 L230 140 Q260 175 250 260 Z" fill="#1d1d1d"/>
     <path d="M140 150 q8 7 16 0 M190 148 q8 7 16 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
@@ -418,7 +429,6 @@
     <path d="M284 178 q6 6 12 0" stroke="#1d1d1d" stroke-width="3" fill="none" stroke-linecap="round"/>
     <path d="M346 176 L374 170 M346 186 L374 188" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
   </svg>
-  <p>Mahalledeki bütün kediler sırayla öpmek için kuyruğa girdi. Şu an sıra 47. kedide. 😽</p>
 </template>
 
 <template id="gift-1">
@@ -519,21 +529,17 @@
   <section class="scene" id="s-final">
     <div class="final">
       <div>
-        <p class="hb-small">İYİ Kİ</p>
-        <p class="hb-script">Doğdun</p>
-        <p>Yeni yaşın kedi mırıltısı kadar huzurlu, kedi uykusu kadar uzun ve kedi maması kadar lezzetli geçsin. Kedi bilimine göre her doğum günü 7 kedi yılı eder, yani sen artık resmen bir efsanesin! 😼</p>
+        <p class="hb-small">İYİ Kİ DOĞDUN</p>
+        <p class="hb-big">ŞİMŞEK<span class="bolt">⚡</span></p>
         <div class="ribbon">Efe</div>
-        <div class="small-btns" style="margin-top:14px;">
-          <button class="pill" id="jokeBtn">Kedi şakası 😹</button>
+        <div class="small-btns" style="margin-top:18px;">
           <button class="pill" id="againBtn">Tekrar kutla 🎉</button>
         </div>
-        <div class="joke" id="joke"></div>
       </div>
       <div class="photo-wrap">
         <svg class="paperclip" viewBox="0 0 26 70" aria-hidden="true"><path d="M8 60V14a6 6 0 0 1 12 0v40a9 9 0 0 1-18 0V20" fill="none" stroke="#8a8a8a" stroke-width="3" stroke-linecap="round"/></svg>
         <div class="polaroid">
           <div class="photo"><img src="efe.jpg" alt="Elinde pasta ve lale buketi tutan turuncu yavru kedi"></div>
-          <div class="caption">Efe (temsili) 🎂</div>
         </div>
       </div>
     </div>
@@ -716,24 +722,6 @@
   $('#toFinal').addEventListener('click', () => { show('#s-final'); confetti(120); });
 
   // 4) Final
-  const jokes = [
-    'Kediler 9 canlıdır, Efe\'nin ise 9 dilim pastası var. Hangisi daha şanslı, tartışılır. 🍰',
-    'Efe\'ye yaşı sorulunca kediler bile "miyav" deyip konuyu değiştiriyor. 🙊',
-    'Bir kedi günde 16 saat uyur. Efe\'ye bugün özel izin: 17 saat. Doğum günü bonusu! 😴',
-    'Yeni yaşında boş bir kutu görünce içine oturmak istersen panik yapma, sadece kedileşiyorsun. 📦',
-    'Kedi yaşıyla hesaplarsak Efe şu an yaklaşık 150 yaşında. Ama hiç göstermiyor! 🐱',
-    'Kediler masadan bardak düşürür, Efe de bugün diyetini düşürecek. Pasta serbest! 🎂'
-  ];
-  let lastJoke = -1;
-  $('#jokeBtn').addEventListener('click', () => {
-    let i;
-    do { i = Math.floor(Math.random() * jokes.length); } while (i === lastJoke);
-    lastJoke = i;
-    const j = $('#joke');
-    j.textContent = jokes[i];
-    j.classList.remove('show'); void j.offsetWidth; j.classList.add('show');
-    meow();
-  });
   $('#againBtn').addEventListener('click', () => { confetti(120); playBirthdaySong(); });
 </script>
 </body>
