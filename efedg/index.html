@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Efe'nin Doğum Günü</title>
+<style>
+  :root {
+    --pink: #ff6b9d;
+    --purple: #a66bff;
+    --yellow: #ffd93d;
+    --blue: #4ecdc4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #2b1055, #7597de);
+    font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+  }
+
+  .balloon {
+    position: fixed;
+    bottom: -150px;
+    font-size: 50px;
+    animation: rise linear infinite;
+    opacity: 0.9;
+    z-index: 0;
+    pointer-events: none;
+  }
+  @keyframes rise {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-60vh) rotate(10deg); }
+    100% { transform: translateY(-120vh) rotate(-10deg); }
+  }
+
+  .card {
+    background: rgba(255,255,255,0.08);
+    border: 3px dashed var(--yellow);
+    border-radius: 30px;
+    padding: 40px 30px;
+    max-width: 600px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 40px rgba(255,255,255,0.15);
+    z-index: 1;
+    animation: pop 0.6s ease-out;
+  }
+  @keyframes pop {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  h1 {
+    font-size: 2.6em;
+    margin: 0 0 10px;
+    background: linear-gradient(90deg, var(--pink), var(--yellow), var(--blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: wiggle 2s ease-in-out infinite;
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+
+  .cake {
+    font-size: 4em;
+    animation: bounce 1.2s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  p.msg {
+    font-size: 1.15em;
+    line-height: 1.6;
+    margin: 20px 0;
+  }
+
+  .joke {
+    background: rgba(0,0,0,0.25);
+    border-radius: 16px;
+    padding: 15px;
+    margin: 20px 0;
+    font-style: italic;
+    display: none;
+  }
+  .joke.show { display: block; animation: pop 0.4s ease-out; }
+
+  button {
+    background: var(--pink);
+    border: none;
+    color: white;
+    font-size: 1.1em;
+    font-weight: bold;
+    padding: 14px 28px;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 8px;
+    box-shadow: 0 6px 0 #c23d73;
+    transition: transform 0.1s;
+  }
+  button:active { transform: translateY(6px); box-shadow: none; }
+  button:hover { background: var(--purple); box-shadow: 0 6px 0 #6b3fb8; }
+
+  .confetti {
+    position: fixed;
+    top: -20px;
+    width: 10px;
+    height: 10px;
+    z-index: 2;
+    pointer-events: none;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0.3; }
+  }
+
+  footer {
+    margin-top: 20px;
+    opacity: 0.7;
+    font-size: 0.9em;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+<h1>🎉 İYİ Kİ DOĞDUN EFE! 🎉</h1>
+
+<div class="card">
+  <div class="cake">🎂🥳🎈</div>
+  <p class="msg">
+    Bugün takvimde kırmızıyla yazan, pastanede kuyruğun uzadığı,
+    mum üreticilerinin bayram ettiği gün: senin doğum günün!<br><br>
+    Bir yaş daha büyüdün Efe, tebrikler — artık resmi olarak
+    "daha deneyimli ama hâlâ aynı tatlı delilik" kategorisine terfi ettin. 😄
+  </p>
+
+  <div class="joke" id="joke">😂 Yüklüyor...</div>
+
+  <button onclick="tellJoke()">Bana bir şaka anlat 🎁</button>
+  <button onclick="confettiBomb()">KONFETİ PATLAT 🎊</button>
+
+  <p class="msg" style="margin-top:25px;">
+    Umarım bu yaşın sana sağlık, kahkaha, bol pasta ve
+    az ödev (ya da hiç) getirir. Nice yıllara koca adam! 🥂
+  </p>
+</div>
+
+<footer>— seni çok seven bir arkadaşın tarafından 💛</footer>
+
+<script>
+  const jokes = [
+    "Efe'ye yaş sorulmaz, pasta mumlarına yangın söndürme tüpü hazırlanır. 🧯",
+    "Bilgisayarlar neden doğum günü kutlar? Çünkü onlar da bir yıl daha 'cache' biriktirdi, Efe gibi! 💾",
+    "Doktor Efe'ye dedi ki: 'Bol su iç.' Efe: 'Pasta da su içeriyor sayılır mı?' 🎂💧",
+    "Efe'nin yaşını hesaplamak matematik değil, mucizedir. 🧮✨",
+    "Mumları üflemek Efe için kardiyo sayılır, resmen spor yaptı bugün. 🏃‍♂️💨"
+  ];
+  function tellJoke(){
+    const j = document.getElementById('joke');
+    j.textContent = jokes[Math.floor(Math.random()*jokes.length)];
+    j.classList.remove('show');
+    requestAnimationFrame(()=> j.classList.add('show'));
+  }
+
+  function confettiBomb(){
+    const colors = ['#ff6b9d','#a66bff','#ffd93d','#4ecdc4','#ff914d'];
+    for(let i=0;i<60;i++){
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random()*100 + 'vw';
+      c.style.background = colors[Math.floor(Math.random()*colors.length)];
+      c.style.width = c.style.height = (6+Math.random()*8)+'px';
+      c.style.borderRadius = Math.random()>0.5 ? '50%' : '2px';
+      c.style.animationDuration = (2+Math.random()*2)+'s';
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(), 4500);
+    }
+  }
+
+  // floating balloons in background
+  const balloonEmojis = ['🎈','🎈','🎈','🎉'];
+  for(let i=0;i<10;i++){
+    const b = document.createElement('div');
+    b.className = 'balloon';
+    b.textContent = balloonEmojis[Math.floor(Math.random()*balloonEmojis.length)];
+    b.style.left = Math.random()*100 + 'vw';
+    b.style.animationDuration = (8+Math.random()*10)+'s';
+    b.style.animationDelay = (Math.random()*8)+'s';
+    b.style.fontSize = (30+Math.random()*30)+'px';
+    document.body.appendChild(b);
+  }
+
+  // auto confetti greeting
+  window.addEventListener('load', confettiBomb);
+</script>
+
+</body>
+</html>
