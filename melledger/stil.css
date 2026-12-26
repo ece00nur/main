@@ -52,6 +52,14 @@ details { border-top: 1px solid var(--cizgi); padding: 6px 0; }
 summary { cursor: pointer; font-weight: 700; font-size: 18px; padding: 14px 0; }
 details p { padding: 0 0 16px; color: var(--soluk); max-width: 70ch; }
 
+.logo { margin-right: auto; }
+main > section.metin { max-width: 860px; gap: 16px; }
+.metin h2 { font-size: 24px; padding-top: 20px; }
+.metin ul { padding-left: 1.3em; }
+.metin code { overflow-wrap: anywhere; }
+.metin a { color: var(--mavi); font-weight: 700; }
+
+footer a { color: #FFF; }
 footer { background: var(--lacivert); color: #C9DBE0; }
 footer .ic { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 32px; padding-bottom: 32px; }
 
