@@ -1,0 +1,68 @@
+:root { --lacivert: #131B2B; --mavi: #2F4A63; --turkuaz: #5B91A3; --nane: #CFEAE0; --zemin: #F0F7F4; --cizgi: #D5E5E2; --soluk: #45586A; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--zemin); color: var(--lacivert); font: 500 17px/1.6 Manrope, "Segoe UI", sans-serif; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+h1 { font-size: clamp(34px, 4.4vw, 54px); line-height: 1.08; font-weight: 800; letter-spacing: -0.025em; text-wrap: balance; }
+h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
+h3 { font-size: 20px; font-weight: 800; }
+:focus-visible { outline: 3px solid var(--turkuaz); outline-offset: 3px; }
+.ic { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 48px); }
+main > section.ic { padding-top: clamp(48px, 7vw, 88px); padding-bottom: clamp(48px, 7vw, 88px); display: grid; gap: 32px; }
+
+.ust { background: var(--lacivert); color: #FFF; overflow: hidden; }
+.ust nav { display: flex; align-items: center; gap: 28px; padding: 26px 0; }
+.ust nav img { margin-right: auto; }
+.ust nav a { color: #C9DBE0; font-weight: 700; text-decoration: none; padding: 10px 0; }
+.ust nav a:hover { color: #FFF; text-decoration: underline; }
+.acilis { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding: clamp(28px, 5vw, 64px) 0 clamp(48px, 7vw, 96px); }
+.acilis > div { display: grid; gap: 22px; justify-items: start; }
+.acilis p { color: #C9DBE0; font-size: 18px; }
+.acilis .kucuk { font-size: 15px; }
+.ekran { width: 125%; max-width: none; border-radius: 22px; box-shadow: 0 0 0 1px var(--mavi), 0 30px 70px #0008; }
+.indir { display: inline-block; padding: 17px 34px; border-radius: 999px; background: var(--nane); color: var(--lacivert); font-weight: 800; font-size: 18px; text-decoration: none; }
+.indir[href]:hover { background: #FFF; }
+.indir[aria-disabled] { background: var(--mavi); color: #C9DBE0; cursor: not-allowed; }
+
+.isler { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; }
+.isler li { display: grid; gap: 6px; align-content: start; padding-top: 18px; border-top: 3px solid var(--mavi); }
+.isler p, .not, figcaption { color: var(--soluk); }
+.ikili { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; padding-top: 16px; }
+figure img { border-radius: 20px; border: 1px solid var(--cizgi); }
+figcaption { padding-top: 12px; font-weight: 700; font-size: 16px; }
+.not { font-size: 15px; }
+
+.koyu { background: var(--mavi); color: #FFF; }
+.kurulum { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 6vw, 88px); padding-top: clamp(48px, 7vw, 88px); padding-bottom: clamp(48px, 7vw, 88px); }
+.kurulum > div { display: grid; gap: 24px; align-content: start; }
+.kurulum ol { padding-left: 1.4em; display: grid; gap: 14px; }
+.kurulum li::marker { color: var(--nane); font-weight: 800; }
+.kurulum dl > div { padding: 13px 0; border-bottom: 1px solid var(--turkuaz); }
+.kurulum dt { color: var(--nane); font-size: 15px; }
+.kurulum dd { font-weight: 700; }
+
+.uyari { background: #FFF4DC; border-radius: 28px; padding: clamp(22px, 4vw, 44px); display: grid; gap: 14px; }
+.uyari p { max-width: 75ch; }
+pre { margin: 0; overflow-x: auto; background: var(--lacivert); color: #FFF; padding: 16px 20px; border-radius: 16px; font-size: 15px; }
+#ozet { overflow-wrap: anywhere; font-weight: 700; }
+#sorular { padding-top: 0; gap: 0; }
+#sorular h2 { padding-bottom: 20px; }
+details { border-top: 1px solid var(--cizgi); padding: 6px 0; }
+summary { cursor: pointer; font-weight: 700; font-size: 18px; padding: 14px 0; }
+details p { padding: 0 0 16px; color: var(--soluk); max-width: 70ch; }
+
+footer { background: var(--lacivert); color: #C9DBE0; }
+footer .ic { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 32px; padding-bottom: 32px; }
+
+@media (max-width: 860px) {
+  .acilis, .kurulum { grid-template-columns: minmax(0, 1fr); }
+  .ekran { width: 100%; border-radius: 14px; }
+  .isler { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .isler, .ikili { grid-template-columns: minmax(0, 1fr); }
+  .ust nav { gap: 16px; } .ust nav img { width: 140px; }
+  .indir { width: 100%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

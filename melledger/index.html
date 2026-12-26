@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MelLedger | Windows için ön muhasebe</title>
+  <meta name="description" content="Fatura, ödeme ve cari hesap takibi. Kayıtların kendi bilgisayarında kalır, sohbet botu internetsiz çalışır.">
+  <link rel="canonical" href="https://melina.com.tr/melledger/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://melina.com.tr/melledger/">
+  <meta property="og:title" content="MelLedger | Windows için ön muhasebe">
+  <meta property="og:description" content="Fatura, ödeme ve cari hesap takibi. Kayıtların kendi bilgisayarında kalır.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <header class="ust">
+    <div class="ic">
+      <nav aria-label="Sayfa"><img src="gorsel/logo-acik.svg" alt="MelLedger" width="192" height="40"><a href="#kurulum">Kurulum</a><a href="#sorular">Sorular</a></nav>
+      <div class="acilis">
+        <div>
+          <h1>Kim sana borçlu, sen kime borçlusun, tek bakışta gör</h1>
+          <p>MelLedger; faturalarını, ödemelerini ve firma hesaplarını Windows bilgisayarında tutar. Kayıtların internete yüklenmez.</p>
+          <a class="indir" id="indir" aria-disabled="true">Windows için indir</a>
+          <p class="kucuk" id="surum">Sürüm bilgisi yükleniyor</p>
+        </div>
+        <img class="ekran" src="gorsel/ana.webp" width="1360" height="860" alt="Ana sayfa: toplam alacak, toplam borç, aylık tahsilat grafiği ve vadesi geçen faturalar">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="ic">
+      <h2>Neler yapar?</h2>
+      <ul class="isler">
+        <li><h3>Cari hesap</h3><p>Fatura ve ödeme girdikçe firmanın bakiyesi kendiliğinden hesaplanır. Ekstreyi PDF veya Excel olarak al.</p></li>
+        <li><h3>Dekont okuma</h3><p>Dekontun fotoğrafını veya PDF'ini seç, bilgiler forma dolsun. Sen onaylamadan kayıt eklenmez.</p></li>
+        <li><h3>Sohbet botu</h3><p>"Örnek Yapı bize ne kadar borçlu?" diye sor. Bot kendi bilgisayarında, internetsiz çalışır.</p></li>
+        <li><h3>Excel'den aktarma</h3><p>Fatura listeni toplu yükle. Hatalı satırlar nedeniyle birlikte gösterilir, kaydedilmez.</p></li>
+        <li><h3>Birden çok işletme</h3><p>Her işletmenin defteri ayrı dosyada durur, kayıtlar birbirine karışmaz.</p></li>
+        <li><h3>Denetim kaydı</h3><p>Kim, neyi, ne zaman değiştirdi görebilirsin. Bu liste silinemez.</p></li>
+      </ul>
+      <div class="ikili">
+        <figure><img src="gorsel/ekstre.webp" width="1360" height="860" loading="lazy" alt="Örnek Yapı firmasının hesap ekstresi"><figcaption>Firma ekstresi ve güncel bakiye</figcaption></figure>
+        <figure><img src="gorsel/faturalar.webp" width="1360" height="860" loading="lazy" alt="Fatura listesi, vadesi geçen ve kısmen ödenen faturalar"><figcaption>Fatura listesi, kalan tutarlar ve vadeler</figcaption></figure>
+      </div>
+      <p class="not">Ekran görüntülerindeki firma ve tutarların tamamı uydurmadır.</p>
+    </section>
+
+    <section class="koyu" id="kurulum">
+      <div class="ic kurulum">
+        <div>
+          <h2>Kurulum</h2>
+          <ol>
+            <li><strong>Dosyayı indir.</strong> İnen dosyanın adı MelLedger-Kurulum.exe.</li>
+            <li><strong>Çift tıkla ve kur.</strong> Yönetici şifresi istemez.</li>
+            <li><strong>Hesabını oluştur.</strong> Hesap yalnızca o bilgisayarda durur. Verilen kurtarma kodunu sakla.</li>
+            <li><strong>İstersen botu indir.</strong> Sohbet botu sayfasında "İndir"e bas. Bir kez 1,3 GB iner, yarıda kalırsa kaldığı yerden sürer.</li>
+          </ol>
+        </div>
+        <div>
+          <h2>Gerekenler</h2>
+          <dl>
+            <div><dt>Windows</dt><dd>10 (1809 ve sonrası) veya 11, 64 bit</dd></div>
+            <div><dt>Boş alan</dt><dd>300 MB, botla birlikte 2,5 GB</dd></div>
+            <div><dt>Bellek</dt><dd>4 GB, bot için en az 6 GB</dd></div>
+            <div><dt>İnternet</dt><dd>Kurulum ve bot indirmesi için</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="ic">
+      <div class="uyari">
+        <h2>Windows uyarı gösterebilir</h2>
+        <p>Kurulum dosyası dijital olarak imzalı değil. Bu yüzden Windows "Bilgisayarınızı korudu" uyarısı gösterebilir. Bilgisayarında Akıllı Uygulama Denetimi (Smart App Control) açıksa Windows uygulamayı tamamen engeller ve MelLedger o bilgisayarda çalışmaz.</p>
+        <p>Dosyanın bozulmadan indiğini görmek için aşağıdaki özetle karşılaştırabilirsin. PowerShell'de çalıştır:</p>
+        <pre><code>Get-FileHash "$HOME\Downloads\MelLedger-Kurulum.exe"</code></pre>
+        <p>SHA-256: <code id="ozet">Dosya yayımlanınca burada görünecek</code></p>
+      </div>
+    </section>
+
+    <section class="ic" id="sorular">
+      <h2>Sık sorulanlar</h2>
+      <details><summary>Kayıtlarım nerede duruyor?</summary><p>Kendi bilgisayarında, kullanıcı klasöründeki MelLedger klasöründe. Bir sunucuya gönderilmez.</p></details>
+      <details><summary>Uygulamayı kaldırırsam kayıtlarım silinir mi?</summary><p>Hayır. Kaldırma yalnızca programı siler, kayıtlar klasörde kalır.</p></details>
+      <details><summary>Google ile giriş yapınca ne paylaşılıyor?</summary><p>Uygulama Google'dan yalnızca adını ve e-posta adresini alır. Faturaların ve ödemelerin Google'a gönderilmez. İstersen e-posta ve şifreyle de hesap açabilirsin.</p></details>
+      <details><summary>Bot olmadan kullanabilir miyim?</summary><p>Evet. Botu indirmesen de fatura, ödeme, dekont, rapor ve diğer bölümler çalışır.</p></details>
+      <details><summary>Bot yanlış kayıt ekler mi?</summary><p>Bot kendi başına kayıt ekleyemez. Hazırladığı kartı kontrol edip sen onaylarsın.</p></details>
+      <details><summary>Telefonla eşitleniyor mu?</summary><p>Hayır, kayıtlar yalnızca bu bilgisayarda tutulur.</p></details>
+      <details><summary>E-fatura gönderebilir miyim?</summary><p>Hayır. MelLedger resmî belge düzenlemez, hesaplarını takip etmeni sağlar.</p></details>
+    </section>
+  </main>
+  <footer><div class="ic"><img src="gorsel/logo-acik.svg" alt="MelLedger" width="144" height="30"><p>Üniversite ödevi olarak geliştirildi.</p></div></footer>
+  <script src="surum.js"></script>
+  <script src="sayfa.js"></script>
+</body>
+</html>
