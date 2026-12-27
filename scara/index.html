@@ -528,7 +528,7 @@ const A={
 };
 /* GenChat: rehberdeki herkesin sayfası olan küçük bir fotoğraf ağı. Kimse gerçek değil, her şey bu cihazda kalır. */
 const GK={
- kazuha:{h:'kaede.kazuha',b:'Rüzgâr nereye, ben oraya 🍁\nŞiir, yaprak, dango.',f:'12,4 B',g:88},
+ kazuha:{h:'kaede.kazuha',foto:'kisiler/kedi-mavi.jpg',b:'Rüzgâr nereye, ben oraya 🍁\nŞiir, yaprak, dango.',f:'12,4 B',g:88},
  raiden:{h:'raiden.ei',b:'Sonsuzluk.\nBu hesabı Miko açtı.',f:'1,2 Mn',g:1},
  miko:{h:'yae.miko',b:'Yae Yayınevi 🦊\nEkran görüntüsü alınmıştır.',f:'980 B',g:412},
  nahida:{h:'nahida',b:'Bugün ne öğrendin? 🌱',f:'640 B',g:305},
@@ -658,7 +658,7 @@ let gcSnap={v:'',l:[]}; // liste açıkken takipten çıkarılan kişi hemen kay
 const gcS=()=>{const g=S.gc??={like:{},kay:{},yor:{},post:[],gor:{},bir:{},sil:{}};if(!g.v2){g.v2=1;g.tak={'@kaeya.a':1,'@paimon':1,...g.tak};g.gor={}}if(g.v2<2){g.v2=2;(g.tak??={})['@ayato']=1}return g};
 const gcAd=x=>String(x).toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u'})[c]).replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,'')||'kisi';
 const gcKey=c=>GK[c.kayit]?c.kayit:(c.name.startsWith('Niwa')||digits(c.num)==='05000000204')?'niwa':c.id;
-const gcU=k=>{if(k==='me')return {k,h:gcAd(S.owner),ad:S.owner,b:S.gc?.bio??'Takip etmeyin.',f:'9',g:8,av:avOwner()};if(GX[k])return {k,h:k.slice(1),...GX[k],av:`<span class="av" style="background-color:${COLORS[k.length%5]}${GX[k].foto?`;background-image:url(${GX[k].foto})`:''}">${GX[k].foto?'':GX[k].ad[0]}</span>`};const c=S.contacts.find(c=>gcKey(c)===k);return c&&{k,h:gcAd(c.name),ad:c.name,b:'',f:'1',g:0,...GK[k],c,av:av(c)}};
+const gcU=k=>{if(k==='me')return {k,h:gcAd(S.owner),ad:S.owner,b:S.gc?.bio??'Takip etmeyin.',f:'9',g:8,av:avOwner()};if(GX[k])return {k,h:k.slice(1),...GX[k],av:`<span class="av" style="background-color:${COLORS[k.length%5]}${GX[k].foto?`;background-image:url(${GX[k].foto})`:''}">${GX[k].foto?'':GX[k].ad[0]}</span>`};const c=S.contacts.find(c=>gcKey(c)===k);return c&&{k,h:gcAd(c.name),ad:c.name,b:'',f:'1',g:0,...GK[k],c,av:av(GK[k]?.foto?{...c,photo:GK[k].foto}:c)}};
 const gcHep=()=>{const g=gcS();return [...g.post.map(p=>({...p,u:'me',t:gcZ(p.z),n:Math.min(6,Math.floor((Date.now()-p.z)/20000)),k:[]})),...GP].filter(p=>!g.sil[p.id]&&gcU(p.u))};
 const gcZ=z=>{const d=Math.floor((Date.now()-z)/6e4);return d<1?'şimdi':d<60?d+' dk':d<1440?Math.floor(d/60)+' sa':Math.floor(d/1440)+' g'};
 const gcBul=id=>gcHep().find(p=>p.id===id);
@@ -942,6 +942,7 @@ addEventListener('resize',sigdir);sigdir();
 load().catch(()=>null).then(s=>{
  S=s||start();
  if(!S.yuzler){if(!S.ownerPhoto)S.ownerPhoto='kisiler/scara.jpg';S.yuzler=1;setTimeout(()=>{const c=S.contacts.find(c=>gcKey(c)==='niwa');if(c&&!c.photo)c.photo='kisiler/niwa.svg';save();draw()})}
+ if(S.yuzler<2){S.ownerPhoto='kisiler/kedi-pembe.jpg';S.yuzler=2;save()}
  if(!S.galeri){for(let i=1;i<=GALERI;i++)S.photos.push({id:'g'+i,src:`galeri/${i}.jpg`});S.galeri=GALERI;save()}
  if(!S.rehber){rehberKur();S.rehber=1;save()}
  if(S.rehber<2){REHBER2.forEach((r,i)=>S.contacts.push({id:uid(),num:'0500 000 02 0'+(i+1),photo:'',...r}));S.rehber=2;save()}
