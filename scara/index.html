@@ -135,6 +135,41 @@ textarea{resize:vertical;min-height:100px}
 .row.cal3 b{color:var(--gold)}
 .nota{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#5fc9c9,#4452a8);font-size:20px;flex:none}
 
+/* YouTube oynatıcı */
+#ytk{position:relative;z-index:5;background:#000;flex:none}#ytk iframe,#ytp{display:block;width:100%;height:212px;border:0}
+#ytk a{display:block;padding:9px;text-align:center;font-size:14px;color:var(--gold);background:var(--panel)}
+/* GenChat */
+.gh{padding-bottom:4px}.gh h1{font:italic 700 27px Georgia,serif;background:linear-gradient(90deg,#5fc9c9,#d9b66a);-webkit-background-clip:text;background-clip:text;color:transparent;overflow:visible}
+.gcs{flex:1;overflow-y:auto;overflow-x:hidden}
+.hik{display:flex;gap:12px;overflow-x:auto;padding:6px 14px 12px;border-bottom:1px solid var(--line)}
+.hik button{flex:none;width:70px;font-size:12px;text-align:center}.hik span+span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px}
+.hal{display:block;width:68px;height:68px;margin:auto;padding:3px;border-radius:50%;background:conic-gradient(#5fc9c9,#8b96ee,#d9b66a,#5fc9c9)}.hal.gor{background:var(--line)}
+.hal .av{width:62px;height:62px;border:3px solid var(--bg);font-size:20px}
+.gp{padding-bottom:14px}.gp .ust{display:flex;align-items:center;gap:10px;padding:10px 14px;width:100%;text-align:left}.gp .ust .av{width:36px;height:36px;font-size:15px}
+.gp .ust small{margin-left:auto;color:var(--dim)}
+.gres{display:block;width:100%;position:relative}.gres img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 25%}
+.gyz{display:grid;place-items:center;width:100%;aspect-ratio:1;padding:34px;font:600 24px/1.4 Georgia,serif;text-align:center;color:#fff}
+.gkalp{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.gkalp svg{width:110px;height:110px;fill:#fff;animation:kp .8s forwards}
+@keyframes kp{0%{transform:scale(.3);opacity:0}35%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:0}}
+.gd{display:flex;padding:4px 6px 0}.gd button{width:44px;height:44px;display:grid;place-items:center}.gd button:last-child{margin-left:auto}
+.gd svg,.gt svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gd .bg{color:#f0607a}.gd .bg svg,.gd .kd svg{fill:currentColor}
+.gx{padding:0 14px;font-size:15px;overflow-wrap:anywhere}.gx p{margin-top:3px}.gx button{color:var(--dim);padding:6px 0}.gx small{color:var(--dim)}
+.gt{display:flex;border-top:1px solid var(--line)}.gt button{flex:1;height:50px;display:grid;place-items:center;color:var(--dim)}.gt .on{color:var(--gold)}
+.gz{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.gz button{aspect-ratio:1;overflow:hidden;background:center/cover}
+.gz .gyz{padding:8px;font-size:12px;line-height:1.3;overflow:hidden}
+.gpr{padding:8px 16px 16px}.gpr .bas{display:flex;align-items:center;gap:18px}.gpr .bas .hal{width:88px;height:88px;margin:0;flex:none}.gpr .bas .av{width:82px;height:82px;font-size:28px}
+.gpr .say2{display:flex;flex:1;justify-content:space-around;text-align:center;font-size:13px;color:var(--dim)}.gpr .say2 b{display:block;font-size:18px;color:var(--text)}
+.gpr .acts{margin:14px 0 0;gap:8px}.gpr .acts .btn{padding:9px 6px;min-height:44px;font-size:15px}
+.gyr{display:flex;gap:10px;padding:9px 14px;font-size:15px}.gyr .av{width:34px;height:34px;font-size:14px}.gyr>span:last-child{overflow-wrap:anywhere;min-width:0}
+.gst{flex:1;position:relative;background:#000 center/contain no-repeat;display:flex;flex-direction:column;min-height:0}
+.gst .gyz{position:absolute;inset:0;aspect-ratio:auto;height:100%}
+.gst .cb{position:relative;z-index:2;display:flex;gap:4px;padding:10px 12px 0}.gst .cb i{flex:1;height:3px;border-radius:9px;background:#ffffff50;overflow:hidden}.gst .cb i::after{content:"";display:block;height:100%;width:0;background:#fff}
+.gst .cb .bit::after{width:100%}.gst .cb .sim::after{animation:dol 5s linear forwards}@keyframes dol{to{width:100%}}
+.gst .kim{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 12px;text-shadow:0 1px 5px #000}.gst .kim .av{width:34px;height:34px;font-size:14px}.gst .kim .back{margin-left:auto;color:#fff}
+.gst .yn{position:absolute;inset:70px 0 0;display:flex;z-index:1}.gst .yn button{flex:2}.gst .yn button:first-child{flex:1}
+.gst .alt{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:40px 20px 22px;text-align:center;font-size:18px;background:linear-gradient(transparent,#000c)}
+@media(prefers-reduced-motion:reduce){.gkalp svg,.gst .cb .sim::after{animation-duration:.01s}}
 </style>
 </head>
 <body>
@@ -143,6 +178,7 @@ textarea{resize:vertical;min-height:100px}
   <div id="status"><span id="clk"></span><span id="sr"><svg viewBox="0 0 18 14" aria-hidden="true"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1"/><rect x="10" y="3" width="3" height="11" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1"/></svg><span id="pilk"><i style="width:100%"></i></span></span></div>
   <button id="isl" data-a="isl" aria-label="Dinamik ada"></button>
   <div id="view"></div>
+  <div id="ytk" hidden><div id="ytp"></div><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube'da aç</a></div>
   <button id="bar" data-a="home" aria-label="Ana ekran"><i></i></button>
 </main>
 <input type="file" id="file" accept="image/*" hidden>
@@ -184,6 +220,7 @@ const ICON={
  messages:['Mesajlar','#8b96ee,#4650b0','<path d="M12 4c5 0 9 3 9 7s-4 7-9 7c-1 0-2-.1-3-.4L4 20l1.3-3.6C3.9 15 3 13.1 3 11c0-4 4-7 9-7z"/>'],
  photos:['Fotoğraflar','#e3c27a,#a67a35','<path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5"/><circle cx="15.5" cy="9" r="1.3"/>'],
  music:['Müzik','#b887e0,#6b3fa3','<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'],
+ gen:['GenChat','#5fc9c9,#6b3fa3','<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.8"/><path d="M16.6 7.4h.01"/>'],
  calendar:['Takvim','#d9687c,#8e2f4c','<path d="M4 6h16v14H4zM4 10.5h16M8 3.5V7M16 3.5V7"/><path d="M8.5 15h2M13.5 15h2"/>'],
  clock:['Saat','#48548c,#1b2146','<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>'],
  weather:['Hava','#62b5de,#2f62a8','<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 10.5 3.8 3.8 0 0 0 7 18z"/>'],
@@ -208,15 +245,43 @@ navigator.getBattery?.().then(b=>{pil=b;for(const e of ['levelchange','chargingc
 function pilCiz(){if(!pil)return;const y=Math.round(pil.level*100);$('#pilk i').style.width=y+'%';const h=$('#hal');if(h){$('#py').textContent='%'+y;$('#ph').setAttribute('stroke-dasharray',`${y*2.136} 999`);h.textContent=pil.charging?'Şarj oluyor':'Pil'}}
 
 /* Müzik: hazır şarkılar ve kullanıcının eklediği dosyalar */
-const SARKI=[];
-const muz=new Audio();let mi=0;const adres=new Map();
+const SARKI=[
+ {ad:'La vaguelette',alt:'Genshin Impact',yt:'jHjUHKdoaqI'},
+ {ad:'The Vow of Blazing Blood',alt:'Mavuika · Genshin Impact',yt:'fd5vxULcZYw'},
+ {ad:'Toz Pembe',alt:'manifest',yt:'0pg0raFMNIU'},
+ {ad:'The Long Way Home',alt:'Genshin Impact',yt:'OvHwco4OxDo'},
+ {ad:'BOOMBAYAH',alt:'BLACKPINK',yt:'bwmSjveL3Lc'},
+ {ad:'Medcezir',alt:'BEGE, Aleina',yt:'iDOeUqaoHKA'},
+ {ad:'Hileli',alt:'manifest, Ajda Pekkan',yt:'kXKhNI4DLHM'}
+];
+const dosya=new Audio();let mi=0;const adres=new Map();
+/* Sitede şarkılar YouTube'un kendi oynatıcısıyla çalar, bu bilgisayardaki kopyada dosyadan */
+let ytp=null,ytHazir=false,ytId='',ytCal=false,ytBekle=false;
+const muz={get paused(){return dosya.paused&&!ytCal},pause(){dosya.pause();ytBekle=false;if(ytHazir)ytp.pauseVideo();if(ytCal){ytCal=false;muzDegis()}},sifirla(){dosya.dataset.u=''}};
 const liste=()=>[...(S.songs||[]).map(s=>({...s,alt:'Eklediğin'})),...SARKI];
 const simdi=()=>liste()[mi]||{ad:'Şarkı yok',alt:'Müzik'};
-function calMuz(i,devam){const l=liste();if(!l.length){if(route[0]!=='music')go('music');return}mi=(i+l.length)%l.length;const s=l[mi];let u=s.src;if(!u){if(!adres.has(s.id))adres.set(s.id,URL.createObjectURL(s.blob));u=adres.get(s.id)}
- if(!devam||muz.dataset.u!==u){muz.src=u;muz.dataset.u=u}muz.loop=!!s.don;muz.play().catch(()=>{});}
-muz.onended=()=>calMuz(mi+1);
-muz.onplay=muz.onpause=()=>{document.querySelectorAll('[data-oyn]').forEach(e=>e.innerHTML=cz(muz.paused?OYN:DUR));mzCiz();if(route[0]==='music')draw();else island()};
-muz.ontimeupdate=()=>document.querySelectorAll('.cub i').forEach(e=>e.style.width=(muz.duration?muz.currentTime/muz.duration*100:0)+'%');
+function calMuz(i,devam){const l=liste();if(!l.length){if(route[0]!=='music')go('music');return}mi=(i+l.length)%l.length;const s=l[mi];
+ if(s.yt){dosya.pause();ytBekle=true;if(route[0]!=='music')go('music');else ytGoster();if(ytHazir){if(ytId===s.yt)ytp.playVideo();else ytp.loadVideoById(ytId=s.yt)}mzCiz();return}
+ if(ytCal)muz.pause();ytBekle=false;ytGoster();
+ let u=s.src;if(!u){if(!adres.has(s.id))adres.set(s.id,URL.createObjectURL(s.blob));u=adres.get(s.id)}
+ if(!devam||dosya.dataset.u!==u){dosya.src=u;dosya.dataset.u=u}dosya.loop=!!s.don;dosya.play().catch(()=>{});}
+dosya.onended=()=>calMuz(mi+1);
+function muzDegis(){document.querySelectorAll('[data-oyn]').forEach(e=>e.innerHTML=cz(muz.paused?OYN:DUR));mzCiz();if(route[0]==='music'){const y=$('.scroll')?.scrollTop;draw();$('.scroll').scrollTop=y}else island()}
+dosya.onplay=dosya.onpause=muzDegis;
+const cubuk=(a,b)=>document.querySelectorAll('.cub i').forEach(e=>e.style.width=(b?a/b*100:0)+'%');
+dosya.ontimeupdate=()=>cubuk(dosya.currentTime,dosya.duration);
+setInterval(()=>{if(ytCal)cubuk(ytp.getCurrentTime(),ytp.getDuration())},500);
+function ytGoster(){ // oynatıcı yalnız Müzik ekranında durur, çıkınca şarkı da durur
+ const s=simdi(),k=$('#ytk'),ac=route[0]==='music'&&!!s.yt;k.hidden=!ac;
+ if(!ac){if(ytCal||ytBekle)muz.pause();return}
+ $('#ytk a').href='https://www.youtube.com/watch?v='+s.yt;
+ if(!window.YT&&!$('#yta')){const e=document.createElement('script');e.id='yta';e.src='https://www.youtube.com/iframe_api';e.onerror=()=>{e.remove();ytYazi('Oynatıcı açılamadı. YouTube\'da aç')};document.head.append(e)}
+}
+const ytYazi=x=>$('#ytk a').textContent=x||'YouTube\'da aç';
+window.onYouTubeIframeAPIReady=()=>{ytId=simdi().yt||SARKI[0].yt;ytp=new YT.Player('ytp',{host:'https://www.youtube-nocookie.com',videoId:ytId,playerVars:{playsinline:1,rel:0},events:{
+ onReady(){ytHazir=true;const s=simdi();if(ytBekle&&s.yt){if(ytId===s.yt)ytp.playVideo();else ytp.loadVideoById(ytId=s.yt)}},
+ onStateChange(e){if(e.data===1){ytBekle=false;ytYazi();if(route[0]!=='music'||call){ytp.pauseVideo();return}dosya.pause();if(!ytCal){ytCal=true;muzDegis()}}else if(e.data===2||e.data===0){if(ytCal){ytCal=false;muzDegis()}if(e.data===0&&route[0]==='music')calMuz(mi+1)}},
+ onError(){ytBekle=false;if(ytCal){ytCal=false;muzDegis()}ytYazi('Bu şarkı burada çalmıyor. YouTube\'da aç')}}})};
 function mzCiz(){const s=simdi();document.querySelectorAll('[data-mad]').forEach(e=>e.textContent=s.ad);document.querySelectorAll('[data-malt]').forEach(e=>e.textContent=s.alt)}
 const kumanda=()=>`<button class="yuv ana" data-a="mOyn" data-oyn aria-label="Çal veya durdur">${cz(muz.paused?OYN:DUR)}</button><button class="yuv" data-a="mIle" aria-label="Sonraki">${cz(ILE)}</button>`;
 
@@ -238,14 +303,14 @@ const V={
   const bugun=olay(gun(d)),fv=person(S.fav)||person('k2')||S.contacts[0],nt=S.notes[0];
   return `<div class="pages" id="pages"><section class="page" aria-label="1. sayfa">
    <button class="w wide hero" data-go="${foto?'photo':'photos'}" data-v="${foto?.id||''}" style="${foto?`background-image:url(${foto.src})`:''}"><span data-date></span><span class="big" data-clock></span><span>${esc(S.owner)}'s Phone</span></button>
-   ${['calendar','clock','weather','notes','secret','settings'].slice(0,4).map(k=>ico(k)).join('')}
+   ${['gen','calendar','clock','weather'].map(k=>ico(k)).join('')}
    <button class="w wide week" data-go="calendar"><span class="top"><b>${d.toLocaleDateString('tr-TR',{month:'long'})}</b><small>${bugun.length?bugun.length+' plan':'Bu hafta'}</small></span><span class="days">${[0,1,2,3,4,5,6].map(i=>{const g=ekle(pzt,i),k=gun(g);return `<span class="${k===gun(d)?'now':''} ${olay(k).length?'ev':''}">${g.toLocaleDateString('tr-TR',{weekday:'short'})}<i>${g.getDate()}</i></span>`}).join('')}</span><span class="nxt">${bugun.length?esc((bugun[0].s?bugun[0].s+' · ':'')+bugun[0].x):'Bugün plan yok. Kimse rahatsız etmesin.'}</span></button>
    <button class="w hava" data-go="weather">${cz(h.tur[1])}<small style="color:#fff">${esc(sehir())}</small><span class="d">${derece(h,d.getHours())}°</span><b style="margin-top:auto">${h.tur[0]}</b><small style="color:#e3ecfa">↑ ${h.y}°  ↓ ${h.a}°</small></button>
    <div class="w mz"><small data-malt>${esc(simdi().alt)}</small><b data-mad>${esc(simdi().ad)}</b><span class="cub"><i></i></span><span class="yan">${kumanda()}</span></div>
   </section><section class="page" aria-label="2. sayfa">
    ${fv?`<div class="w fav">${av(fv)}<b>${esc(fv.name)}</b><span class="yan"><button data-a="call" data-v="${esc(fv.num)}" aria-label="Ara">${cz(ICON.phone[2])}</button><button data-go="chat" data-v="${fv.id}" aria-label="Mesaj">${cz(ICON.messages[2])}</button></span></div>`:'<div class="w fav"><small>Favori kişi yok</small></div>'}
    <div class="w pil"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="none" stroke="#ffffff22" stroke-width="7"/><circle id="ph" cx="40" cy="40" r="34" fill="none" stroke="#5fc9c9" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 999" transform="rotate(-90 40 40)"/></svg><span class="y" id="py">?</span><small id="hal">Pil bilgisi yok</small></div>
-   ${['secret','settings'].map(k=>ico(k)).join('')}<span></span><span></span>
+   ${['notes','secret','settings'].map(k=>ico(k)).join('')}<span></span>
    <button class="w wide" data-go="${nt?'note':'notes'}" data-v="${nt?.id||''}" style="height:112px"><small>Son not</small><b style="margin-top:6px;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(nt?.x||'Henüz not yok. Dokun, ilkini yaz.')}</b></button>
   </section></div><nav class="dots">${[0,1].map(i=>`<button data-a="sayfa" data-v="${i}" class="${i===sayfa?'on':''}" aria-label="${i+1}. sayfa"><i></i></button>`).join('')}</nav><nav class="dock">${['phone','messages','photos','music'].map(k=>ico(k,0)).join('')}</nav>`},
  calendar:()=>{
@@ -291,10 +356,12 @@ const digits=s=>String(s).replace(/[^\d*#]/g,'');
 
 function draw(){
  const [n,v]=route,app=!['lock','home'].includes(n);
+ if(gcV)gcY[gcV]=$('.gcs')?.scrollTop||0;
  view.className=app?'app':'';$('#phone').classList.toggle('inapp',app);
  view.innerHTML=V[n](v);$('#wall').style.backgroundImage=S.wall?`url(${S.wall})`:'';
  document.title=S.owner+"'s Phone";tick();
  island();pilCiz();if(n==='home')sayfaKur();const c=$('#chat');if(c)c.scrollTop=c.scrollHeight;
+ ytGoster();gcKur();
 }
 function sayfaKur(){
  const e=$('#pages');e.scrollLeft=sayfa*e.clientWidth;
@@ -444,7 +511,7 @@ const A={
  zmSec(m){zm.kal=m*60000;draw()},zmBas(){if(zm.on)zm.kal=Math.max(0,zm.son-Date.now());else{zm.son=Date.now()+zm.kal}zm.on=!zm.on;draw()},
  mOyn(){muz.paused?calMuz(mi,1):muz.pause()},mIle(){calMuz(mi+1);mzCiz()},mSec(i){+i===mi&&!muz.paused?muz.pause():calMuz(+i,+i===mi)},
  sarkiSec(){$('#sarki').click()},
- async sarkiSil(id){if(!await onay('Şarkı silinsin mi?'))return;muz.pause();S.songs=S.songs.filter(s=>s.id!==id);mi=0;muz.dataset.u='';save();draw()},
+ async sarkiSil(id){if(!await onay('Şarkı silinsin mi?'))return;muz.pause();S.songs=S.songs.filter(s=>s.id!==id);mi=0;muz.sifirla();save();draw()},
  async gizliSil(id){if(await onay('Bu sır silinsin mi?')){S.secret=S.secret.filter(n=>n.id!==id);save();draw()}},
  unlock(){route=['home'];stack=[];draw()},
  isl(){if(call){if(route[0]!=='call')go('call')}else if(notice){const n=notice;notice=null;if(n.id&&person(n.id)&&!(route[0]==='chat'&&route[1]===n.id))go('chat',n.id);else island()}else if(!muz.paused&&route[0]!=='music')go('music');else{const d=new Date();notify({t:d.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'}),x:S.recents.length?'Son arama: '+(S.contacts.find(c=>digits(c.num)===digits(S.recents[0].num))?.name||S.recents[0].num):'Henüz arama yok'})}},
@@ -458,12 +525,127 @@ const A={
  async delNote(id){if(await onay('Not silinsin mi?')){S.notes=S.notes.filter(n=>n.id!==id);save();back()}},
  async delContact(id){if(await onay('Kişi silinsin mi?')){S.contacts=S.contacts.filter(c=>c.id!==id);delete S.chats[id];save();stack=[['home']];route=['phone'];draw()}}
 };
+/* GenChat: rehberdeki herkesin sayfası olan küçük bir fotoğraf ağı. Kimse gerçek değil, her şey bu cihazda kalır. */
+const GK={
+ kazuha:{h:'kaede.kazuha',b:'Rüzgâr nereye, ben oraya 🍁\nŞiir, yaprak, dango.',f:'12,4 B',g:88},
+ raiden:{h:'raiden.ei',b:'Sonsuzluk.\nBu hesabı Miko açtı.',f:'1,2 Mn',g:1},
+ miko:{h:'yae.miko',b:'Yae Yayınevi 🦊\nEkran görüntüsü alınmıştır.',f:'980 B',g:412},
+ nahida:{h:'nahida',b:'Bugün ne öğrendin? 🌱',f:'640 B',g:305},
+ arlecchino:{h:'arlecchino',b:'Yorumlar okunuyor.',f:'310 B',g:0},
+ diluc:{h:'diluc.r',b:'Sadece iş için. Kaeya, yazma.',f:'54 B',g:3},
+ cyno:{h:'general.cyno',b:'Şakalarımı açıklarım. 🃏',f:'8.214',g:56},
+ durin:{h:'durin.burada',b:'Merhaba! Bu benim ilk hesabım! 🐉',f:'731',g:999},
+ niwa:{h:'niwa',b:'Kapım herkese açık.',f:'1',g:1}
+};
+/* r: görsel, y: yazılı gönderi, a: açıklama, n: beğeni, k: yorumlar. "@" ile başlayan rehberde yok. */
+const GP=[
+ {id:'p1',u:'kazuha',t:'2 sa',r:'galeri/7.jpg',a:'Silmemi istedi. Silmedim.',n:2841,k:[['me','SİL.'],['miko','Kaydettim bile.'],['kazuha','Çok geç 🍁'],['durin','Köpek olmuşsun!!']]},
+ {id:'p2',u:'miko',t:'3 sa',r:'galeri/4.jpg',a:'Sıradan bir salı.',n:15203,k:[['raiden','Bunu kaldır.'],['me','İlk kez aynı fikirdeyiz.'],['miko','Aile bağları güçleniyor 🦊']]},
+ {id:'p3',u:'cyno',t:'5 sa',y:'Balık neden bilgisayar kullanmaz? Ağa takılmaktan korkar.',a:'Burada "ağ" hem balık ağı hem internet ağı anlamında kullanılmıştır.',n:12,k:[['nahida','Açıklaması da güzeldi 🌱'],['me','Takibi bırakıyorum.'],['cyno','Devamı yarın.']]},
+ {id:'p4',u:'diluc',t:'8 sa',r:'galeri/14.jpg',a:'Kapanış saati geçti. Bu ikisini tanıyan varsa gelip alsın.',n:934,k:[['me','Selam kızıl.'],['diluc','Yine mi sen?'],['@kaeya.a','Ben tanıyorum, abi 😌'],['diluc','Sen konuşma.']]},
+ {id:'p5',u:'durin',t:'11 sa',r:'galeri/5.jpg',a:'Bu kedi tıpatıp Scara! Bana da böyle baktı!',n:408,k:[['me','Benzemiyor.'],['kazuha','Benziyor.'],['nahida','Biraz benziyor.']]},
+ {id:'p6',u:'kazuha',t:'1 g',r:'galeri/12.jpg',a:'Bu gece gökyüzü, yazamadığım bir şiir kadar uzundu.',n:4120,k:[['me','Üşüdüm diye erken döndük, onu da yaz.'],['kazuha','Pelerinimi verdim ama 🍁']]},
+ {id:'p7',u:'raiden',t:'1 g',r:'galeri/10.jpg',a:'Tapınak. Basamakları temiz tutun.',n:88410,k:[['miko','Ne duygusal bir açıklama.'],['raiden','Teşekkür ederim.']]},
+ {id:'p8',u:'nahida',t:'2 g',r:'galeri/13.jpg',a:'Kitabın teslim tarihi üç hafta önceydi. Ama öyle güzel okuyordu ki bölmedim.',n:6032,k:[['me','Bitince getireceğim.'],['nahida','Bunu üç hafta önce de söylemiştin 🌱']]},
+ {id:'p9',u:'me',t:'2 g',r:'galeri/9.jpg',a:'Kazuha ısrar etti.',n:317,k:[['kazuha','İlk pozu sen verdin.'],['me','Yorumlar kapatılabiliyor mu?'],['miko','Hayır 🦊']]},
+ {id:'p10',u:'arlecchino',t:'3 g',y:'Evde üç kural vardır. Üçü de sessizliktir.',a:'Çocuklar için hatırlatma.',n:21077,k:[['durin','Merhaba!!!'],['arlecchino','Dört kural oldu.']]},
+ {id:'p11',u:'miko',t:'4 g',r:'galeri/3.jpg',a:'Aile fotoğrafı. Yayın hakları bende.',n:43900,k:[['me','Bunun için para almadım.'],['raiden','Güzel çıkmışız.'],['miko','Bunu da ekran görüntüsü aldım.']]},
+ {id:'p12',u:'me',t:'5 g',r:'galeri/11.jpg',a:'Şapkayı sormayın.',n:502,k:[['durin','Şapkayı nereden aldın?'],['cyno','Şapkadan ne çıkar? Sen.'],['me','Engellendiniz.']]},
+ {id:'p13',u:'kazuha',t:'1 hf',r:'galeri/8.jpg',a:'İki dango, bir huysuz.',n:3377,k:[['me','Üç dango. Birini sen yedin.']]},
+ {id:'p14',u:'diluc',t:'1 hf',y:'Üzüm suyu satıyoruz. Şarap soran çocuklar geri çevrilir.',a:'Kaeya, bu gönderiyi beğenmeyi bırak.',n:1,k:[['@kaeya.a','❤️'],['@paimon','Paimon bedava alabilir mi?'],['diluc','Hayır.']]},
+ {id:'p15',u:'nahida',t:'1 hf',r:'galeri/6.jpg',a:'Uyuyamayanlara: Ay da ayakta, yalnız değilsin.',n:9120,k:[['me','Ben uyumuyorum zaten.'],['nahida','O yüzden paylaştım.']]},
+ {id:'p16',u:'durin',t:'2 hf',r:'galeri/15.jpg',a:'GÜLDÜ!!! Kanıtım var!',n:1204,k:[['me','Işık öyle vurmuş.'],['kazuha','Işık çok güzel vurmuş.']]},
+ {id:'p17',u:'miko',t:'3 hf',r:'galeri/1.jpg',a:'Arşivden. Silmem istendi, o yüzden paylaştım.',n:102400,k:[['raiden','Miko.'],['me','...'],['nahida','Bu çok tatlı 🌱']]},
+ {id:'p18',u:'cyno',t:'3 hf',y:'Çölde kaybolan adam ne demiş? "Kum gibi işim var."',a:'Kum: çölde çok bulunur. "Kum gibi": çok fazla.',n:9,k:[['durin','HAHAHA'],['cyno','Sonunda biri anladı.']]},
+ {id:'p19',u:'raiden',t:'1 ay',y:'Bu tuş ne işe yarıyor',a:'',n:211000,k:[['miko','Paylaşmaya yarıyor.'],['raiden','Anladım. Nasıl silinir.']]},
+ {id:'p20',u:'me',t:'1 ay',r:'galeri/2.jpg',a:'Zorla çekildi.',n:288,k:[['raiden','Dik dur.'],['miko','Çerçeveletiyorum.']]},
+ {id:'p21',u:'niwa',t:'çok uzun zaman önce',y:'Bugün birine pilav yapmayı öğrettim. Tencere yandı ama çok güldük.',a:'Yarın yine deneriz.',n:1,k:[['me','Artık yakmıyorum.']]}
+];
+const GH={
+ kazuha:[{r:'galeri/12.jpg',x:'Bu gece rüzgâr güneyden.'},{y:'Yaprak düştü. Yazacak bir şey buldum.'}],
+ miko:[{y:'Oylama: Ei telefonu kullanmayı öğrendi mi?\n\nHayır %100'},{r:'galeri/3.jpg',x:'Çerçevesi hazır 🦊'}],
+ durin:[{y:'BUGÜN PANKEK YAPTIM!!!\n\n(biri tavana yapıştı)'},{r:'galeri/5.jpg',x:'yine geldi!!!'}],
+ nahida:[{y:'Günün sorusu:\nEn son ne zaman kendine teşekkür ettin?'}],
+ cyno:[{y:'Bugünkü şakam çok kısa.'},{y:'O kadardı.'}],
+ raiden:[{y:'Hikâye nedir. Kim görüyor bunu.'}],
+ arlecchino:[{y:'Kimin baktığını görüyorum.'}],
+ diluc:[{y:'Bu hesabı kim hikâyeye ekledi.\n\nKaeya.'}]
+};
+const GB=[['kazuha','gönderini beğendi.','2 sa','p9'],['miko','gönderine yorum yaptı: "Hayır 🦊"','2 g','p9'],['durin','gönderine yorum yaptı: "Şapkayı nereden aldın?"','5 g','p12'],['durin','seni takip etmeye başladı. Tekrar.','5 g'],['cyno','seni bir şakada etiketledi.','1 hf','p18'],['raiden','yanlışlıkla gönderini beğendi.','1 ay','p20'],['raiden','beğenisini geri aldı.','1 ay','p20'],['diluc','takip isteğini reddetti. Üçüncü kez.','1 ay']];
+const GR=['#2f7f94,#24346e','#6b3fa3,#2a2358','#a67a35,#5c2f45','#23808f,#1d3a5c','#8e2f4c,#2b1c46'];
+const GS={kalp:'<path d="M12 20S3.5 15 3.5 8.8A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.5 2.4C20.5 15 12 20 12 20z"/>',yorum:'<path d="M12 4c5 0 9 3.2 9 7.5S17 19 12 19c-1 0-2-.1-3-.4L4 20.5l1.2-4C3.8 15.2 3 13.4 3 11.5 3 7.2 7 4 12 4z"/>',kaydet:'<path d="M6 4h12v16l-6-4.5L6 20z"/>',ev:'<path d="M4 11l8-7 8 7v9h-5.5v-5.5h-5V20H4z"/>',ara:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',yeni:'<rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8.5v7M8.5 12h7"/>',kisi:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/>'};
+const gcS=()=>S.gc??={like:{},kay:{},yor:{},post:[],gor:{},bir:{},sil:{}};
+const gcAd=x=>String(x).toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u'})[c]).replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,'')||'kisi';
+const gcKey=c=>GK[c.kayit]?c.kayit:(c.name.startsWith('Niwa')||digits(c.num)==='05000000204')?'niwa':c.id;
+const gcU=k=>{if(k==='me')return {k,h:gcAd(S.owner),b:S.gc?.bio??'Takip etmeyin.',f:'9',g:8,av:avOwner()};const c=S.contacts.find(c=>gcKey(c)===k);return c&&{k,h:gcAd(c.name),b:'',f:'0',g:0,...GK[k],c,av:av(c)}};
+const gcHep=()=>{const g=gcS();return [...g.post.map(p=>({...p,u:'me',t:gcZ(p.z),n:Math.min(6,Math.floor((Date.now()-p.z)/20000)),k:[]})),...GP].filter(p=>!g.sil[p.id]&&gcU(p.u))};
+const gcZ=z=>{const d=Math.floor((Date.now()-z)/6e4);return d<1?'şimdi':d<60?d+' dk':d<1440?Math.floor(d/60)+' sa':Math.floor(d/1440)+' g'};
+const gcBul=id=>gcHep().find(p=>p.id===id);
+const gcRenk=id=>GR[[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%GR.length];
+const gcYz=(x,id,e='span')=>`<${e} class="gyz" style="white-space:pre-line;background:linear-gradient(150deg,${gcRenk(id)})">${esc(x)}</${e}>`;
+const gcIsim=k=>{if(k[0]==='@')return `<b>${esc(k.slice(1))}</b>`;const u=gcU(k);return `<b ${u?`data-go="gen" data-v="profil:${esc(k)}" style="cursor:pointer"`:''}>${esc(u?.h||GK[k]?.h||'silinmiş hesap')}</b>`};
+const gcYor=p=>[...(p.k||[]),...(gcS().yor[p.id]||[]).map(x=>['me',x])];
+const gcSay=p=>(p.n+(gcS().like[p.id]?1:0)).toLocaleString('tr-TR');
+function gcKart(p){const g=gcS(),u=gcU(p.u),y=gcYor(p);
+ return `<article class="gp" data-p="${p.id}"><button class="ust" data-go="gen" data-v="profil:${u.k}">${u.av}<b>${esc(u.h)}</b><small>${esc(p.t)}</small></button>
+ <button class="gres" data-a="gcCift" data-v="${p.id}" aria-label="Beğenmek için iki kez dokun">${p.r?`<img src="${p.r}" alt="">`:gcYz(p.y,p.id)}</button>
+ <div class="gd"><button class="${g.like[p.id]?'bg':''}" data-a="gcKalp" data-v="${p.id}" aria-label="Beğen">${cz(GS.kalp)}</button><button data-go="gen" data-v="yorum:${p.id}" aria-label="Yorumlar">${cz(GS.yorum)}</button><button class="${g.kay[p.id]?'kd':''}" data-a="gcKay" data-v="${p.id}" aria-label="Kaydet">${cz(GS.kaydet)}</button></div>
+ <div class="gx"><b>${gcSay(p)} beğeni</b>${p.a?`<p>${gcIsim(p.u)} ${esc(p.a)}</p>`:''}${y.length?`<button data-go="gen" data-v="yorum:${p.id}">${y.length} yorumun tümünü gör</button>${y.slice(-1).map(([k,x])=>`<p>${gcIsim(k)} ${esc(x)}</p>`).join('')}`:`<button data-go="gen" data-v="yorum:${p.id}">Yorum yap</button>`}</div></article>`}
+const gcIzgara=l=>`<div class="gz">${l.map(p=>p.r?`<button data-go="gen" data-v="post:${p.id}" aria-label="Gönderi" style="background-image:url(${p.r})"></button>`:`<button data-go="gen" data-v="post:${p.id}">${gcYz(p.y,p.id)}</button>`).join('')}</div>`;
+const gcAlt=o=>`<nav class="gt">${[['akis','ev','Akış'],['ara','ara','Ara'],['yeni','yeni','Paylaş'],['kalp','kalp','Bildirimler'],['profil:me','kisi','Profilim']].map(([v,i,n])=>`<button class="${v===o?'on':''}" data-a="gcTab" data-v="${v}" aria-label="${n}">${cz(GS[i])}</button>`).join('')}</nav>`;
+const gcHal=(k,ic)=>`<span class="hal ${GH[k]&&!gcS().gor[k]?'':'gor'}">${ic}</span>`;
+const gcHikler=()=>{const g=gcS();return Object.keys(GH).filter(k=>gcU(k)&&!g.bir[k]).sort((a,b)=>!!g.gor[a]-!!g.gor[b])};
+let gcSira=[],gcT,gcSon={id:'',z:0};const gcY={};let gcV='';
+const GV={
+ akis:()=>`<header class="gh"><h1>GenChat</h1></header><div class="gcs"><div class="hik">${gcHikler().map(k=>{const u=gcU(k);return `<button data-a="gcHik" data-v="${k}">${gcHal(k,u.av)}<span>${esc(u.h)}</span></button>`}).join('')}</div>${gcHep().filter(p=>!gcS().bir[p.u]).map(gcKart).join('')}<p class="empty">Hepsi bu kadar. Telefonu bırak artık.</p></div>${gcAlt('akis')}`,
+ ara:()=>`<header><input id="gcara" placeholder="Ara" aria-label="Kişi ara" autocomplete="off" style="margin:0"></header><div class="gcs"><div id="gcson" hidden style="padding:0 14px">${S.contacts.map(c=>{const u=gcU(gcKey(c));return `<button class="row" data-ad="${esc((u.h+' '+c.name).toLocaleLowerCase('tr'))}" data-go="gen" data-v="profil:${u.k}">${u.av}<span class="g"><b>${esc(u.h)}</b><small>${esc(c.name)}</small></span></button>`}).join('')}<p class="empty" hidden>Böyle biri yok.</p></div><div id="gckes">${gcIzgara([...gcHep()].filter(p=>p.u!=='me').sort((a,b)=>b.n-a.n))}</div></div>${gcAlt('ara')}`,
+ yeni:()=>`<header><h1>Yeni gönderi</h1><button class="tx" data-a="pick" data-v="photo">Cihazdan ekle</button></header><div class="gcs"><p style="padding:0 16px 12px;color:var(--dim)">Paylaşacağın fotoğrafı seç.</p><div class="gz">${S.photos.map(p=>`<button data-go="gen" data-v="yaz:${p.id}" aria-label="Fotoğrafı seç" style="background-image:url(${p.src})"></button>`).join('')||''}</div></div>${gcAlt('yeni')}`,
+ yaz:id=>{const p=S.photos.find(p=>p.id===id);return head('Paylaş')+(p?`<form class="scroll" data-f="gcpay" data-id="${id}"><img src="${p.src}" alt="" style="display:block;width:100%;max-height:330px;object-fit:contain;border-radius:14px"><label>Açıklama<textarea name="c" maxlength="300"></textarea></label><button class="btn" style="width:100%">Paylaş</button></form>`:'<p class="empty">Fotoğraf bulunamadı.</p>')},
+ kalp:()=>`<header><h1>Bildirimler</h1></header><div class="gcs">${GB.filter(b=>gcU(b[0])&&!(b[3]&&!gcBul(b[3]))).map(([k,x,t,p])=>{const u=gcU(k);return `<button class="row" style="padding:11px 16px" data-go="gen" data-v="${p?'post:'+p:'profil:'+k}">${u.av}<span class="g"><b style="display:inline">${esc(u.h)}</b> ${esc(x)} <span style="color:var(--dim)">${t}</span></span></button>`}).join('')}</div>${gcAlt('kalp')}`,
+ profil:(k,s)=>{const u=gcU(k);if(!u)return head('GenChat')+'<p class="empty">Bu hesap bulunamadı.</p>';const g=gcS(),ben=k==='me',l=gcHep().filter(p=>p.u===k),kay=s==='kay';
+  return head(u.h)+`<div class="gcs"><div class="gpr"><div class="bas"><button ${GH[k]?`data-a="gcHik" data-v="${k}" aria-label="Hikâyeyi aç"`:''}>${gcHal(k,u.av)}</button><span class="say2"><span><b>${l.length}</b>gönderi</span><span><b>${u.f}</b>takipçi</span><span><b>${ben?S.contacts.filter(c=>!g.bir[gcKey(c)]).length:u.g}</b>takip</span></span></div>
+  <b style="display:block;margin-top:12px">${esc(ben?S.owner:u.c.name)}</b><p style="white-space:pre-line">${esc(u.b)}</p>
+  <div class="acts">${ben?`<button class="btn sec" data-go="gen" data-v="bio">Profili düzenle</button><button class="btn sec" data-a="gcTab" data-v="${kay?'profil:me':'profil:me:kay'}">${kay?'Gönderilerim':'Kaydedilenler'}</button>`:`<button class="btn ${g.bir[k]?'':'sec'}" data-a="gcTakip" data-v="${k}">${g.bir[k]?'Takip et':'Takiptesin'}</button><button class="btn sec" data-go="chat" data-v="${u.c.id}">Mesajlar</button><button class="btn sec" data-a="call" data-v="${esc(u.c.num)}">Ara</button>`}</div></div>
+  ${(kay?gcHep().filter(p=>g.kay[p.id]):l).length?gcIzgara(kay?gcHep().filter(p=>g.kay[p.id]):l):`<p class="empty">${kay?'Kaydettiğin gönderi yok.':'Henüz gönderi yok.'}</p>`}</div>${gcAlt(ben?'profil:me':'')}`},
+ bio:()=>head('Profili düzenle')+`<form class="scroll" data-f="gcbio"><div style="text-align:center">${avOwner('big')}<button type="button" class="tx" data-a="pick" data-v="owner">Profil fotoğrafı seç</button></div><label>Hakkında<textarea name="c" maxlength="120">${esc(gcU('me').b)}</textarea></label><button class="btn" style="width:100%">Kaydet</button></form>`,
+ post:id=>{const p=gcBul(id);return head('Gönderi',p?.u==='me'?`<button class="tx" data-a="gcSil" data-v="${id}">Sil</button>`:'')+`<div class="gcs">${p?gcKart(p):'<p class="empty">Bu gönderi silinmiş.</p>'}</div>`},
+ yorum:id=>{const p=gcBul(id);if(!p)return head('Yorumlar')+'<p class="empty">Bu gönderi silinmiş.</p>';const sat=([k,x])=>{const u=k[0]==='@'?null:gcU(k);return `<div class="gyr">${u?u.av:`<span class="av" style="background:var(--dim)">${esc((GK[k]?.h||k.replace('@',''))[0])}</span>`}<span>${gcIsim(k)} ${esc(x)}</span></div>`};
+  return head('Yorumlar')+`<div class="gcs" id="chat">${sat([p.u,p.a||p.y])}<hr style="border:0;border-top:1px solid var(--line);margin:4px 14px">${gcYor(p).map(sat).join('')||'<p class="empty">Henüz yorum yok.</p>'}</div><form class="send" data-f="gcyor" data-id="${id}"><input name="x" required maxlength="200" placeholder="Yorum ekle" aria-label="Yorum" autocomplete="off"><button class="btn">Gönder</button></form>`},
+ hik:(k,i)=>{const u=gcU(k),l=GH[k],s=l[i];return `<div class="gst" style="${s.r?`background-image:url(${s.r})`:''}">${s.y?gcYz(s.y,k+i,'div'):''}<div class="cb">${l.map((_,n)=>`<i class="${n<i?'bit':n==i?'sim':''}"></i>`).join('')}</div><div class="kim">${u.av}<b>${esc(u.h)}</b><button class="back" data-a="back" aria-label="Kapat">×</button></div><div class="yn"><button data-a="gcGeri" aria-label="Önceki"></button><button data-a="gcIle" aria-label="Sonraki"></button></div>${s.x?`<p class="alt">${esc(s.x)}</p>`:''}</div>`}
+};
+V.gen=(v='')=>{const [s,...a]=(v||'akis').split(':');return GV[s](...a)};
+function gcKur(){ // çizimden sonra: kaydırma yeri ve hikâye süresi
+ clearTimeout(gcT);gcV='';if(route[0]!=='gen')return;const v=route[1]||'akis',e=$('.gcs');
+ if(e&&e.id!=='chat'){gcV=v;e.scrollTop=gcY[v]||0}
+ if(v.startsWith('hik:'))gcT=setTimeout(()=>A.gcIle(),5000);
+}
+
+view.addEventListener('input',e=>{if(e.target.id!=='gcara')return;const q=e.target.value.trim().toLocaleLowerCase('tr');$('#gcson').hidden=!q;$('#gckes').hidden=!!q;let n=0;document.querySelectorAll('#gcson [data-ad]').forEach(b=>{const o=b.dataset.ad.includes(q);b.style.display=o?'':'none';n+=o});$('#gcson .empty').hidden=n>0});
+const gcYenile=id=>{const e=view.querySelector(`[data-p="${id}"]`),p=gcBul(id);if(e&&p)e.outerHTML=gcKart(p)};
+const gcHikGit=(k,i)=>{gcS().gor[k]=1;save();route=['gen',`hik:${k}:${i}`];draw()};
+Object.assign(A,{
+ gcTab(v){if((route[1]||'akis')===v)$('.gcs').scrollTop=0;route=['gen',v];draw()},
+ gcKalp(id){const l=gcS().like;l[id]?delete l[id]:l[id]=1;save();gcYenile(id)},
+ gcKay(id){const l=gcS().kay;l[id]?delete l[id]:l[id]=1;save();gcYenile(id)},
+ gcCift(id){const z=Date.now(),cift=gcSon.id===id&&z-gcSon.z<400;gcSon={id:cift?'':id,z};if(!cift)return;gcS().like[id]=1;save();gcYenile(id);const e=view.querySelector(`[data-p="${id}"] .gres`);if(e){e.insertAdjacentHTML('beforeend',`<span class="gkalp">${cz(GS.kalp)}</span>`);setTimeout(()=>e.querySelector('.gkalp')?.remove(),850)}},
+ gcTakip(k){const b=gcS().bir;b[k]?delete b[k]:b[k]=1;save();draw()},
+ async gcSil(id){if(!await onay('Gönderi silinsin mi?'))return;const g=gcS();if(g.post.some(p=>p.id===id))g.post=g.post.filter(p=>p.id!==id);else g.sil[id]=1;save();back()},
+ gcHik(k){gcSira=gcHikler();if(!gcSira.includes(k))gcSira=[k];stack.push(route);gcHikGit(k,0)},
+ gcIle(){const [,k,i]=route[1].split(':');if(+i+1<GH[k].length)return gcHikGit(k,+i+1);const s=gcSira[gcSira.indexOf(k)+1];s&&gcU(s)?gcHikGit(s,0):back()},
+ gcGeri(){const [,k,i]=route[1].split(':');if(+i)return gcHikGit(k,i-1);const s=gcSira[gcSira.indexOf(k)-1];gcHikGit(s||k,0)}
+});
+function gcForm(f,d,id){const g=gcS();
+ if(f.dataset.f==='gcyor'){(g.yor[id]??=[]).push(d.x.trim());save();draw()}
+ if(f.dataset.f==='gcbio'){g.bio=d.c.trim();save();back()}
+ if(f.dataset.f==='gcpay'){const p=S.photos.find(p=>p.id===id);if(!p)return;g.post.unshift({id:uid(),z:Date.now(),r:p.src,a:d.c.trim()});save();gcY.akis=0;gcV='';stack=[['home']];route=['gen','akis'];draw()}
+}
 document.onclick=e=>{const b=e.target.closest('[data-a],[data-go]');if(!b)return;b.dataset.go?go(b.dataset.go,b.dataset.v):A[b.dataset.a](b.dataset.v)};
 const lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean);
 document.onsubmit=e=>{
  e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),id=f.dataset.id;
  for(const k of ['name','num','owner','x'])if(k in d&&!d[k].trim())return;
  if(f.dataset.f==='contact'){const n={name:d.name.trim(),num:d.num.trim(),calls:lines(d.calls),sessiz:!!d.sessiz};if(id){Object.assign(person(id),n);save();back()}else{const c={id:uid(),photo:'',...n};S.contacts.push(c);save();route=['contact',c.id];draw()}}
+ if(f.dataset.f.startsWith('gc'))return gcForm(f,d,id);
  if(f.dataset.f==='note'){if(id)Object.assign(S.notes.find(n=>n.id===id),{x:d.x,t:Date.now()});else S.notes.unshift({id:uid(),x:d.x,t:Date.now()});save();back()}
  if(f.dataset.f==='olay'){((S.events??={})[cal.sec]??=[]).push({id:uid(),x:d.x.trim(),s:d.s});save();draw()}
  if(f.dataset.f==='sehir'){S.city=d.x.trim();save();draw()}
