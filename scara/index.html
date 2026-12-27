@@ -161,6 +161,7 @@ textarea{resize:vertical;min-height:100px}
 .gpr{padding:8px 16px 16px}.gpr .bas{display:flex;align-items:center;gap:18px}.gpr .bas .hal{width:88px;height:88px;margin:0;flex:none}.gpr .bas .av{width:82px;height:82px;font-size:28px}
 .gpr .say2{display:flex;flex:1;justify-content:space-around;text-align:center;font-size:13px;color:var(--dim)}.gpr .say2 b{display:block;font-size:18px;color:var(--text)}
 .gpr .acts{margin:14px 0 0;gap:8px}.gpr .acts .btn{padding:9px 6px;min-height:44px;font-size:15px}
+.gpr .say2 button{min-height:44px}.gls{padding:0 14px}.gls .kis{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left}.gls .btn{flex:none;padding:7px 12px;min-height:40px;font-size:14px}
 .gyr{display:flex;gap:10px;padding:9px 14px;font-size:15px}.gyr .av{width:34px;height:34px;font-size:14px}.gyr>span:last-child{overflow-wrap:anywhere;min-width:0}
 .gst{flex:1;position:relative;background:#000 center/contain no-repeat;display:flex;flex-direction:column;min-height:0}
 .gst .gyz{position:absolute;inset:0;aspect-ratio:auto;height:100%}
@@ -574,16 +575,40 @@ const GH={
 const GB=[['kazuha','gönderini beğendi.','2 sa','p9'],['miko','gönderine yorum yaptı: "Hayır 🦊"','2 g','p9'],['durin','gönderine yorum yaptı: "Şapkayı nereden aldın?"','5 g','p12'],['durin','seni takip etmeye başladı. Tekrar.','5 g'],['cyno','seni bir şakada etiketledi.','1 hf','p18'],['raiden','yanlışlıkla gönderini beğendi.','1 ay','p20'],['raiden','beğenisini geri aldı.','1 ay','p20'],['diluc','takip isteğini reddetti. Üçüncü kez.','1 ay']];
 const GR=['#2f7f94,#24346e','#6b3fa3,#2a2358','#a67a35,#5c2f45','#23808f,#1d3a5c','#8e2f4c,#2b1c46'];
 const GS={kalp:'<path d="M12 20S3.5 15 3.5 8.8A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.5 2.4C20.5 15 12 20 12 20z"/>',yorum:'<path d="M12 4c5 0 9 3.2 9 7.5S17 19 12 19c-1 0-2-.1-3-.4L4 20.5l1.2-4C3.8 15.2 3 13.4 3 11.5 3 7.2 7 4 12 4z"/>',kaydet:'<path d="M6 4h12v16l-6-4.5L6 20z"/>',ev:'<path d="M4 11l8-7 8 7v9h-5.5v-5.5h-5V20H4z"/>',ara:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',yeni:'<rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8.5v7M8.5 12h7"/>',kisi:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/>'};
+/* Rehberde olmayan hesaplar: takip edilebilir, gönderileri gizlidir */
+const GX={
+ '@kaeya.a':{ad:'Kaeya',b:'Abime sormayın, bana sorun 😌',f:'22 B',g:640},
+ '@paimon':{ad:'Paimon',b:'Yemek ısmarlayanı takip ederim!',f:'5 Mn',g:2},
+ '@tighnari':{ad:'Tighnari',b:'O mantarı yemeyin.',f:'71 B',g:94},
+ '@jean':{ad:'Jean',b:'Mesai saatleri: hep.',f:'130 B',g:51}
+};
+/* Kim kimi takip ediyor */
+const GT={
+ kazuha:['me','miko','nahida','raiden','durin','cyno'],raiden:['miko'],
+ miko:['me','raiden','kazuha','nahida','arlecchino','diluc','cyno','durin','@kaeya.a','@paimon'],
+ nahida:['me','kazuha','durin','cyno','miko','@tighnari','@paimon'],arlecchino:[],
+ diluc:['@jean'],cyno:['me','nahida','durin','kazuha','@tighnari'],
+ durin:['me','kazuha','nahida','cyno','miko','raiden','diluc','arlecchino','@kaeya.a','@paimon','@tighnari','@jean'],
+ niwa:['me'],'@kaeya.a':['me','diluc','miko','@jean'],'@paimon':['me','diluc'],'@tighnari':['cyno','nahida'],'@jean':['diluc','@kaeya.a']
+};
+const gcTk=k=>k[0]==='@'?!!gcS().tak?.[k]:!gcS().bir[k];
+const gcHepsi=()=>[...S.contacts.map(gcKey),...Object.keys(GX)];
+const gcTakip=k=>k==='me'?gcHepsi().filter(gcTk):(GT[k]||[]).filter(x=>gcU(x)&&!(x==='me'&&gcS().cik?.[k]));
+const gcTakipci=k=>[...(k!=='me'&&gcTk(k)?['me']:[]),...gcHepsi().filter(x=>x!==k&&gcTakip(x).includes(k))];
+const gcF=u=>u.k==='me'?String(gcTakipci('me').length):/^[\d.]+$/.test(u.f)?(+u.f.replace(/\./g,'')+(u.k[0]==='@'?+gcTk(u.k):gcTk(u.k)-1)).toLocaleString('tr-TR'):u.f;
+const gcG=u=>u.k==='me'?gcTakip('me').length:Math.max(u.g,gcTakip(u.k).length)-(gcS().cik?.[u.k]?1:0);
+const gcTus=k=>`<button class="btn ${gcTk(k)?'sec':''}" data-a="gcTakip" data-v="${esc(k)}">${gcTk(k)?'Takiptesin':'Takip et'}</button>`;
+let gcSnap={v:'',l:[]}; // liste açıkken takipten çıkarılan kişi hemen kaybolmasın
 const gcS=()=>S.gc??={like:{},kay:{},yor:{},post:[],gor:{},bir:{},sil:{}};
 const gcAd=x=>String(x).toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u'})[c]).replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,'')||'kisi';
 const gcKey=c=>GK[c.kayit]?c.kayit:(c.name.startsWith('Niwa')||digits(c.num)==='05000000204')?'niwa':c.id;
-const gcU=k=>{if(k==='me')return {k,h:gcAd(S.owner),b:S.gc?.bio??'Takip etmeyin.',f:'9',g:8,av:avOwner()};const c=S.contacts.find(c=>gcKey(c)===k);return c&&{k,h:gcAd(c.name),b:'',f:'0',g:0,...GK[k],c,av:av(c)}};
+const gcU=k=>{if(k==='me')return {k,h:gcAd(S.owner),ad:S.owner,b:S.gc?.bio??'Takip etmeyin.',f:'9',g:8,av:avOwner()};if(GX[k])return {k,h:k.slice(1),...GX[k],av:`<span class="av" style="background-color:${COLORS[k.length%5]}">${GX[k].ad[0]}</span>`};const c=S.contacts.find(c=>gcKey(c)===k);return c&&{k,h:gcAd(c.name),ad:c.name,b:'',f:'1',g:0,...GK[k],c,av:av(c)}};
 const gcHep=()=>{const g=gcS();return [...g.post.map(p=>({...p,u:'me',t:gcZ(p.z),n:Math.min(6,Math.floor((Date.now()-p.z)/20000)),k:[]})),...GP].filter(p=>!g.sil[p.id]&&gcU(p.u))};
 const gcZ=z=>{const d=Math.floor((Date.now()-z)/6e4);return d<1?'şimdi':d<60?d+' dk':d<1440?Math.floor(d/60)+' sa':Math.floor(d/1440)+' g'};
 const gcBul=id=>gcHep().find(p=>p.id===id);
 const gcRenk=id=>GR[[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%GR.length];
 const gcYz=(x,id,e='span')=>`<${e} class="gyz" style="white-space:pre-line;background:linear-gradient(150deg,${gcRenk(id)})">${esc(x)}</${e}>`;
-const gcIsim=k=>{if(k[0]==='@')return `<b>${esc(k.slice(1))}</b>`;const u=gcU(k);return `<b ${u?`data-go="gen" data-v="profil:${esc(k)}" style="cursor:pointer"`:''}>${esc(u?.h||GK[k]?.h||'silinmiş hesap')}</b>`};
+const gcIsim=k=>{const u=gcU(k);return `<b ${u?`data-go="gen" data-v="profil:${esc(k)}" style="cursor:pointer"`:''}>${esc(u?.h||GK[k]?.h||'silinmiş hesap')}</b>`};
 const gcYor=p=>[...(p.k||[]),...(gcS().yor[p.id]||[]).map(x=>['me',x])];
 const gcSay=p=>(p.n+(gcS().like[p.id]?1:0)).toLocaleString('tr-TR');
 function gcKart(p){const g=gcS(),u=gcU(p.u),y=gcYor(p);
@@ -598,24 +623,28 @@ const gcHikler=()=>{const g=gcS();return Object.keys(GH).filter(k=>gcU(k)&&!g.bi
 let gcSira=[],gcT,gcSon={id:'',z:0};const gcY={};let gcV='';
 const GV={
  akis:()=>`<header class="gh"><h1>GenChat</h1></header><div class="gcs"><div class="hik">${gcHikler().map(k=>{const u=gcU(k);return `<button data-a="gcHik" data-v="${k}">${gcHal(k,u.av)}<span>${esc(u.h)}</span></button>`}).join('')}</div>${gcHep().filter(p=>!gcS().bir[p.u]).map(gcKart).join('')}<p class="empty">Hepsi bu kadar. Telefonu bırak artık.</p></div>${gcAlt('akis')}`,
- ara:()=>`<header><input id="gcara" placeholder="Ara" aria-label="Kişi ara" autocomplete="off" style="margin:0"></header><div class="gcs"><div id="gcson" hidden style="padding:0 14px">${S.contacts.map(c=>{const u=gcU(gcKey(c));return `<button class="row" data-ad="${esc((u.h+' '+c.name).toLocaleLowerCase('tr'))}" data-go="gen" data-v="profil:${u.k}">${u.av}<span class="g"><b>${esc(u.h)}</b><small>${esc(c.name)}</small></span></button>`}).join('')}<p class="empty" hidden>Böyle biri yok.</p></div><div id="gckes">${gcIzgara([...gcHep()].filter(p=>p.u!=='me').sort((a,b)=>b.n-a.n))}</div></div>${gcAlt('ara')}`,
+ ara:()=>`<header><input id="gcara" placeholder="Ara" aria-label="Kişi ara" autocomplete="off" style="margin:0"></header><div class="gcs"><div id="gcson" hidden style="padding:0 14px">${gcHepsi().map(k=>{const u=gcU(k);return `<button class="row" data-ad="${esc((u.h+' '+u.ad).toLocaleLowerCase('tr'))}" data-go="gen" data-v="profil:${u.k}">${u.av}<span class="g"><b>${esc(u.h)}</b><small>${esc(u.ad)}</small></span></button>`}).join('')}<p class="empty" hidden>Böyle biri yok.</p></div><div id="gckes">${gcIzgara([...gcHep()].filter(p=>p.u!=='me').sort((a,b)=>b.n-a.n))}</div></div>${gcAlt('ara')}`,
  yeni:()=>`<header><h1>Yeni gönderi</h1><button class="tx" data-a="pick" data-v="photo">Cihazdan ekle</button></header><div class="gcs"><p style="padding:0 16px 12px;color:var(--dim)">Paylaşacağın fotoğrafı seç.</p><div class="gz">${S.photos.map(p=>`<button data-go="gen" data-v="yaz:${p.id}" aria-label="Fotoğrafı seç" style="background-image:url(${p.src})"></button>`).join('')||''}</div></div>${gcAlt('yeni')}`,
  yaz:id=>{const p=S.photos.find(p=>p.id===id);return head('Paylaş')+(p?`<form class="scroll" data-f="gcpay" data-id="${id}"><img src="${p.src}" alt="" style="display:block;width:100%;max-height:330px;object-fit:contain;border-radius:14px"><label>Açıklama<textarea name="c" maxlength="300"></textarea></label><button class="btn" style="width:100%">Paylaş</button></form>`:'<p class="empty">Fotoğraf bulunamadı.</p>')},
  kalp:()=>`<header><h1>Bildirimler</h1></header><div class="gcs">${GB.filter(b=>gcU(b[0])&&!(b[3]&&!gcBul(b[3]))).map(([k,x,t,p])=>{const u=gcU(k);return `<button class="row" style="padding:11px 16px" data-go="gen" data-v="${p?'post:'+p:'profil:'+k}">${u.av}<span class="g"><b style="display:inline">${esc(u.h)}</b> ${esc(x)} <span style="color:var(--dim)">${t}</span></span></button>`}).join('')}</div>${gcAlt('kalp')}`,
  profil:(k,s)=>{const u=gcU(k);if(!u)return head('GenChat')+'<p class="empty">Bu hesap bulunamadı.</p>';const g=gcS(),ben=k==='me',l=gcHep().filter(p=>p.u===k),kay=s==='kay';
-  return head(u.h)+`<div class="gcs"><div class="gpr"><div class="bas"><button ${GH[k]?`data-a="gcHik" data-v="${k}" aria-label="Hikâyeyi aç"`:''}>${gcHal(k,u.av)}</button><span class="say2"><span><b>${l.length}</b>gönderi</span><span><b>${u.f}</b>takipçi</span><span><b>${ben?S.contacts.filter(c=>!g.bir[gcKey(c)]).length:u.g}</b>takip</span></span></div>
-  <b style="display:block;margin-top:12px">${esc(ben?S.owner:u.c.name)}</b><p style="white-space:pre-line">${esc(u.b)}</p>
-  <div class="acts">${ben?`<button class="btn sec" data-go="gen" data-v="bio">Profili düzenle</button><button class="btn sec" data-a="gcTab" data-v="${kay?'profil:me':'profil:me:kay'}">${kay?'Gönderilerim':'Kaydedilenler'}</button>`:`<button class="btn ${g.bir[k]?'':'sec'}" data-a="gcTakip" data-v="${k}">${g.bir[k]?'Takip et':'Takiptesin'}</button><button class="btn sec" data-go="chat" data-v="${u.c.id}">Mesajlar</button><button class="btn sec" data-a="call" data-v="${esc(u.c.num)}">Ara</button>`}</div></div>
-  ${(kay?gcHep().filter(p=>g.kay[p.id]):l).length?gcIzgara(kay?gcHep().filter(p=>g.kay[p.id]):l):`<p class="empty">${kay?'Kaydettiğin gönderi yok.':'Henüz gönderi yok.'}</p>`}</div>${gcAlt(ben?'profil:me':'')}`},
+  return head(u.h)+`<div class="gcs"><div class="gpr"><div class="bas"><button ${GH[k]?`data-a="gcHik" data-v="${k}" aria-label="Hikâyeyi aç"`:''}>${gcHal(k,u.av)}</button><span class="say2"><span><b>${l.length}</b>gönderi</span><button data-go="gen" data-v="liste:${esc(k)}:ci"><b>${gcF(u)}</b>takipçi</button><button data-go="gen" data-v="liste:${esc(k)}:ip"><b>${gcG(u)}</b>takip</button></span></div>
+  <b style="display:block;margin-top:12px">${esc(u.ad)}</b><p style="white-space:pre-line">${esc(u.b)}</p>
+  <div class="acts">${ben?`<button class="btn sec" data-go="gen" data-v="bio">Profili düzenle</button><button class="btn sec" data-a="gcTab" data-v="${kay?'profil:me':'profil:me:kay'}">${kay?'Gönderilerim':'Kaydedilenler'}</button>`:gcTus(k)+(u.c?`<button class="btn sec" data-go="chat" data-v="${u.c.id}">Mesajlar</button><button class="btn sec" data-a="call" data-v="${esc(u.c.num)}">Ara</button>`:'')}</div></div>
+  ${(kay?gcHep().filter(p=>g.kay[p.id]):l).length?gcIzgara(kay?gcHep().filter(p=>g.kay[p.id]):l):`<p class="empty">${kay?'Kaydettiğin gönderi yok.':u.c||ben?'Henüz gönderi yok.':'Bu hesabın gönderileri gizli.'}</p>`}</div>${gcAlt(ben?'profil:me':'')}`},
+ liste:(k,t)=>{const u=gcU(k);if(!u)return head('GenChat')+'<p class="empty">Bu hesap bulunamadı.</p>';
+  const v='liste:'+k+':'+t,ci=t==='ci',ben=k==='me';if(gcSnap.v!==v)gcSnap={v,l:ci?gcTakipci(k):gcTakip(k)};
+  const l=gcSnap.l.map(x=>gcU(x)).filter(Boolean),top=ci?gcF(u):gcG(u),cik=gcS().cik||{},n=/^[\d.]+$/.test(top)?+String(top).replace(/\./g,'')-l.length:1;
+  return head(u.h)+`<nav class="tabs" style="border-top:0;border-bottom:1px solid var(--line)">${[['ci',gcF(u)+' takipçi'],['ip',gcG(u)+' takip']].map(([a,b])=>`<button class="${a===t?'on':''}" data-a="gcTab" data-v="liste:${esc(k)}:${a}">${b}</button>`).join('')}</nav><div class="gcs gls">${l.map(x=>`<div class="row"><button class="kis" data-go="gen" data-v="profil:${esc(x.k)}">${x.av}<span class="g"><b>${esc(x.h)}</b><small>${esc(x.ad)}</small></span></button>${x.k==='me'?'':ben&&ci?(gcTk(x.k)?'':gcTus(x.k))+`<button class="btn sec" data-a="gcCikar" data-v="${esc(x.k)}">${cik[x.k]?'Geri al':'Çıkar'}</button>`:gcTus(x.k)}</div>`).join('')}${!l.length&&!(n>0&&!ben)?`<p class="empty">${ci?'Henüz takipçi yok.':'Kimseyi takip etmiyor.'}</p>`:!ben&&n>0?`<p class="empty" style="padding:24px">${l.length?'Tanımadığın başka kişiler de var.':'Buradakilerin hiçbirini tanımıyorsun.'}</p>`:''}</div>`},
  bio:()=>head('Profili düzenle')+`<form class="scroll" data-f="gcbio"><div style="text-align:center">${avOwner('big')}<button type="button" class="tx" data-a="pick" data-v="owner">Profil fotoğrafı seç</button></div><label>Hakkında<textarea name="c" maxlength="120">${esc(gcU('me').b)}</textarea></label><button class="btn" style="width:100%">Kaydet</button></form>`,
  post:id=>{const p=gcBul(id);return head('Gönderi',p?.u==='me'?`<button class="tx" data-a="gcSil" data-v="${id}">Sil</button>`:'')+`<div class="gcs">${p?gcKart(p):'<p class="empty">Bu gönderi silinmiş.</p>'}</div>`},
- yorum:id=>{const p=gcBul(id);if(!p)return head('Yorumlar')+'<p class="empty">Bu gönderi silinmiş.</p>';const sat=([k,x])=>{const u=k[0]==='@'?null:gcU(k);return `<div class="gyr">${u?u.av:`<span class="av" style="background:var(--dim)">${esc((GK[k]?.h||k.replace('@',''))[0])}</span>`}<span>${gcIsim(k)} ${esc(x)}</span></div>`};
+ yorum:id=>{const p=gcBul(id);if(!p)return head('Yorumlar')+'<p class="empty">Bu gönderi silinmiş.</p>';const sat=([k,x])=>{const u=gcU(k);return `<div class="gyr">${u?u.av:`<span class="av" style="background:var(--dim)">${esc((GK[k]?.h||k.replace('@',''))[0])}</span>`}<span>${gcIsim(k)} ${esc(x)}</span></div>`};
   return head('Yorumlar')+`<div class="gcs" id="chat">${sat([p.u,p.a||p.y])}<hr style="border:0;border-top:1px solid var(--line);margin:4px 14px">${gcYor(p).map(sat).join('')||'<p class="empty">Henüz yorum yok.</p>'}</div><form class="send" data-f="gcyor" data-id="${id}"><input name="x" required maxlength="200" placeholder="Yorum ekle" aria-label="Yorum" autocomplete="off"><button class="btn">Gönder</button></form>`},
  hik:(k,i)=>{const u=gcU(k),l=GH[k],s=l[i];return `<div class="gst" style="${s.r?`background-image:url(${s.r})`:''}">${s.y?gcYz(s.y,k+i,'div'):''}<div class="cb">${l.map((_,n)=>`<i class="${n<i?'bit':n==i?'sim':''}"></i>`).join('')}</div><div class="kim">${u.av}<b>${esc(u.h)}</b><button class="back" data-a="back" aria-label="Kapat">×</button></div><div class="yn"><button data-a="gcGeri" aria-label="Önceki"></button><button data-a="gcIle" aria-label="Sonraki"></button></div>${s.x?`<p class="alt">${esc(s.x)}</p>`:''}</div>`}
 };
 V.gen=(v='')=>{const [s,...a]=(v||'akis').split(':');return GV[s](...a)};
 function gcKur(){ // çizimden sonra: kaydırma yeri ve hikâye süresi
- clearTimeout(gcT);gcV='';if(route[0]!=='gen')return;const v=route[1]||'akis',e=$('.gcs');
+ clearTimeout(gcT);gcV='';if(route[0]!=='gen'||route[1]!==gcSnap.v)gcSnap={v:'',l:[]};if(route[0]!=='gen')return;const v=route[1]||'akis',e=$('.gcs');
  if(e&&e.id!=='chat'){gcV=v;e.scrollTop=gcY[v]||0}
  if(v.startsWith('hik:'))gcT=setTimeout(()=>A.gcIle(),5000);
 }
@@ -628,7 +657,8 @@ Object.assign(A,{
  gcKalp(id){const l=gcS().like;l[id]?delete l[id]:l[id]=1;save();gcYenile(id)},
  gcKay(id){const l=gcS().kay;l[id]?delete l[id]:l[id]=1;save();gcYenile(id)},
  gcCift(id){const z=Date.now(),cift=gcSon.id===id&&z-gcSon.z<400;gcSon={id:cift?'':id,z};if(!cift)return;gcS().like[id]=1;save();gcYenile(id);const e=view.querySelector(`[data-p="${id}"] .gres`);if(e){e.insertAdjacentHTML('beforeend',`<span class="gkalp">${cz(GS.kalp)}</span>`);setTimeout(()=>e.querySelector('.gkalp')?.remove(),850)}},
- gcTakip(k){const b=gcS().bir;b[k]?delete b[k]:b[k]=1;save();draw()},
+ gcCikar(k){const c=gcS().cik??={};c[k]?delete c[k]:c[k]=1;save();draw()},
+ gcTakip(k){const b=k[0]==='@'?(gcS().tak??={}):gcS().bir;b[k]?delete b[k]:b[k]=1;save();draw()},
  async gcSil(id){if(!await onay('Gönderi silinsin mi?'))return;const g=gcS();if(g.post.some(p=>p.id===id))g.post=g.post.filter(p=>p.id!==id);else g.sil[id]=1;save();back()},
  gcHik(k){gcSira=gcHikler();if(!gcSira.includes(k))gcSira=[k];stack.push(route);gcHikGit(k,0)},
  gcIle(){const [,k,i]=route[1].split(':');if(+i+1<GH[k].length)return gcHikGit(k,+i+1);const s=gcSira[gcSira.indexOf(k)+1];s&&gcU(s)?gcHikGit(s,0):back()},
