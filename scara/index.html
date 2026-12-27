@@ -365,6 +365,17 @@ const SESLER={kazuha:[
 ]};
 let calan=null;
 const WEB=location.protocol.startsWith('http');let ac=null;const tampon=new Map();
+// iPhone sessiz moddayken de çalsın: sayfa sesi "medya" sayılır
+let sessizAc=null;
+function medyaSesi(){try{
+ if(navigator.audioSession){navigator.audioSession.type='playback';return}
+ if(sessizAc||!/iPhone|iPad/.test(navigator.userAgent))return;
+ const n=8000,d=new DataView(new ArrayBuffer(44+n)),y=(o,s)=>[...s].forEach((c,i)=>d.setUint8(o+i,c.charCodeAt(0)));
+ y(0,'RIFF');d.setUint32(4,36+n,true);y(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);y(36,'data');d.setUint32(40,n,true);
+ for(let i=0;i<n;i++)d.setUint8(44+i,128);
+ sessizAc=new Audio(URL.createObjectURL(new Blob([d],{type:'audio/wav'})));sessizAc.loop=true;sessizAc.play().catch(()=>{sessizAc=null});
+}catch{}}
+if(WEB)addEventListener('click',medyaSesi,true);
 if(WEB)for(const e of ['pointerup','click'])addEventListener(e,()=>{try{ac??=new (window.AudioContext||webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}},true);
 const yukle=u=>{if(!tampon.has(u)){const y=fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no)));y.catch(()=>tampon.delete(u));tampon.set(u,y)}return tampon.get(u)};
 async function webCal(k){
