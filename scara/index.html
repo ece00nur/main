@@ -156,7 +156,7 @@ textarea{resize:vertical;min-height:100px}
 .gd .bg{color:#f0607a}.gd .bg svg,.gd .kd svg{fill:currentColor}
 .gx{padding:0 14px;font-size:15px;overflow-wrap:anywhere}.gx p{margin-top:3px}.gx button{color:var(--dim);padding:6px 0}.gx small{color:var(--dim)}
 .gt{display:flex;border-top:1px solid var(--line)}.gt button{flex:1;height:50px;display:grid;place-items:center;color:var(--dim)}.gt .on{color:var(--gold)}
-.gz{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.gz button{aspect-ratio:1;overflow:hidden;background:50% 22%/cover}
+.gz{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.gz button{padding:0;aspect-ratio:1;overflow:hidden;background:50% 22%/cover}
 .gz .gyz{padding:8px;font-size:12px;line-height:1.3;overflow:hidden}
 .gpr{padding:8px 16px 16px}.gpr .bas{display:flex;align-items:center;gap:18px}.gpr .bas .hal{width:88px;height:88px;margin:0;flex:none}.gpr .bas .av{width:82px;height:82px;font-size:28px}
 .gpr .say2{display:flex;flex:1;justify-content:space-around;text-align:center;font-size:13px;color:var(--dim)}.gpr .say2 b{display:block;font-size:18px;color:var(--text)}
@@ -547,6 +547,7 @@ const GP=[
  {"id": "n22", "u": "raiden", "t": "3 sa", "r": "gen/mutfak.jpg", "a": "Yemek yapıyorum.", "n": 91000, "k": [["me", "Kaçın."], ["miko", "İtfaiyeyi aradım bile."], ["raiden", "Henüz yanmadı."]]},
  {"id": "n2", "u": "kazuha", "t": "4 sa", "r": "gen/ikili.jpg", "f": "2/1", "a": "Yeni profil fotoğraflarımız. Biri benim, biri onun.", "n": 5210, "k": [["me", "Ben bunu kabul etmedim."], ["kazuha", "Pembe olan senin 🍁"], ["miko", "Tam isabet."]]},
  {id:'p3',u:'cyno',t:'5 sa',y:'Balık neden bilgisayar kullanmaz? Ağa takılmaktan korkar.',a:'Burada "ağ" hem balık ağı hem internet ağı anlamında kullanılmıştır.',n:12,k:[['nahida','Açıklaması da güzeldi 🌱'],['me','Takibi bırakıyorum.'],['cyno','Devamı yarın.']]},
+ {"id": "n39", "u": "@ayato", "t": "5 sa", "r": "gen/pipet.jpg", "a": "Toplantının üçüncü saati.", "n": 48200, "k": [["miko", "Dinliyormuş gibi yap."], ["@ayato", "Yapıyorum."], ["raiden", "Toplantı benimleydi."]]},
  {"id": "n3", "u": "@kaeya.a", "t": "6 sa", "r": "gen/yolculuk.jpg", "a": "Abim araba kullanmama çok güveniyor.", "n": 18200, "k": [["diluc", "Durdur arabayı."], ["@kaeya.a", "Fren hangisiydi?"], ["me", "Bu yolculuğu izlemek için para veririm."]]},
  {"id": "n23", "u": "durin", "t": "7 sa", "r": "gen/kus.jpg", "a": "Ormanda çok nadir bir kuş gördüm!", "n": 3300, "k": [["kazuha", "Sesi de güzeldir."], ["me", "Sil şunu."], ["durin", "KUŞ KONUŞTU!!"]]},
  {id:'p4',u:'diluc',t:'8 sa',r:'galeri/14.jpg',a:'Kapanış saati geçti. Bu ikisini tanıyan varsa gelip alsın.',n:934,k:[['me','Selam kızıl.'],['diluc','Yine mi sen?'],['@kaeya.a','Ben tanıyorum, abi 😌'],['diluc','Sen konuşma.']]},
@@ -556,17 +557,22 @@ const GP=[
  {"id": "n5", "u": "diluc", "t": "12 sa", "r": "gen/araba.jpg", "a": "Ben geldiğimde zaten yanıyordu.", "n": 7700, "k": [["@kaeya.a", "O benim arabamdı."], ["diluc", "Biliyorum."], ["arlecchino", "Güzel iş."]]},
  {"id": "n25", "u": "me", "t": "13 sa", "r": "gen/gul.jpg", "a": "Yanlışlıkla açılmış kamera. Gül de oradaydı.", "n": 820, "k": [["kazuha", "Gülü kurutup sakladım 🍁"], ["miko", "Yanlışlıkla, tabii."], ["raiden", "Bahçemden mi kopardın."]]},
  {"id": "n6", "u": "durin", "t": "14 sa", "r": "gen/roportaj.jpg", "a": "İlk röportajımı yaptım! Hiçbir şey söylemedi ama çok iyi dinledi!", "n": 2100, "k": [["nahida", "Sorularını çok merak ettim 🌱"], ["cyno", "Geyik muhabbeti."], ["cyno", "Şakaydı. Çünkü o bir geyik."]]},
+ {"id": "n43", "u": "@paimon", "t": "16 sa", "y": "Bugünün menüsü: öğle yemeği, ikinci öğle yemeği, akşam yemeği provası.", "a": "Paimon diyette!", "n": 88000, "k": [["diluc", "Borcun duruyor."], ["@paimon", "Paimon seni duyamıyor!"]]},
+ {"id": "n49", "u": "nahida", "t": "17 sa", "y": "Bugün bir ağaçla konuştum. Hiç sözümü kesmedi.", "a": "Bazılarına örnek olsun.", "n": 7400, "k": [["me", "Bana mı diyorsun?"], ["nahida", "Kitabı getirince konuşuruz."]]},
+ {"id": "n45", "u": "@tighnari", "t": "18 sa", "y": "Mantar rehberi\n1. Yeme.\n2. Yine yeme.\n3. Yediysen bana gelme.", "a": "Bu hafta dördüncü kişi.", "n": 8700, "k": [["durin", "Mor olan sayılır mı?"], ["@tighnari", "DURİN BEKLE GELİYORUM"]]},
  {id:'p6',u:'kazuha',t:'1 g',r:'galeri/12.jpg',a:'Bu gece gökyüzü, yazamadığım bir şiir kadar uzundu.',n:4120,k:[['me','Üşüdüm diye erken döndük, onu da yaz.'],['kazuha','Pelerinimi verdim ama 🍁']]},
  {"id": "n26", "u": "raiden", "t": "1 g", "r": "gen/bank.jpg", "a": "Dinleniyorum. Yardım gerekmiyor.", "n": 77700, "k": [["miko", "Üç saattir öyle."], ["cyno", "Buna \"bank hesabı\" denir."], ["me", "Tanımıyorum."]]},
  {"id": "n7", "u": "@paimon", "t": "1 g", "r": "gen/yemek.jpg", "o": "70%", "a": "Paimon çok heyecanlı! Hesabı kim ödeyecek acaba?", "n": 45000, "k": [["arlecchino", "Sen."], ["@paimon", "PAIMON BİRDEN ÇOK HASTALANDI"], ["me", "Tatlıyı da söyle, son yemeğin olabilir."]]},
  {id:'p7',u:'raiden',t:'1 g',r:'galeri/10.jpg',a:'Tapınak. Basamakları temiz tutun.',n:88410,k:[['miko','Ne duygusal bir açıklama.'],['raiden','Teşekkür ederim.']]},
  {"id": "n8", "u": "miko", "t": "1 g", "r": "gen/dango.jpg", "a": "Dolaptaki son dangoyu kim yedi?", "n": 27800, "k": [["raiden", "Bilmiyorum."], ["miko", "Ağzında susam var, Ei."], ["me", "Ben gördüm. O yedi."]]},
+ {"id": "n47", "u": "@jean", "t": "1 g", "y": "Bugün izin günüm. Ofisten bildiriyorum.", "a": "Sadece iki rapor kaldı.", "n": 19400, "k": [["@kaeya.a", "Eve git, şefim."], ["@jean", "Senin raporun da kayıp, Kaeya."], ["@kaeya.a", "Ben gideyim o zaman."]]},
  {"id": "n27", "u": "kazuha", "t": "2 g", "r": "gen/kel.jpg", "a": "Rüzgâr bu sefer biraz sert esti.", "n": 15000, "k": [["me", "Işığı kapatın, gözüm acıdı."], ["nahida", "Yapraklar da dökülür, yeniden çıkar 🌱"], ["cyno", "Kel alaka."]]},
  {"id": "n9", "u": "arlecchino", "t": "2 g", "r": "gen/goz.jpg", "a": "Bunu Lyney paylaştı. Lyney cezalı.", "n": 120500, "k": [["nahida", "Ama çok güzel çıkmışsınız 🌱"], ["arlecchino", "...Cezası bir gün azaldı."]]},
  {id:'p8',u:'nahida',t:'2 g',r:'galeri/13.jpg',a:'Kitabın teslim tarihi üç hafta önceydi. Ama öyle güzel okuyordu ki bölmedim.',n:6032,k:[['me','Bitince getireceğim.'],['nahida','Bunu üç hafta önce de söylemiştin 🌱']]},
  {"id": "n28", "u": "raiden", "t": "2 g", "r": "gen/eidango.jpg", "a": "Dolaptaki dangoyu kimin yediğini bilmiyorum.", "n": 99500, "k": [["miko", "Elindeki ne?"], ["raiden", "Kanıt."]]},
  {"id": "n10", "u": "@kaeya.a", "t": "2 g", "r": "gen/sarilma.jpg", "a": "Abim sonunda hesabı ödeyecek birini bulduğunu sanıyor.", "n": 39100, "c": "Görsel: Alia_<3 · HoYoLAB", "k": [["me", "Düğün ne zaman?"], ["diluc", "Sil bunu."], ["@zhongli", "Cüzdanımı yanıma almamışım."]]},
  {id:'p9',u:'me',t:'2 g',r:'galeri/9.jpg',a:'Kazuha ısrar etti.',n:317,k:[['kazuha','İlk pozu sen verdin.'],['me','Yorumlar kapatılabiliyor mu?'],['miko','Hayır 🦊']]},
+ {"id": "n40", "u": "@ayato", "t": "2 g", "r": "gen/boba.jpg", "a": "Küçük boy istemiştim.", "n": 73500, "k": [["me", "Bunu otobüse nasıl bindirdin?"], ["@ayato", "Ona da bilet aldım."], ["durin", "BEN DE İSTİYORUM!!"]]},
  {"id": "n29", "u": "cyno", "t": "3 g", "r": "gen/kas.jpg", "f": "2/1", "a": "Şakamı anlattıktan sonra Kazuha.", "n": 640, "k": [["kazuha", "Düşünüyordum."], ["cyno", "Açıklayabilirim."], ["me", "Lütfen açıklama."]]},
  {"id": "n11", "u": "miko", "t": "3 g", "r": "gen/dal.jpg", "a": "Ayato festival bütçesini kısmak istedi. Konuştuk, anlaştık.", "n": 52300, "c": "Çizim: @daya.sketch", "k": [["@ayato", "Bütçe iki katına çıkarıldı."], ["raiden", "Tapınağın ağacını yerine koy."]]},
  {id:'p10',u:'arlecchino',t:'3 g',y:'Evde üç kural vardır. Üçü de sessizliktir.',a:'Çocuklar için hatırlatma.',n:21077,k:[['durin','Merhaba!!!'],['arlecchino','Dört kural oldu.']]},
@@ -577,6 +583,7 @@ const GP=[
  {"id": "n13", "u": "@kaeya.a", "t": "4 g", "r": "gen/park.jpg", "a": "Çocukluk fotoğrafımız. Hiç değişmedik.", "n": 16900, "k": [["diluc", "Sıra bendeydi."], ["@kaeya.a", "Yirmi yıl oldu, abi."], ["diluc", "Sıra hâlâ bende."]]},
  {id:'p12',u:'me',t:'5 g',r:'galeri/11.jpg',a:'Şapkayı sormayın.',n:502,k:[['durin','Şapkayı nereden aldın?'],['cyno','Şapkadan ne çıkar? Sen.'],['me','Engellendiniz.']]},
  {"id": "n32", "u": "me", "t": "5 g", "r": "gen/selam.jpg", "a": "Yorum yazacaklara cevabım.", "n": 1300, "c": "Çizim: @mybel__o", "k": [["cyno", "Ama bir şakam vardı."], ["me", "Görsele bak."]]},
+ {"id": "n41", "u": "@ayato", "t": "5 g", "r": "gen/yanak.jpg", "a": "Thoma \"gülümse\" dedi. Gülümsüyorum.", "n": 55100, "c": "Çizim: @yolkmint2_gnsn", "k": [["miko", "Çok inandırıcı."], ["me", "Yüzüm ağrıdı bakarken."]]},
  {"id": "n14", "u": "arlecchino", "t": "6 g", "r": "gen/gunaydin.jpg", "a": "Günaydın.", "n": 143000, "k": [["me", "Bunun anlamını biliyor musun?"], ["arlecchino", "Lyney \"iyi günler\" demek dedi."], ["me", "Lyney çok cesur."]]},
  {id:'p13',u:'kazuha',t:'1 hf',r:'galeri/8.jpg',a:'İki dango, bir huysuz.',n:3377,k:[['me','Üç dango. Birini sen yedin.']]},
  {"id": "n33", "u": "raiden", "t": "1 hf", "r": "gen/bilmem.jpg", "a": "Telefonum neden kendi kendine fotoğraf çekiyor.", "n": 84000, "k": [["miko", "Düğmeye basıyorsun."], ["raiden", "Hangi düğme."]]},
@@ -585,11 +592,15 @@ const GP=[
  {"id": "n34", "u": "miko", "t": "1 hf", "r": "gen/bulanik.jpg", "a": "Kameraya \"acele etme\" dedim. Dinlemedi.", "n": 40400, "k": [["arlecchino", "Net değil."], ["miko", "Gizemli."]]},
  {"id": "n16", "u": "arlecchino", "t": "1 hf", "r": "gen/cicek.jpg", "a": "Lynette yapıştırdı. Kalabilir.", "n": 77100, "k": [["nahida", "Çok yakışmış 🌱"], ["miko", "Bunu poster yapıyorum."], ["arlecchino", "Yapmıyorsun."]]},
  {id:'p15',u:'nahida',t:'1 hf',r:'galeri/6.jpg',a:'Uyuyamayanlara: Ay da ayakta, yalnız değilsin.',n:9120,k:[['me','Ben uyumuyorum zaten.'],['nahida','O yüzden paylaştım.']]},
+ {"id": "n44", "u": "@paimon", "t": "1 hf", "y": "Paimon acil durum yiyeceği DEĞİLDİR!", "a": "Son kez söylüyor!!!", "n": 990000, "k": [["me", "Acil bir durum olmadı henüz."], ["cyno", "Aç-il durum."]]},
+ {"id": "n46", "u": "@tighnari", "t": "1 hf", "y": "Kulaklarıma dokunmayın. Bu bir rica değil.", "a": "", "n": 26000, "k": [["cyno", "Kulak asmadılar mı?"], ["@tighnari", "Cyno. Dışarı."]]},
  {"id": "n35", "u": "durin", "t": "2 hf", "r": "gen/bayrak.jpg", "a": "Scara hayran kulübünün bayrağı hazır! Üye sayımız: 2!", "n": 5150, "k": [["kazuha", "İkinci üye benim 🍁"], ["me", "Kulübü kapatıyorum."], ["miko", "Üç olduk."]]},
  {"id": "n17", "u": "miko", "t": "2 hf", "r": "gen/fuar.jpg", "a": "Kitap fuarı bu yıl biraz kalabalıktı.", "n": 60200, "c": "Çizim: asirisenpai · Twitter", "k": [["raiden", "Bana sakin geçti demiştin."], ["miko", "Benim için sakindi."]]},
  {id:'p16',u:'durin',t:'2 hf',r:'galeri/15.jpg',a:'GÜLDÜ!!! Kanıtım var!',n:1204,k:[['me','Işık öyle vurmuş.'],['kazuha','Işık çok güzel vurmuş.']]},
  {"id": "n36", "u": "me", "t": "2 hf", "r": "gen/durus.jpg", "a": "Kazuha \"doğal poz veriyorum\" dedi.", "n": 460, "k": [["kazuha", "Rüzgârı dinliyordum."], ["me", "On dakika öyle durdu."]]},
  {"id": "n18", "u": "miko", "t": "2 hf", "r": "gen/rock.jpg", "a": "Tapınakta rock gecesi. Ei ikinci şarkıda uyudu.", "n": 35600, "k": [["raiden", "Gözlerimi dinlendiriyordum."], ["me", "Bu cümle bana tanıdık geldi."]]},
+ {"id": "n42", "u": "@ayato", "t": "2 hf", "y": "Festival bütçesi iki katına çıktı. Sebebini sormayın.", "a": "Boynum iyi, teşekkürler.", "n": 30900, "k": [["miko", "Ne güzel bir haber 🦊"], ["@ayato", "Evet. Kendi isteğimle."]]},
+ {"id": "n48", "u": "@jean", "t": "2 hf", "y": "Dün sekiz saat uyudum. Herkes telaşlanıp doktor çağırdı.", "a": "", "n": 33300, "k": [["diluc", "İyi yapmışlar."], ["nahida", "Bu haftanın en güzel haberi 🌱"]]},
  {id:'p17',u:'miko',t:'3 hf',r:'galeri/1.jpg',a:'Arşivden. Silmem istendi, o yüzden paylaştım.',n:102400,k:[['raiden','Miko.'],['me','...'],['nahida','Bu çok tatlı 🌱']]},
  {"id": "n37", "u": "raiden", "t": "3 hf", "r": "gen/eiselam.jpg", "a": "Miko bu resmin \"saygılarımla\" demek olduğunu söyledi.", "n": 250000, "k": [["miko", "Evet, tam olarak öyle."], ["me", "ANNE SİL"]]},
  {"id": "n19", "u": "miko", "t": "3 hf", "r": "gen/gulus.jpg", "a": "Az önce birinin sırrını öğrendim. Kim olduğunu söylemeyeceğim. Adı S ile başlıyor.", "n": 71000, "k": [["me", "NE ÖĞRENDİN"], ["kazuha", "Ben söylemedim 🍁"]]},
@@ -598,9 +609,14 @@ const GP=[
  {"id": "n20", "u": "arlecchino", "t": "1 ay", "r": "gen/yakin.jpg", "a": "Kamera nasıl kapanıyor.", "n": 203000, "k": [["raiden", "Ben de bulamadım."], ["me", "Siz ikiniz tanışmalısınız."]]},
  {id:'p19',u:'raiden',t:'1 ay',y:'Bu tuş ne işe yarıyor',a:'',n:211000,k:[['miko','Paylaşmaya yarıyor.'],['raiden','Anladım. Nasıl silinir.']]},
  {id:'p20',u:'me',t:'1 ay',r:'galeri/2.jpg',a:'Zorla çekildi.',n:288,k:[['raiden','Dik dur.'],['miko','Çerçeveletiyorum.']]},
- {id:'p21',u:'niwa',t:'çok uzun zaman önce',y:'Bugün birine pilav yapmayı öğrettim. Tencere yandı ama çok güldük.',a:'Yarın yine deneriz.',n:1,k:[['me','Artık yakmıyorum.']]}
+ {id:'p21',u:'niwa',t:'çok uzun zaman önce',y:'Bugün birine pilav yapmayı öğrettim. Tencere yandı ama çok güldük.',a:'Yarın yine deneriz.',n:1,k:[['me','Artık yakmıyorum.']]},
+ {"id": "n50", "u": "niwa", "t": "çok uzun zaman önce", "y": "Kapıya bir çift küçük terlik koydum. Sahibi belli.", "a": "", "n": 1, "k": [["me", "Hâlâ orada mı?"]]}
 ];
 const GH={
+ '@ayato':[{r:'gen/boba.jpg',x:'Bir yudum kaldı.'},{y:'Bugünkü boba içindekiler:\nsüt, çay, tapyoka, siyasi baskı.'}],
+ '@paimon':[{y:'PAIMON ACIKTI!!!\n\n(4 dakika önce yedi)'}],
+ '@tighnari':[{y:'Ormanda sessiz olun.\nAğaçlar değil, ben duyuyorum.'}],
+ '@jean':[{y:'Günaydın Mondstadt!\n\n(saat 04.12)'}],
  kazuha:[{r:'galeri/12.jpg',x:'Bu gece rüzgâr güneyden.'},{y:'Yaprak düştü. Yazacak bir şey buldum.'}],
  miko:[{y:'Oylama: Ei telefonu kullanmayı öğrendi mi?\n\nHayır %100'},{r:'galeri/3.jpg',x:'Çerçevesi hazır 🦊'}],
  durin:[{y:'BUGÜN PANKEK YAPTIM!!!\n\n(biri tavana yapıştı)'},{r:'galeri/5.jpg',x:'yine geldi!!!'}],
@@ -611,24 +627,25 @@ const GH={
  '@kaeya.a':[{r:'gen/yolculuk.jpg',x:'Abim dua ediyor.'},{y:'Güncelleme:\nArabayı bulan olursa yazsın.'}],
  diluc:[{y:'Bu hesabı kim hikâyeye ekledi.\n\nKaeya.'}]
 };
-const GB=[['kazuha','gönderini beğendi.','2 sa','p9'],['miko','gönderine yorum yaptı: "Hayır 🦊"','2 g','p9'],['durin','gönderine yorum yaptı: "Şapkayı nereden aldın?"','5 g','p12'],['durin','seni takip etmeye başladı. Tekrar.','5 g'],['cyno','seni bir şakada etiketledi.','1 hf','p18'],['@kaeya.a','seni bir gönderide etiketledi: "Düğün davetlisi"','2 g','n10'],['raiden','yanlışlıkla gönderini beğendi.','1 ay','p20'],['raiden','beğenisini geri aldı.','1 ay','p20'],['diluc','takip isteğini reddetti. Üçüncü kez.','1 ay']];
+const GB=[['kazuha','gönderini beğendi.','2 sa','p9'],['miko','gönderine yorum yaptı: "Hayır 🦊"','2 g','p9'],['durin','gönderine yorum yaptı: "Şapkayı nereden aldın?"','5 g','p12'],['@ayato','seni festival komitesine ekledi. Sormadı.','4 g'],['durin','seni takip etmeye başladı. Tekrar.','5 g'],['cyno','seni bir şakada etiketledi.','1 hf','p18'],['@kaeya.a','seni bir gönderide etiketledi: "Düğün davetlisi"','2 g','n10'],['raiden','yanlışlıkla gönderini beğendi.','1 ay','p20'],['raiden','beğenisini geri aldı.','1 ay','p20'],['diluc','takip isteğini reddetti. Üçüncü kez.','1 ay']];
 const GR=['#2f7f94,#24346e','#6b3fa3,#2a2358','#a67a35,#5c2f45','#23808f,#1d3a5c','#8e2f4c,#2b1c46'];
 const GS={kalp:'<path d="M12 20S3.5 15 3.5 8.8A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.5 2.4C20.5 15 12 20 12 20z"/>',yorum:'<path d="M12 4c5 0 9 3.2 9 7.5S17 19 12 19c-1 0-2-.1-3-.4L4 20.5l1.2-4C3.8 15.2 3 13.4 3 11.5 3 7.2 7 4 12 4z"/>',kaydet:'<path d="M6 4h12v16l-6-4.5L6 20z"/>',ev:'<path d="M4 11l8-7 8 7v9h-5.5v-5.5h-5V20H4z"/>',ara:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',yeni:'<rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8.5v7M8.5 12h7"/>',kisi:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/>'};
 /* Rehberde olmayan hesaplar: takip edilebilir, gönderileri gizlidir */
 const GX={
+ '@ayato':{ad:'Ayato',foto:'kisiler/ayato.jpg',b:'Kamisato Klanı. İşlerim yolunda, seninkiler de olabilir.\nBoba ☕',f:'870 B',g:118},
  '@kaeya.a':{ad:'Kaeya',foto:'kisiler/kaeya.jpg',b:'Abime sormayın, bana sorun 😌',f:'22 B',g:640},
- '@paimon':{ad:'Paimon',b:'Yemek ısmarlayanı takip ederim!',f:'5 Mn',g:2},
- '@tighnari':{ad:'Tighnari',b:'O mantarı yemeyin.',f:'71 B',g:94},
- '@jean':{ad:'Jean',b:'Mesai saatleri: hep.',f:'130 B',g:51}
+ '@paimon':{ad:'Paimon',foto:'kisiler/paimon.svg',b:'Yemek ısmarlayanı takip ederim!',f:'5 Mn',g:2},
+ '@tighnari':{ad:'Tighnari',foto:'kisiler/tighnari.svg',b:'O mantarı yemeyin.',f:'71 B',g:94},
+ '@jean':{ad:'Jean',foto:'kisiler/jean.svg',b:'Mesai saatleri: hep.',f:'130 B',g:51}
 };
 /* Kim kimi takip ediyor */
 const GT={
  kazuha:['me','miko','nahida','raiden','durin','cyno'],raiden:['miko'],
- miko:['me','raiden','kazuha','nahida','arlecchino','diluc','cyno','durin','@kaeya.a','@paimon'],
+ miko:['me','raiden','kazuha','nahida','arlecchino','diluc','cyno','durin','@kaeya.a','@paimon','@ayato'],
  nahida:['me','kazuha','durin','cyno','miko','@tighnari','@paimon'],arlecchino:[],
  diluc:['@jean'],cyno:['me','nahida','durin','kazuha','@tighnari'],
- durin:['me','kazuha','nahida','cyno','miko','raiden','diluc','arlecchino','@kaeya.a','@paimon','@tighnari','@jean'],
- niwa:['me'],'@kaeya.a':['me','diluc','miko','@jean'],'@paimon':['me','diluc'],'@tighnari':['cyno','nahida'],'@jean':['diluc','@kaeya.a']
+ durin:['me','kazuha','nahida','cyno','miko','raiden','diluc','arlecchino','@kaeya.a','@paimon','@tighnari','@jean','@ayato'],
+ niwa:['me'],'@ayato':['me','miko','raiden','kazuha','@kaeya.a'],'@kaeya.a':['me','diluc','miko','@jean'],'@paimon':['me','diluc'],'@tighnari':['cyno','nahida'],'@jean':['diluc','@kaeya.a']
 };
 const gcTk=k=>k[0]==='@'?!!gcS().tak?.[k]:!gcS().bir[k];
 const gcHepsi=()=>[...S.contacts.map(gcKey),...Object.keys(GX)];
@@ -638,7 +655,7 @@ const gcF=u=>u.k==='me'?String(gcTakipci('me').length):/^[\d.]+$/.test(u.f)?(+u.
 const gcG=u=>u.k==='me'?gcTakip('me').length:Math.max(u.g,gcTakip(u.k).length)-(gcS().cik?.[u.k]?1:0);
 const gcTus=k=>`<button class="btn ${gcTk(k)?'sec':''}" data-a="gcTakip" data-v="${esc(k)}">${gcTk(k)?'Takiptesin':'Takip et'}</button>`;
 let gcSnap={v:'',l:[]}; // liste açıkken takipten çıkarılan kişi hemen kaybolmasın
-const gcS=()=>{const g=S.gc??={like:{},kay:{},yor:{},post:[],gor:{},bir:{},sil:{}};if(!g.v2){g.v2=1;g.tak={'@kaeya.a':1,'@paimon':1,...g.tak};g.gor={}}return g};
+const gcS=()=>{const g=S.gc??={like:{},kay:{},yor:{},post:[],gor:{},bir:{},sil:{}};if(!g.v2){g.v2=1;g.tak={'@kaeya.a':1,'@paimon':1,...g.tak};g.gor={}}if(g.v2<2){g.v2=2;(g.tak??={})['@ayato']=1}return g};
 const gcAd=x=>String(x).toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u'})[c]).replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,'')||'kisi';
 const gcKey=c=>GK[c.kayit]?c.kayit:(c.name.startsWith('Niwa')||digits(c.num)==='05000000204')?'niwa':c.id;
 const gcU=k=>{if(k==='me')return {k,h:gcAd(S.owner),ad:S.owner,b:S.gc?.bio??'Takip etmeyin.',f:'9',g:8,av:avOwner()};if(GX[k])return {k,h:k.slice(1),...GX[k],av:`<span class="av" style="background-color:${COLORS[k.length%5]}${GX[k].foto?`;background-image:url(${GX[k].foto})`:''}">${GX[k].foto?'':GX[k].ad[0]}</span>`};const c=S.contacts.find(c=>gcKey(c)===k);return c&&{k,h:gcAd(c.name),ad:c.name,b:'',f:'1',g:0,...GK[k],c,av:av(c)}};
@@ -924,6 +941,7 @@ if(/iPhone|iPad/.test(navigator.userAgent))$('meta[name=viewport]').content+=',m
 addEventListener('resize',sigdir);sigdir();
 load().catch(()=>null).then(s=>{
  S=s||start();
+ if(!S.yuzler){if(!S.ownerPhoto)S.ownerPhoto='kisiler/scara.jpg';S.yuzler=1;setTimeout(()=>{const c=S.contacts.find(c=>gcKey(c)==='niwa');if(c&&!c.photo)c.photo='kisiler/niwa.svg';save();draw()})}
  if(!S.galeri){for(let i=1;i<=GALERI;i++)S.photos.push({id:'g'+i,src:`galeri/${i}.jpg`});S.galeri=GALERI;save()}
  if(!S.rehber){rehberKur();S.rehber=1;save()}
  if(S.rehber<2){REHBER2.forEach((r,i)=>S.contacts.push({id:uid(),num:'0500 000 02 0'+(i+1),photo:'',...r}));S.rehber=2;save()}
