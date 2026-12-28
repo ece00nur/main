@@ -17,8 +17,8 @@
   <main>
     <section class="ic metin">
       <h1>Gizlilik politikası</h1>
-      <p>Son güncelleme: 26 Aralık 2026</p>
-      <p>MelLedger, Ece Nur Arı tarafından üniversite ödevi olarak geliştirilen bir Windows uygulamasıdır. Kayıtların kendi bilgisayarında tutulur. Geliştiricinin kayıtlarını toplayan bir sunucusu yoktur.</p>
+      <p>Son güncelleme: 29 Aralık 2026</p>
+      <p>MelLedger, Ece Nur Arı tarafından üniversite ödevi olarak geliştirilen bir Windows uygulamasıdır. Kayıtların kendi bilgisayarında tutulur. Hesabının her bilgisayarda açılması için bir kopyası da bulutta saklanabilir. Bu sayfa sürüm 1.1.0 ve sonrası içindir.</p>
 
       <h2>Google ile giriş</h2>
       <p>Google ile giriş yapmayı seçersen uygulama Google'dan yalnızca şu bilgileri alır:</p>
@@ -27,29 +27,39 @@
         <li>E-posta adresin</li>
         <li>Google hesabının kimlik numarası</li>
       </ul>
-      <p>Bu bilgiler yalnızca hesabını açmak ve seni tanımak için kullanılır, bilgisayarındaki MelLedger veritabanına yazılır. Geliştiriciye gönderilmez, satılmaz, reklam için kullanılmaz ve başkalarıyla paylaşılmaz. Uygulama Gmail, Drive, takvim veya kişilerine erişmez, Google şifreni görmez.</p>
+      <p>Bu bilgiler yalnızca hesabını açmak ve seni tanımak için kullanılır. Bilgisayarındaki MelLedger veritabanına ve aşağıda anlatılan bulut hesabına yazılır. Satılmaz ve reklam için kullanılmaz. Uygulama Gmail, Drive, takvim veya kişilerine erişmez, Google şifreni görmez.</p>
       <p>Google ile giriş zorunlu değildir. E-posta ve şifreyle de hesap açabilirsin.</p>
+
+      <h2>Bulutta saklananlar</h2>
+      <p>Google ile girdiğinde eşitleme kendiliğinden açılır. E-posta ve şifreyle hesap açtığında da bulutta bir hesap oluşturulur, onay e-postasındaki bağlantıya tıklayınca eşitleme başlar. Bunun için Supabase adlı hizmetin Almanya'daki sunucusu kullanılır. Orada şunlar saklanır:</p>
+      <ul>
+        <li>Adın ve e-posta adresin, Google ile girdiysen Google profil bilgilerin</li>
+        <li>İşletmelerin, logoların, IBAN'ların, firmaların, faturaların, ödemelerin ve denetim kaydı</li>
+      </ul>
+      <p>Şifrenin kendisi gönderilmez, ondan üretilen başka bir değer gönderilir. Buluttaki kayıtları yalnızca senin hesabınla giriş yapan görebilir. Bulut hesabını geliştirici yönettiği için teknik olarak erişebilir, ama kayıtlarına bakmaz ve kimseyle paylaşmaz. Bağlantı şifrelidir.</p>
+      <p>Eşitlemeyi uygulamanın Ayarlar sayfasından istediğin zaman kapatabilir, buluttaki kayıtlarını da silebilirsin. Bilgisayarındaki kayıtların kalır.</p>
 
       <h2>Bilgisayarında saklananlar</h2>
       <p>Hesap bilgilerin, işletmelerin, firmaların, faturaların, ödemelerin ve denetim kaydı bilgisayarında, <code>%LOCALAPPDATA%\MelLedger</code> klasöründe durur. Şifren okunabilir biçimde saklanmaz. Sohbet botu ve dekont okuma da kendi bilgisayarında çalışır.</p>
 
       <h2>İnternet bağlantıları</h2>
-      <p>Uygulama şu durumlarda internete bağlanır. Bu bağlantılarda muhasebe kayıtların gönderilmez.</p>
+      <p>Uygulama şu durumlarda internete bağlanır. Muhasebe kayıtların yalnızca eşitleme açıksa, yalnızca Supabase'e gönderilir.</p>
       <ul>
         <li>Google ile giriş yaptığında Google'a</li>
+        <li>Hesabına girerken ve kayıtların eşitlenirken Supabase'e</li>
         <li>Yeni sürümü denetlerken, güncellemeyi veya botun modelini indirirken GitHub'a</li>
         <li>Ekrandaki yazı tipini yüklerken Google Fonts'a</li>
       </ul>
       <p>Bu site GitHub Pages üzerinde durur ve yazı tipini Google Fonts'tan yükler. GitHub ve Google, her web sitesinde olduğu gibi IP adresini görebilir. Sitede reklam veya ziyaretçi takibi yoktur.</p>
 
       <h2>Bilgilerini silmek</h2>
-      <p>Uygulamayı kaldırmak kayıtlarını silmez. Her şeyi silmek istersen uygulamayı kapatıp <code>%LOCALAPPDATA%\MelLedger</code> klasörünü sil. Bu işlem geri alınamaz. Uygulamanın Google hesabına erişimini <a href="https://myaccount.google.com/connections">Google hesabı bağlantıları</a> sayfasından kaldırabilirsin.</p>
+      <p>Uygulamayı kaldırmak kayıtlarını silmez. Her şeyi silmek istersen önce Ayarlar sayfasından buluttaki kayıtlarını sil, sonra uygulamayı kapatıp <code>%LOCALAPPDATA%\MelLedger</code> klasörünü sil. Bu işlem geri alınamaz. Buluttaki hesabının da (adın ve e-postan) silinmesi için aşağıdaki iletişim bölümünden yazabilirsin. Uygulamanın Google hesabına erişimini <a href="https://myaccount.google.com/connections">Google hesabı bağlantıları</a> sayfasından kaldırabilirsin.</p>
 
       <h2>İletişim</h2>
       <p>Soruların için <a href="https://melina.com.tr/#iletisim">melina.com.tr iletişim bölümünü</a> kullanabilirsin. Bu politika değişirse yeni hâli bu sayfada yayımlanır.</p>
 
       <h2 lang="en">Summary in English</h2>
-      <p lang="en">MelLedger is a Windows desktop accounting app. If you sign in with Google, it receives only your name, email address and Google account ID, uses them solely to sign you in, and stores them only on your own computer. This data is never sent to the developer, sold, used for advertising or shared with third parties. To delete it, remove the <code>%LOCALAPPDATA%\MelLedger</code> folder.</p>
+      <p lang="en">MelLedger is a Windows desktop accounting app. If you sign in with Google, it receives only your name, email address and Google account ID, and uses them solely to sign you in. Your account and accounting records are stored on your computer and, while sync is on, also on Supabase servers in Germany. The developer administers that service but does not look at or share your records. Data is never sold or used for advertising. You can turn sync off and delete the cloud records in Settings. To delete local data, remove the <code>%LOCALAPPDATA%\MelLedger</code> folder.</p>
     </section>
   </main>
   <footer><div class="ic"><img src="gorsel/logo-acik.svg" alt="MelLedger" width="144" height="30"><p>Üniversite ödevi olarak geliştirildi.</p></div></footer>

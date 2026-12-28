@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MelLedger | Windows için ön muhasebe</title>
-  <meta name="description" content="Fatura, ödeme ve cari hesap takibi. Kayıtların kendi bilgisayarında kalır, sohbet botu internetsiz çalışır.">
+  <meta name="description" content="Fatura, ödeme ve cari hesap takibi. Kayıtların internetsiz de elinin altında, sohbet botu kendi bilgisayarında çalışır.">
   <link rel="canonical" href="https://melina.com.tr/melledger/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://melina.com.tr/melledger/">
   <meta property="og:title" content="MelLedger | Windows için ön muhasebe">
-  <meta property="og:description" content="Fatura, ödeme ve cari hesap takibi. Kayıtların kendi bilgisayarında kalır.">
+  <meta property="og:description" content="Fatura, ödeme ve cari hesap takibi. Google ile gir, kayıtların her bilgisayarında aynı olsun.">
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
   <link rel="stylesheet" href="stil.css">
@@ -21,7 +21,7 @@
       <div class="acilis">
         <div>
           <h1>Kim sana borçlu, sen kime borçlusun, tek bakışta gör</h1>
-          <p>MelLedger; faturalarını, ödemelerini ve firma hesaplarını Windows bilgisayarında tutar. Kayıtların internete yüklenmez.</p>
+          <p>MelLedger; faturalarını, ödemelerini ve firma hesaplarını Windows bilgisayarında tutar. Google ile girersen aynı kayıtları öteki bilgisayarlarında da görürsün.</p>
           <a class="indir" id="indir" aria-disabled="true">Windows için indir</a>
           <p class="kucuk" id="surum">Sürüm bilgisi yükleniyor</p>
         </div>
@@ -38,6 +38,8 @@
         <li><h3>Dekont okuma</h3><p>Dekontun fotoğrafını veya PDF'ini seç, bilgiler forma dolsun. Sen onaylamadan kayıt eklenmez.</p></li>
         <li><h3>Sohbet botu</h3><p>"Örnek Yapı bize ne kadar borçlu?" diye sor. Bot kendi bilgisayarında, internetsiz çalışır.</p></li>
         <li><h3>Excel'den aktarma</h3><p>Fatura listeni toplu yükle. Hatalı satırlar nedeniyle birlikte gösterilir, kaydedilmez.</p></li>
+        <li><h3>Fatura yükleme</h3><p>e-Fatura dosyasını, PDF'ini veya fotoğrafını seç. Satış mı alış mı olduğu bulunur, sen onaylayınca kaydedilir.</p></li>
+        <li><h3>Her bilgisayarda aynı kayıtlar</h3><p>Aynı Google hesabıyla gir, işletmelerin orada da açılsın. İnternet yokken de çalışırsın.</p></li>
         <li><h3>Birden çok işletme</h3><p>Her işletmenin defteri ayrı dosyada durur, kayıtlar birbirine karışmaz.</p></li>
         <li><h3>Denetim kaydı</h3><p>Kim, neyi, ne zaman değiştirdi görebilirsin. Bu liste silinemez.</p></li>
       </ul>
@@ -55,7 +57,7 @@
           <ol>
             <li><strong>Dosyayı indir.</strong> İnen dosyanın adı MelLedger-Kurulum.exe.</li>
             <li><strong>Çift tıkla ve kur.</strong> Yönetici şifresi istemez.</li>
-            <li><strong>Hesabını oluştur.</strong> Hesap yalnızca o bilgisayarda durur. Verilen kurtarma kodunu sakla.</li>
+            <li><strong>Hesabını oluştur.</strong> Her bilgisayarda aynı kayıtları görmek için Google ile gir. E-postayla hesap açarsan verilen kurtarma kodunu sakla.</li>
             <li><strong>İstersen botu indir.</strong> Sohbet botu sayfasında "İndir"e bas. Bir kez 1,3 GB iner, yarıda kalırsa kaldığı yerden sürer.</li>
           </ol>
         </div>
@@ -65,7 +67,7 @@
             <div><dt>Windows</dt><dd>10 (1809 ve sonrası) veya 11, 64 bit</dd></div>
             <div><dt>Boş alan</dt><dd>300 MB, botla birlikte 2,5 GB</dd></div>
             <div><dt>Bellek</dt><dd>4 GB, bot için en az 6 GB</dd></div>
-            <div><dt>İnternet</dt><dd>Kurulum ve bot indirmesi için</dd></div>
+            <div><dt>İnternet</dt><dd>Kurulum, bot indirmesi ve eşitleme için</dd></div>
           </dl>
         </div>
       </div>
@@ -83,12 +85,12 @@
 
     <section class="ic" id="sorular">
       <h2>Sık sorulanlar</h2>
-      <details><summary>Kayıtlarım nerede duruyor?</summary><p>Kendi bilgisayarında, kullanıcı klasöründeki MelLedger klasöründe. Bir sunucuya gönderilmez.</p></details>
+      <details><summary>Kayıtlarım nerede duruyor?</summary><p>Kendi bilgisayarında, kullanıcı klasöründeki MelLedger klasöründe. Eşitleme açıksa bir kopyası Supabase adlı hizmetin Almanya'daki sunucusunda da durur. Eşitlemeyi Ayarlar'dan kapatabilir, buluttaki kopyayı silebilirsin.</p></details>
       <details><summary>Uygulamayı kaldırırsam kayıtlarım silinir mi?</summary><p>Hayır. Kaldırma yalnızca programı siler, kayıtlar klasörde kalır.</p></details>
-      <details><summary>Google ile giriş yapınca ne paylaşılıyor?</summary><p>Uygulama Google'dan yalnızca adını ve e-posta adresini alır. Faturaların ve ödemelerin Google'a gönderilmez. İstersen e-posta ve şifreyle de hesap açabilirsin.</p></details>
+      <details><summary>Google ile giriş yapınca ne paylaşılıyor?</summary><p>Uygulama Google'dan yalnızca adını, e-posta adresini ve hesap numaranı alır. Faturaların ve ödemelerin Google'a gönderilmez. İstersen e-posta ve şifreyle de hesap açabilirsin.</p></details>
       <details><summary>Bot olmadan kullanabilir miyim?</summary><p>Evet. Botu indirmesen de fatura, ödeme, dekont, rapor ve diğer bölümler çalışır.</p></details>
       <details><summary>Bot yanlış kayıt ekler mi?</summary><p>Bot kendi başına kayıt ekleyemez. Hazırladığı kartı kontrol edip sen onaylarsın.</p></details>
-      <details><summary>Telefonla eşitleniyor mu?</summary><p>Hayır, kayıtlar yalnızca bu bilgisayarda tutulur.</p></details>
+      <details><summary>Başka bilgisayarımda aynı kayıtları görebilir miyim?</summary><p>Evet, iki bilgisayarda da aynı Google hesabıyla gir. E-posta ve şifreyle açılan hesaplarda onay e-postası her adrese ulaşmayabilir, o zaman hesap yalnızca açıldığı bilgisayarda çalışır. Telefonla eşitleme yok.</p></details>
       <details><summary>E-fatura gönderebilir miyim?</summary><p>Hayır. MelLedger resmî belge düzenlemez, hesaplarını takip etmeni sağlar.</p></details>
     </section>
   </main>
