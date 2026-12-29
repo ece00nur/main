@@ -41,7 +41,7 @@ const ICERIK = {
   bolumler: [
     {
       id: "hakkimda", ad: "HAKKIMDA", ikon: "kalp",
-      giris: "Merhaba, ben Ece! Kullanıcı dostu ve işlevsel arayüzler tasarlamayı, onları özenli kodla hayata geçirmeyi seviyorum. Küçük detaylarda büyük fark yaratmaya inanıyorum.",
+      giris: "Merhaba, ben Ece!",
       kayitlar: [
         { baslik: "Frontend Geliştirici & UI/UX Tasarımcı", metin: "" },
         { baslik: "Yazılım Mühendisliği", tarih: "3. sınıf", metin: "İstiklal Bilim ve Teknoloji Üniversitesi" },
