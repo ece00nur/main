@@ -66,11 +66,6 @@ h1 .okuyucu { position: absolute; width: 1px; height: 1px; overflow: hidden; cli
 
 #oda { touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 .durum { pointer-events: none; }
-.soz { position: absolute; z-index: 3; left: 0; top: 0; max-width: min(260px, calc(100% - 16px)); padding: 3px 14px 6px; font: 22px/1.1 var(--yazi); text-align: center; color: var(--koyu); background: #fffaf2; border: 3px solid var(--koyu); box-shadow: 0 3px 0 #43294a33; pointer-events: none; transform: translate(-50%, -100%); }
-.soz:empty { display: none; }
-.soz::after { content: ""; position: absolute; left: calc(50% + var(--uc, 0px) - 6px); bottom: -9px; width: 12px; height: 9px; background: linear-gradient(var(--koyu), var(--koyu)) 0 0/3px 6px no-repeat, linear-gradient(var(--koyu), var(--koyu)) 100% 0/3px 6px no-repeat, linear-gradient(var(--koyu), var(--koyu)) 50% 100%/6px 3px no-repeat, linear-gradient(#fffaf2, #fffaf2) 50% 0/6px 6px no-repeat; }
-body:not(.hareketsiz) .soz.yeni { animation: soz-cik .22s steps(4); }
-@keyframes soz-cik { from { transform: translate(-50%, -70%) scale(.7); } }
 /* Klavyeyle gezenler için: yalnızca odaklanınca görünür */
 .dokun { position: absolute; z-index: 3; left: 24px; bottom: 80px; padding: 4px 12px 6px; font: 22px/1.1 var(--yazi); color: var(--koyu); background: var(--krem-acik); border: 3px solid var(--koyu); }
 .dokun:not(:focus-visible) { width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
@@ -266,7 +261,6 @@ dialog form { margin-top: 24px; padding: 0 4px; }
   .ust-kutu { font-size: 18px; }
   .ust-kutu time { font-size: 22px; }
   .isim { font-size: 16px; }
-  .soz { font-size: 20px; }
   .durum { font-size: 18px; padding: 2px 10px 3px; bottom: 10px; width: max-content; }
   #kutular { grid-template-columns: repeat(3, 1fr); }
   .kutu:nth-child(n+4) { border-top: 3px solid var(--koyu); }

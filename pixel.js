@@ -59,6 +59,7 @@ const Piksel = (() => {
     mutlu: { goz: "mutlu", agiz: "acik", yanak: 1 }, utangac: { goz: "mutlu", yanak: 1 }, siki: { goz: "siki", agiz: "o", yanak: 1 },
     kirpSol: { goz: "kirpSol", agiz: "acik" }, kirpSag: { goz: "kirpSag", agiz: "acik" }, dil: { goz: "kirpSag", agiz: "dil", yanak: 1 },
     saskin: { goz: "acik", agiz: "o", kas: -2 }, yildiz: { goz: "yildiz", agiz: "acik", yanak: 1, kas: -1 },
+    gulen: { agiz: "acik" }, utanBak: { bak: [1, 1], yanak: 1 },
     asagi: { bak: [0, 1] }, solaGulen: { bak: [-1, 0], agiz: "acik", yanak: 1 }, sagaGulen: { bak: [1, 0], agiz: "acik", yanak: 1 },
     solaMerak: { bak: [-1, 0], agiz: "o", kas: -2 }, sagaMerak: { bak: [1, 0], agiz: "o", kas: -2 },
   };
@@ -485,11 +486,17 @@ const Piksel = (() => {
     const fincanK = fincan(), kurbagaK = kurbaga(), yiginK = kitapYigini(), saksiK = saksi();
     // Dokunulan şeye göre kızın ifadeleri; aynı şeye tekrar dokununca sıradaki gelir
     const YUZLER = {
-      sac: ["utangac", "saskin", "mutlu"], papatya: ["yildiz"], goz: ["siki", "kirp"], agiz: ["dil", "saskin"], yuz: ["utangac", "mutlu", "saskin"],
+      sac: ["saskin", "utangac", "mutlu"], papatya: ["yildiz"], goz: ["kirp", "siki"], agiz: ["dil", "saskin"], yuz: ["utangac", "saskin", "mutlu"],
       kitap: ["asagi", "mutlu"], kedi: ["solaGulen"], kurbaga: ["solaGulen", "solaMerak"], fincan: ["mutlu", "sagaGulen"], raf: ["solaMerak", "yildiz"],
       pano: ["sagaGulen"], pencere: ["yildiz"], yigin: ["sagaMerak"], yiginSol: ["solaMerak"], bitki: ["sagaGulen"], bitkiSol: ["solaGulen"],
     };
     let tepki = null, sev = null, parcalar = [], sayac = {}, sonKalp = 0;
+    // Mimiklerin akışı: [bitiş ms, ifade]; listede olmayan ifade süresi boyunca aynı kalır
+    const AKIS = {
+      kirpSol: [[520, "kirpSol"], [800, "gulen"], [1250, "kirpSol"], [9e9, "gulen"]], kirpSag: [[520, "kirpSag"], [800, "gulen"], [1250, "kirpSag"], [9e9, "gulen"]],
+      saskin: [[1300, "saskin"], [1430, "kapali"], [9e9, "gulen"]], utangac: [[1000, "utanBak"], [9e9, "utangac"]], siki: [[1100, "siki"], [9e9, "utanBak"]],
+    };
+    const mimik = (yuz, gecen) => AKIS[yuz]?.find(([son]) => gecen < son)[1] ?? yuz;
     const suruyor = t => tepki && t >= tepki.bas && t < tepki.bas + tepki.sure;
     let arka, W, H, cx, D, olcek;
     function boyutla() {
@@ -523,9 +530,9 @@ const Piksel = (() => {
         const o = s && s.ad === ad;
         k.koy(c, x + (o && ad !== "kurbaga" ? Math.sin(gecen / 45) * 2 * sonum : 0), y - (o && ad === "kurbaga" ? Math.abs(Math.sin(gecen / 170)) * 14 * sonum : 0));
       }
-      const zipla = s && ["mutlu", "dil", "yildiz"].includes(s.yuz) ? Math.round(Math.abs(Math.sin(gecen / 130)) * 2 * sonum) : 0;
+      const zipla = s && ["mutlu", "dil", "yildiz"].includes(s.yuz) ? Math.round(Math.abs(Math.sin(gecen / 130)) * 2 * sonum) : s && s.yuz === "saskin" && gecen < 260 ? 3 : 0;
       const sallan = s && s.ad === "sac" ? Math.round(Math.sin(gecen / 70) * 1.4 * sonum) : 0;
-      k.koy(kiz(s ? s.yuz : t % 4200 > 4050 ? "kapali" : "normal"), cx - 52 + sallan, D - 114 - zipla);
+      k.koy(kiz(s ? mimik(s.yuz, gecen) : t % 4200 > 4050 ? "kapali" : "normal"), cx - 52 + sallan, D - 114 - zipla);
 
       // kedi: uyurken nefes alır, sevilince uyanıp mırlar
       const mir = sev && t >= sev.bas && t < sev.bit;
@@ -592,10 +599,10 @@ const Piksel = (() => {
       if (W > 560 && kutu(cx + 225, 0, 48, 74)) return "bitki";
       return null;
     }
-    // Dokunuşu işler; sayfaya hangi tepkinin nerede verildiğini söyler
+    // Dokunuşu işler; tepkinin kaç ms süreceğini döndürür (boş yere dokunulduysa 0)
     function dokun(x, y, t) {
       let ad = bul(x, y);
-      if (!ad) return null;
+      if (!ad) return 0;
       const taraf = ad === "gozSol" ? "kirpSol" : "kirpSag";
       if (ad.startsWith("goz")) ad = "goz";
       const n = sayac[ad] = (sayac[ad] ?? -1) + 1;
@@ -604,32 +611,30 @@ const Piksel = (() => {
       const sure = 2400;
       tepki = { ad, yuz, bas: t, sure };
       const PEMBE = ["#f08aa8", "#f8b4c6", "#e06a90"], ALTIN = ["#f4bd55", "#e58aa8", "#8d7fc4"];
-      let yer = [cx, D - 112];
       if (ad === "kedi") {
         const egim = Math.max(-2, Math.min(2, Math.round((x - (cx - 76)) / 8)));
         sev = sev && t < sev.bit ? { ...sev, bit: t + sure, egim } : { bas: t, bit: t + sure, egim };
         sac("kalp", 4, cx - 72, D - 38, t, PEMBE, { en: 34, ara: 220 }); sonKalp = t;
-        yer = [cx - 76, D - 44];
-      } else if (ad === "kurbaga") { yer = [cx - 128, D - 48]; sac("yildiz", 3, cx - 128, D - 30, t, ["#a4bd8e", "#f4bd55"], { en: 30 }); }
+      } else if (ad === "kurbaga") sac("yildiz", 3, cx - 128, D - 30, t, ["#a4bd8e", "#f4bd55"], { en: 30 });
       else if (ad === "papatya") sac("yaprak", 12, cx + 24, D - 86, t, ["#fffaf2", "#fffaf2", "#f4bd55"], { en: 14, hiz: 50, vy: -14, agir: 26, omur: 2200, ara: 30 });
       else if (ad === "yuz" || ad === "agiz") sac("kalp", 4, cx, D - 100, t, PEMBE, { en: 60 });
       else if (ad === "sac") sac("yildiz", 6, x, y, t, ALTIN, { en: 30 });
       else if (ad === "bitki" || ad === "bitkiSol") sac("yaprak", 9, x, y, t, ["#7f9f78", "#a4bd8e"], { en: 22, vy: -10, agir: 20, omur: 2000 });
       else if (ad === "pencere") { sac("kayan", 1, cx + 148, 50, t, ["#fff"], { en: 0, hiz: 0, vy: 26, dal: 0, omur: 900 }); const p = parcalar.at(-1); if (p) p.vx = 60; }
       else if (ad !== "fincan" && ad !== "goz") sac("yildiz", 5, x, y, t, ALTIN, { en: 22 });
-      return { ad, sira: n, sure, x: yer[0] * olcek, y: yer[1] * olcek };
+      return sure;
     }
     // Basılı tutup okşama: kedi mırlamaya devam eder
     function oksa(x, y, t) {
-      if (bul(x, y) !== "kedi") return false;
+      if (bul(x, y) !== "kedi") return 0;
       if (!sev || t >= sev.bit) return dokun(x, y, t);
       sev.bit = t + 1800; sev.egim = Math.max(-2, Math.min(2, Math.round((x - (cx - 76)) / 8)));
       if (tepki && tepki.ad === "kedi") tepki.sure = t - tepki.bas + 1800;
       if (t - sonKalp > 260) { sonKalp = t; sac("kalp", 1, x, Math.min(y, D - 30), t, [["#f08aa8", "#f8b4c6", "#e06a90"][Math.floor(t / 260) % 3]], { en: 10 }); }
-      return true;
+      return 1800;
     }
-    const yerler = () => ({ kedi: [cx - 74, D - 14], yuz: [cx, D - 46], selam: [cx * olcek, (D - 112) * olcek] });
-    return { boyutla, ciz, dokun, oksa, bul, yerler };
+    const yerler = () => ({ kedi: [cx - 74, D - 14], yuz: [cx, D - 46] });
+    return { boyutla, ciz, dokun, oksa, yerler };
   }
   function pirilti(k, x, y, renk, evre) {
     const u = [1, 2, 4, 2][evre];
