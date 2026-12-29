@@ -13,6 +13,27 @@ const ICERIK = {
     { ad: "ENERJİ", deger: 3 },
   ],
 
+  // Odadaki karaktere ve eşyalara dokununca çıkan sözler. Aynı şeye tekrar dokununca sıradaki söz gelir.
+  tepkiler: {
+    selam: ["Bana ya da kediye dokunsana!"],
+    yuz: ["Hihi, yanaklarım!", "Çok tatlısın!", "Aa, bana mı dokundun?"],
+    goz: ["Ay, gözüm!", "Göz kırptım!"],
+    agiz: ["Bleee!", "Oo!"],
+    sac: ["Saçlarımı mı sevdin?", "Aa, buklelerim!", "Kıvır kıvır!"],
+    papatya: ["Papatyam!"],
+    kitap: ["Şşt, ders çalışıyorum.", "Mola mı versem?"],
+    kedi: ["Mırrr...", "Miyav!", "Mır mır...", "Biraz daha sev!"],
+    kurbaga: ["Vrak!", "Vrak vrak!"],
+    fincan: ["Mis gibi koktu!", "Bir yudum daha."],
+    raf: ["Hangisini okusam?", "Ne çok kitap!"],
+    pano: ["Yapacak çok şey var!"],
+    pencere: ["Yıldız kaydı, dilek tut!"],
+    yigin: ["Devrilmesin!"],
+    yiginSol: ["Devrilmesin!"],
+    bitki: ["Sulama zamanı!"],
+    bitkiSol: ["Sulama zamanı!"],
+  },
+
   // Spotify'da playlist > Paylaş > "Bağlantıyı kopyala" ile aldığın linki tırnakların arasına yapıştır.
   // Playlist, albüm ya da tek şarkı olabilir. Boş kalırsa ya da Spotify açılmazsa aşağıdaki melodiler çalar.
   spotify: "https://open.spotify.com/playlist/7FIrB2NM9ttTjVWd55GxWM",

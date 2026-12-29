@@ -102,13 +102,59 @@ let hareketli = depo.al("hareket", !matchMedia("(prefers-reduced-motion: reduce)
 let baslangicta = true, sonKare = 0;
 document.body.classList.toggle("hareketsiz", !hareketli);
 const ciz = t => (baslangicta ? manzara : oda).ciz(t);
-function boyutla() { manzara.boyutla(); oda.boyutla(); ciz(0); }
+function boyutla() { manzara.boyutla(); oda.boyutla(); ciz(performance.now()); }
 addEventListener("resize", boyutla);
 function kare(t) {
   if (hareketli && t - sonKare > (baslangicta ? 45 : 80)) { sonKare = t; ciz(t); }
   requestAnimationFrame(kare);
 }
 boyutla(); requestAnimationFrame(kare);
+
+/* ---------- ODADA DOKUNMA ---------- */
+const odaTuval = $("#oda"), balon = $("#balon");
+let balonZaman, sonDokunma = 0;
+function balonGoster(metin, x, y, sure) {
+  if (!metin) return;
+  balon.textContent = metin;
+  // Sayfanın kenarından taşmasın, ucu yine konuşanı göstersin
+  const g = odaTuval.parentElement.clientWidth, yari = balon.offsetWidth / 2 + 8;
+  const hedef = odaTuval.offsetLeft + x, sol = Math.max(yari, Math.min(g - yari, hedef));
+  balon.style.left = sol + "px";
+  balon.style.top = odaTuval.offsetTop + y - 8 + "px";
+  balon.style.setProperty("--uc", Math.max(16 - yari, Math.min(yari - 28, hedef - sol)) + "px");
+  balon.classList.remove("yeni"); void balon.offsetWidth; balon.classList.add("yeni");
+  balonKapat(sure);
+}
+function balonKapat(sure) {
+  clearTimeout(balonZaman);
+  balonZaman = setTimeout(() => { balon.textContent = ""; if (!hareketli && !baslangicta) ciz(performance.now()); }, sure);
+}
+function odaTepki(x, y) {
+  const t = performance.now(), s = oda.dokun(x, y, t);
+  if (!s) return;
+  const sozler = ICERIK.tepkiler?.[s.ad] || [];
+  balonGoster(sozler[s.sira % sozler.length], s.x, s.y, s.sure);
+  depo.koy("dokundu", true);
+  if (!hareketli) ciz(t + 400);
+}
+const odaNokta = e => {
+  const k = odaTuval.getBoundingClientRect();
+  return [(e.clientX - k.left) * odaTuval.width / k.width, (e.clientY - k.top) * odaTuval.height / k.height];
+};
+odaTuval.addEventListener("click", e => { if (performance.now() - sonDokunma > 250) odaTepki(...odaNokta(e)); });
+odaTuval.addEventListener("pointermove", e => {
+  if (!e.buttons) return;
+  const [x, y] = odaNokta(e);
+  if (oda.bul(x, y) !== "kedi") return;
+  sonDokunma = performance.now();
+  if (!balon.textContent) odaTepki(x, y);
+  else { oda.oksa(x, y, sonDokunma); balonKapat(1800); }
+});
+document.querySelectorAll("[data-dokun]").forEach(b => b.onclick = () => odaTepki(...oda.yerler()[b.dataset.dokun]));
+function odaSelam() {
+  if (depo.al("dokundu", false)) return;
+  setTimeout(() => { if (!baslangicta && !balon.textContent) balonGoster(ICERIK.tepkiler?.selam?.[0], ...oda.yerler().selam, 5000); }, 1200);
+}
 
 /* ---------- EKRAN GEÇİŞİ ---------- */
 function ekran(bas) {
@@ -118,6 +164,8 @@ function ekran(bas) {
   $("#ana").inert = bas;
   scrollTo(0, 0);
   boyutla();
+  balon.textContent = "";
+  if (!bas) odaSelam();
 }
 function basla(id) {
   bolumAc(id);

@@ -53,7 +53,17 @@ const Piksel = (() => {
   }
 
   /* ---------- KARAKTER ---------- */
-  function karakter(gozKapali) {
+  // goz: acik, kapali, mutlu, siki, kirpSol, kirpSag, yildiz | agiz: gulus, acik, o, dil | bak: [-1 sol / 1 sağ, 1 aşağı]
+  const IFADELER = {
+    normal: {}, kapali: { goz: "kapali" },
+    mutlu: { goz: "mutlu", agiz: "acik", yanak: 1 }, utangac: { goz: "mutlu", yanak: 1 }, siki: { goz: "siki", agiz: "o", yanak: 1 },
+    kirpSol: { goz: "kirpSol", agiz: "acik" }, kirpSag: { goz: "kirpSag", agiz: "acik" }, dil: { goz: "kirpSag", agiz: "dil", yanak: 1 },
+    saskin: { goz: "acik", agiz: "o", kas: -2 }, yildiz: { goz: "yildiz", agiz: "acik", yanak: 1, kas: -1 },
+    asagi: { bak: [0, 1] }, solaGulen: { bak: [-1, 0], agiz: "acik", yanak: 1 }, sagaGulen: { bak: [1, 0], agiz: "acik", yanak: 1 },
+    solaMerak: { bak: [-1, 0], agiz: "o", kas: -2 }, sagaMerak: { bak: [1, 0], agiz: "o", kas: -2 },
+  };
+  function karakter(ad) {
+    const { goz = "acik", agiz = "gulus", yanak = 0, kas = 0, bak = [0, 0] } = IFADELER[ad];
     const k = katman(104, 118), x0 = 52;
     const SAC = "#5e2c42", SAC_K = "#411d35", SAC_KK = "#2c1427", SAC_A = "#8f4463", SAC_P = "#c07a9c";
     const TEN = "#f6d3ae", TEN_G = "#e8b48e", TEN_K = "#d3957a";
@@ -118,23 +128,38 @@ const Piksel = (() => {
     // kocaman, ışıltılı gözler
     ayna((X, yon) => {
       const g = 33; // gözün dış kenarı
-      yan(X, yon, g + 3, 43, 5, 1, SAC_K);
-      if (gozKapali) {
-        yan(X, yon, g + 2, 54, 8, 2, KOYU); yan(X, yon, g + 1, 56, 2, 2, KOYU); yan(X, yon, g + 9, 56, 2, 2, KOYU);
-      } else {
-        yan(X, yon, g, 49, 11, 12, "#fffaf4");
-        yan(X, yon, g + 2, 48, 9, 14, "#3b2230");
-        yan(X, yon, g + 3, 55, 7, 6, "#8c5238"); yan(X, yon, g + 4, 58, 5, 3, "#d08d58");
-        yan(X, yon, g + 5, 52, 3, 5, "#2a1724");
-        yan(X, yon, g + 2, 46, 7, 2, KOYU); yan(X, yon, g, 47, 11, 2, KOYU); yan(X, yon, g - 1, 49, 2, 2, KOYU); yan(X, yon, g - 2, 50, 1, 1, KOYU);
-        yan(X, yon, g + 2, 61, 1, 1, TEN); yan(X, yon, g + 10, 61, 1, 1, TEN);
-      }
+      const tur = goz === "kirpSol" ? (yon > 0 ? "mutlu" : "acik") : goz === "kirpSag" ? (yon > 0 ? "acik" : "mutlu") : goz;
+      const p = (x, y, w, h, renk) => yan(X, yon, g + x, y, w, h, renk);
+      p(3, 43 + kas, 5, 1, SAC_K);
+      if (tur === "kapali") { p(2, 54, 8, 2, KOYU); p(1, 56, 2, 2, KOYU); p(9, 56, 2, 2, KOYU); return; }
+      if (tur === "mutlu") { p(3, 52, 5, 2, KOYU); p(1, 54, 3, 2, KOYU); p(7, 54, 3, 2, KOYU); p(0, 56, 2, 2, KOYU); p(9, 56, 2, 2, KOYU); return; }
+      if (tur === "siki") { for (let i = 0; i < 4; i++) { p(1 + i * 2, 50 + i, 3, 2, KOYU); p(1 + i * 2, 57 - i, 3, 2, KOYU); } return; }
+      p(0, 49, 11, 12, "#fffaf4");
+      // bakılan yöne kayan iris: ayna olduğu için sol ve sağ göz ayrı hesaplanır
+      const kay = bak[0] === -yon ? -2 : 0;
+      p(2 + kay, 48, 9, 14, "#3b2230"); p(3 + kay, 55, 7, 6, "#8c5238"); p(4 + kay, 58, 5, 3, "#d08d58"); p(5 + kay, 52, 3, 5, "#2a1724");
+      p(2, 61, 1, 1, TEN); p(10, 61, 1, 1, TEN);
+      const kapak = bak[1] ? 4 : 0;
+      if (kapak) p(0, 46, 11, kapak + 1, TEN);
+      p(2, 46 + kapak, 7, 2, KOYU); p(0, 47 + kapak, 11, 2, KOYU); p(-1, 49 + kapak, 2, 2, KOYU); p(-2, 50 + kapak, 1, 1, KOYU);
+      const sx = (yon > 0 ? 36 + kay : 61 - kay);
+      if (tur === "yildiz") k.r(sx + 1, 51, 2, 8, "#ffe9a0").r(sx - 2, 54, 8, 2, "#ffe9a0").r(sx, 53, 4, 4, "#ffe9a0").r(sx + 1, 54, 2, 2, "#fff").r(sx + 4, 58, 2, 2, "#fff");
+      else k.r(sx, 50 + kapak, 4, 4 - kapak / 2, "#fff").r(sx + 5, 57, 2, 2, "#fff");
     });
-    if (!gozKapali) for (const x of [36, 61]) k.r(x, 50, 4, 4, "#fff").r(x + 5, 57, 2, 2, "#fff");
 
-    // pembe yanaklar ve minik gülümseme
-    for (const x of [30, 66]) k.r(x + 1, 63, 6, 1, "#f5a9a0").r(x, 64, 8, 2, "#f5a9a0").r(x + 1, 66, 6, 1, "#f5a9a0").r(x + 2, 64, 1, 2, "#fbd0c4").r(x + 5, 64, 1, 2, "#fbd0c4");
-    k.r(48, 65, 1, 2, "#8a3a48").r(55, 65, 1, 2, "#8a3a48").r(49, 67, 6, 1, "#8a3a48").r(50, 68, 4, 1, "#e77f8f");
+    // pembe yanaklar
+    for (const x of [30, 66]) {
+      if (yanak) k.r(x, 62, 8, 1, "#f39a98").r(x - 1, 63, 10, 4, "#f08a90").r(x, 67, 8, 1, "#f39a98").r(x + 1, 64, 1, 2, "#fbd0c4").r(x + 4, 64, 1, 2, "#fbd0c4").r(x + 7, 64, 1, 2, "#fbd0c4");
+      else k.r(x + 1, 63, 6, 1, "#f5a9a0").r(x, 64, 8, 2, "#f5a9a0").r(x + 1, 66, 6, 1, "#f5a9a0").r(x + 2, 64, 1, 2, "#fbd0c4").r(x + 5, 64, 1, 2, "#fbd0c4");
+    }
+    const DUDAK = "#8a3a48";
+    if (agiz === "acik") k.r(47, 64, 10, 2, DUDAK).r(48, 66, 8, 2, DUDAK).r(49, 68, 6, 1, DUDAK).r(50, 69, 4, 1, DUDAK).r(49, 65, 6, 1, "#fffaf4").r(50, 67, 4, 2, "#f08a98");
+    else if (agiz === "o") k.r(50, 65, 4, 5, DUDAK).r(49, 66, 6, 3, DUDAK).r(51, 67, 2, 2, "#e77f8f");
+    else {
+      k.r(48, 65, 1, 2, DUDAK).r(55, 65, 1, 2, DUDAK).r(49, 67, 6, 1, DUDAK);
+      if (agiz === "dil") k.r(50, 67, 5, 4, "#f08a98").r(51, 71, 3, 1, "#f08a98").r(52, 68, 1, 2, "#d0607a");
+      else k.r(50, 68, 4, 1, "#e77f8f");
+    }
 
     // masadaki açık kitap
     for (let y = 101; y < 118; y++) {
@@ -156,14 +181,70 @@ const Piksel = (() => {
   }
 
   /* ---------- EŞYALAR ---------- */
-  function kedi() {
-    const k = katman(48, 28), B = "#fff4e4", G = "#dcc3bd";
-    k.e(29, 17, 16, 10, B).e(14, 16, 10, 8, B);
-    k.r(6, 6, 3, 5, B).r(8, 5, 1, 4, B).r(19, 6, 3, 5, B).r(7, 8, 1, 2, "#ef9fb4").r(20, 8, 1, 2, "#ef9fb4");
-    k.e(36, 11, 6, 3, "#e8b98d").e(18, 10, 3, 2, "#e8b98d");
-    k.r(20, 25, 22, 2, G).e(38, 24, 8, 2, B);
-    k.r(8, 16, 4, 1, KOYU).r(16, 16, 4, 1, KOYU).r(13, 18, 2, 1, "#d9738f").r(12, 19, 1, 1, KOYU).r(15, 19, 1, 1, KOYU);
-    return k.cevre();
+  const KEDI = { K: "#fff6ea", G: "#efd9cc", GK: "#cfa9a4", T: "#f0b782", TA: "#f8cf9f", TK: "#cc8757", P: "#f4a5b8" };
+  function kediKafa(ifade) {
+    const k = katman(36, 30), { K, G, T, TA, TK, P } = KEDI;
+    // kulaklar
+    for (let i = 0; i < 9; i++) {
+      const w = 2 + Math.round(i * .95);
+      k.r(5, 2 + i, w, 1, T).r(31 - w, 2 + i, w, 1, K);
+      if (i > 2 && i < 8) k.r(7, 2 + i, w - 4, 1, P).r(33 - w, 2 + i, w - 4, 1, P);
+    }
+    // tombul yanaklı kafa
+    k.e(18, 16, 13, 10, K).e(18, 19, 15, 8, K);
+    k.g.globalCompositeOperation = "source-atop";
+    k.r(4, 24, 28, 1, G).r(3, 25, 30, 4, G);
+    k.e(9, 9, 8, 7, T).e(8, 7, 5, 3, TA).e(28, 7, 4, 3, "#a9808a");
+    k.r(17, 6, 1, 4, TK).r(14, 6, 1, 3, TK).r(20, 6, 1, 3, G).r(3, 14, 4, 1, TK).r(4, 17, 3, 1, TK);
+    k.g.globalCompositeOperation = "source-over";
+    // gözler
+    for (const x of [9, 22]) {
+      if (ifade === "acik") k.r(x, 14, 5, 6, KOYU).r(x + 1, 13, 3, 8, KOYU).r(x + 1, 17, 3, 3, "#7fae86").r(x + 1, 14, 2, 2, "#fff").r(x + 3, 18, 1, 1, "#fff");
+      else if (ifade === "mutlu") k.r(x + 1, 15, 3, 1, KOYU).r(x, 16, 2, 1, KOYU).r(x + 3, 16, 2, 1, KOYU).r(x - 1, 17, 1, 1, KOYU).r(x + 5, 17, 1, 1, KOYU);
+      else k.r(x - 1, 16, 1, 1, KOYU).r(x + 5, 16, 1, 1, KOYU).r(x, 17, 1, 1, KOYU).r(x + 4, 17, 1, 1, KOYU).r(x + 1, 18, 3, 1, KOYU);
+    }
+    // burun, ağız, yanak
+    k.r(16, 19, 4, 1, "#e0788f").r(17, 20, 2, 1, "#e0788f").r(14, 21, 1, 1, KOYU).r(21, 21, 1, 1, KOYU).r(15, 22, 2, 1, KOYU).r(19, 22, 2, 1, KOYU).r(17, 21, 2, 1, KOYU);
+    if (ifade === "mutlu") k.r(17, 23, 2, 2, "#f08a98");
+    const y = ifade === "uyku" ? "#f8c6c0" : "#f39aa6";
+    k.r(6, 20, 4, 2, y).r(26, 20, 4, 2, y);
+    k.cevre();
+    k.r(1, 18, 4, 1, "#a9808a").r(2, 21, 3, 1, "#a9808a").r(31, 18, 4, 1, "#a9808a").r(31, 21, 3, 1, "#a9808a");
+    return k;
+  }
+  // ifade: uyku, acik, mutlu | kuyruk: -1..1 | egim: kafanın yaslandığı yön | pati: hamur yoğuran pati
+  function kedi(ifade, kuyruk = 0, egim = 0, pati = 0) {
+    const k = katman(66, 46), { K, G, GK, T, TA, TK } = KEDI, uyku = ifade === "uyku";
+    // arkadan kıvrılan kuyruk
+    if (!uyku) for (let i = 0; i <= 26; i++) {
+      const t = i / 26, x = 54 + Math.sin(t * 2.6) * 6 + kuyruk * t * t * 4, y = 34 - t * 24;
+      k.e(x, y, 3.2, 3, i > 20 ? K : i % 8 > 5 ? TK : T);
+    }
+    // yuvarlak gövde
+    k.e(38, 31, 21, 13, K).r(20, 38, 38, 5, K);
+    k.g.globalCompositeOperation = "source-atop";
+    k.e(46, 21, 11, 6, T).e(45, 19, 8, 2, TA);
+    for (const x of [40, 45, 50]) k.r(x, 17, 2, 7, TK).r(x + 1, 24, 1, 2, TK);
+    k.e(26, 21, 4, 3, "#a9808a");
+    k.r(16, 41, 46, 3, G).e(60, 34, 4, 8, G);
+    // arka bacağın kıvrımı
+    for (let i = 0; i <= 20; i++) { const a = Math.PI * (1.08 + i / 20 * .8); k.r(49 + Math.cos(a) * 8, 38 + Math.sin(a) * 8, 1, 1, GK); }
+    k.g.globalCompositeOperation = "source-over";
+    if (uyku) for (let i = 0; i <= 26; i++) {
+      const t = i / 26;
+      k.e(59 - t * 24, 37 + Math.sin(t * 2.4) * 5, 3, 2.6, i > 21 ? K : i % 8 > 5 ? TK : T);
+    }
+    k.cevre();
+    // ön patiler
+    [[15, pati > 0 ? -2 : 0], [26, pati < 0 ? -2 : 0]].forEach(([x, dy]) => {
+      const p = katman(13, 9);
+      p.e(6, 4, 5, 3, K).r(2, 6, 9, 1, G).r(4, 5, 1, 2, GK).r(7, 5, 1, 2, GK);
+      k.koy(p.cevre(), x, 36 + dy);
+    });
+    // mor tasma ve kalpli künye
+    k.koy(kediKafa(ifade), 4 + egim, uyku ? 11 : 7);
+    if (!uyku) k.r(15 + egim, 36, 14, 2, "#8d6fc0").r(20 + egim, 37, 2, 2, "#f4bd55").r(22 + egim, 37, 2, 2, "#f4bd55").r(21 + egim, 39, 2, 1, "#f4bd55");
+    return k;
   }
   function fincan() {
     const k = katman(32, 26);
@@ -397,8 +478,19 @@ const Piksel = (() => {
 
   /* ---------- ODA ---------- */
   function Oda(tuval) {
-    const k = firca(tuval), acik = karakter(false), kapali = karakter(true);
-    const kediK = kedi(), fincanK = fincan();
+    const k = firca(tuval), onbellek = {};
+    const al = (ad, yap) => onbellek[ad] ||= yap();
+    const kiz = ad => al("kiz-" + ad, () => karakter(ad));
+    const kediAl = (i, q, e, p) => al(["kedi", i, q, e, p].join(), () => kedi(i, q, e, p));
+    const fincanK = fincan(), kurbagaK = kurbaga(), yiginK = kitapYigini(), saksiK = saksi();
+    // Dokunulan şeye göre kızın ifadeleri; aynı şeye tekrar dokununca sıradaki gelir
+    const YUZLER = {
+      sac: ["utangac", "saskin", "mutlu"], papatya: ["yildiz"], goz: ["siki", "kirp"], agiz: ["dil", "saskin"], yuz: ["utangac", "mutlu", "saskin"],
+      kitap: ["asagi", "mutlu"], kedi: ["solaGulen"], kurbaga: ["solaGulen", "solaMerak"], fincan: ["mutlu", "sagaGulen"], raf: ["solaMerak", "yildiz"],
+      pano: ["sagaGulen"], pencere: ["yildiz"], yigin: ["sagaMerak"], yiginSol: ["solaMerak"], bitki: ["sagaGulen"], bitkiSol: ["solaGulen"],
+    };
+    let tepki = null, sev = null, parcalar = [], sayac = {}, sonKalp = 0;
+    const suruyor = t => tepki && t >= tepki.bas && t < tepki.bas + tepki.sure;
     let arka, W, H, cx, D, olcek;
     function boyutla() {
       const vw = tuval.parentElement.clientWidth;
@@ -418,25 +510,126 @@ const Piksel = (() => {
       arka.r(0, D, W, H - D, "#8b6896").r(0, D, W, 1, KOYU).r(0, D + 1, W, 3, "#b892bd").r(0, H - 3, W, 3, KOYU);
       const z = rastgele(31);
       for (let i = 0; i < W / 7; i++) arka.r(z() * W, D + 6 + z() * 15, 6 + z() * 16, 1, "#77557f");
-      arka.koy(kurbaga(), cx - 146, D - 28).koy(kitapYigini(), cx + 96, D - 18);
-      arka.koy(saksi(), cx + 150, D - 38).koy(kitapYigini(), cx - 202, D - 18);
-      if (W > 560) arka.koy(askiliCicek(), cx + 225, 0).koy(saksi(), cx - 262, D - 38);
+      if (W > 560) arka.koy(askiliCicek(), cx + 225, 0);
     }
+    // Masadaki oynak eşyalar: [ad, çizim, x, y]
+    const esyalar = () => [["kurbaga", kurbagaK, cx - 146, D - 28], ["yigin", yiginK, cx + 96, D - 18], ["bitki", saksiK, cx + 150, D - 38], ["yiginSol", yiginK, cx - 202, D - 18],
+      ...(W > 560 ? [["bitkiSol", saksiK, cx - 262, D - 38]] : [])];
+
     function ciz(t) {
       k.koy(arka, 0, 0);
-      const goz = t % 4200 > 4050;
-      k.koy(goz ? kapali : acik, cx - 52, D - 114);
-      const nefes = Math.floor(t / 900) % 2;
-      k.koy(kediK, cx - 88, D - 20 + nefes);
+      const s = suruyor(t) ? tepki : null, gecen = s ? t - s.bas : 0, sonum = s ? Math.max(0, 1 - gecen / 900) : 0;
+      for (const [ad, c, x, y] of esyalar()) {
+        const o = s && s.ad === ad;
+        k.koy(c, x + (o && ad !== "kurbaga" ? Math.sin(gecen / 45) * 2 * sonum : 0), y - (o && ad === "kurbaga" ? Math.abs(Math.sin(gecen / 170)) * 14 * sonum : 0));
+      }
+      const zipla = s && ["mutlu", "dil", "yildiz"].includes(s.yuz) ? Math.round(Math.abs(Math.sin(gecen / 130)) * 2 * sonum) : 0;
+      const sallan = s && s.ad === "sac" ? Math.round(Math.sin(gecen / 70) * 1.4 * sonum) : 0;
+      k.koy(kiz(s ? s.yuz : t % 4200 > 4050 ? "kapali" : "normal"), cx - 52 + sallan, D - 114 - zipla);
+
+      // kedi: uyurken nefes alır, sevilince uyanıp mırlar
+      const mir = sev && t >= sev.bas && t < sev.bit;
+      if (mir) {
+        const yeni = t - sev.bas < 380, q = Math.round(Math.sin(t / 210));
+        k.koy(kediAl(yeni ? "acik" : "mutlu", q, yeni ? 0 : sev.egim, yeni ? 0 : Math.floor(t / 320) % 2 ? 1 : -1), cx - 98, D - 38 - (yeni ? 2 : Math.floor(t / 160) % 2));
+      } else {
+        const nefes = Math.floor(t / 900) % 2;
+        k.koy(kediAl("uyku", 0, 0, 0), cx - 98, D - 38 + nefes);
+        const z = t % 5200;
+        for (let i = 0; i < 2; i++) { const q = z - i * 700; if (q > 0 && q < 2200) zzz(cx - 92 - q / 260 - i * 2, D - 33 - q / 130, i); }
+      }
       k.koy(fincanK, cx + 44, D - 16);
       for (let i = 0; i < 12; i++) {
         const y = i + Math.floor(t / 120) % 4;
         k.r(cx + 53 + Math.sin(i / 2 + t / 500) * 2, D - 19 - y, 2, 1, "#fffaf0");
         k.r(cx + 60 + Math.sin(i / 2 + 2 + t / 500) * 2, D - 20 - y, 1, 1, "#fffaf0");
       }
+      if (s && s.ad === "fincan") kalp(k, Math.round(cx + 52 + Math.sin(gecen / 200) * 2), Math.round(D - 24 - gecen / 90), "#f39ab4");
+      parcalar = parcalar.filter(p => t < p.bas + p.omur);
+      for (const p of parcalar) {
+        const g = (t - p.bas) / 1000;
+        if (g < 0) continue;
+        const x = Math.round(p.x + p.vx * g + Math.sin(g * 5 + p.faz) * p.dal), y = Math.round(p.y + p.vy * g + p.agir * g * g);
+        if (p.tur === "kalp") { if (g < p.omur / 1400) kalp(k, x - 3, y - 3, p.renk); else k.r(x - 1, y - 1, 1, 1, p.renk).r(x + 1, y - 1, 1, 1, p.renk).r(x - 1, y, 3, 1, p.renk).r(x, y + 1, 1, 1, p.renk); }
+        else if (p.tur === "yildiz") pirilti(k, x, y, p.renk, Math.floor(t / 90 + p.faz) % 4);
+        else if (p.tur === "kayan") { for (let i = 0; i < 9; i++) k.r(x - i, y - i * .5, i ? 1 : 2, i ? 1 : 2, i < 3 ? "#fff" : "#fbe8a8"); }
+        else k.r(x, y, 2, 1, p.renk).r(x + (Math.floor(g * 6) % 2), y + 1, 2, 1, p.renk);
+      }
       [[-34, 14, "#e58aa8"], [44, 20, "#8d7fc4"], [52, 96, "#e58aa8"], [128, 40, "#8fb3a0"]].forEach(([x, y, r], i) => pirilti(k, cx + x, y, r, Math.floor(t / 350 + i * 1.7) % 4));
     }
-    return { boyutla, ciz };
+    function zzz(x, y, buyuk) {
+      const b = 3 + buyuk;
+      k.r(x, y, b, 1, "#7d6bb0").r(x, y + b - 1, b, 1, "#7d6bb0");
+      for (let i = 1; i < b - 1; i++) k.r(x + b - 1 - i, y + i, 1, 1, "#7d6bb0");
+    }
+    function sac(tur, adet, x, y, t, renkler, o = {}) {
+      for (let i = 0; i < adet && parcalar.length < 60; i++) parcalar.push({
+        tur, x: x + (Math.random() - .5) * (o.en ?? 16), y: y + (Math.random() - .5) * 6, vx: (Math.random() - .5) * (o.hiz ?? 18), vy: (o.vy ?? -20) * (.7 + Math.random() * .6),
+        agir: o.agir ?? 0, dal: o.dal ?? 2, faz: Math.random() * 6, bas: t + i * (o.ara ?? 90), omur: o.omur ?? 1500, renk: renkler[i % renkler.length],
+      });
+    }
+    // Tuvalin (x, y) pikselinde ne var?
+    function bul(x, y) {
+      const ic = (c, a, b) => { const i = Math.floor(x - a), j = Math.floor(y - b); return i >= 0 && j >= 0 && i < c.c.width && j < c.c.height && c.g.getImageData(i, j, 1, 1).data[3] > 0; };
+      const kutu = (a, b, w, h) => x >= a && x < a + w && y >= b && y < b + h;
+      if (ic(kediAl("uyku", 0, 0, 0), cx - 98, D - 38) || kutu(cx - 94, D - 32, 58, 36)) return "kedi";
+      if (kutu(cx + 44, D - 24, 32, 34)) return "fincan";
+      if (ic(kiz("normal"), cx - 52, D - 114)) {
+        const a = x - cx + 52, b = y - D + 114;
+        const in_ = (x1, y1, x2, y2) => a >= x1 && a <= x2 && b >= y1 && b <= y2;
+        if (in_(69, 23, 83, 37)) return "papatya";
+        if (in_(31, 46, 45, 61)) return "gozSol";
+        if (in_(58, 46, 72, 61)) return "gozSag";
+        if (in_(46, 63, 57, 71)) return "agiz";
+        if (((a - 52) / 25) ** 2 + ((b - 58) / 17) ** 2 <= 1 || in_(45, 74, 58, 83)) return "yuz";
+        return in_(27, 83, 77, 118) || b > 100 ? "kitap" : "sac";
+      }
+      const e = esyalar().find(([, c, a, b]) => kutu(a, b, c.c.width, c.c.height));
+      if (e) return e[0];
+      if (kutu(cx - 100, 19, 106, 127)) return "raf";
+      if (kutu(cx + 56, 30, 66, 66)) return "pano";
+      if (kutu(cx + 138, 42, 72, 62)) return "pencere";
+      if (W > 560 && kutu(cx + 225, 0, 48, 74)) return "bitki";
+      return null;
+    }
+    // Dokunuşu işler; sayfaya hangi tepkinin nerede verildiğini söyler
+    function dokun(x, y, t) {
+      let ad = bul(x, y);
+      if (!ad) return null;
+      const taraf = ad === "gozSol" ? "kirpSol" : "kirpSag";
+      if (ad.startsWith("goz")) ad = "goz";
+      const n = sayac[ad] = (sayac[ad] ?? -1) + 1;
+      let yuz = YUZLER[ad][n % YUZLER[ad].length];
+      if (yuz === "kirp") yuz = taraf;
+      const sure = 2400;
+      tepki = { ad, yuz, bas: t, sure };
+      const PEMBE = ["#f08aa8", "#f8b4c6", "#e06a90"], ALTIN = ["#f4bd55", "#e58aa8", "#8d7fc4"];
+      let yer = [cx, D - 112];
+      if (ad === "kedi") {
+        const egim = Math.max(-2, Math.min(2, Math.round((x - (cx - 76)) / 8)));
+        sev = sev && t < sev.bit ? { ...sev, bit: t + sure, egim } : { bas: t, bit: t + sure, egim };
+        sac("kalp", 4, cx - 72, D - 38, t, PEMBE, { en: 34, ara: 220 }); sonKalp = t;
+        yer = [cx - 76, D - 44];
+      } else if (ad === "kurbaga") { yer = [cx - 128, D - 48]; sac("yildiz", 3, cx - 128, D - 30, t, ["#a4bd8e", "#f4bd55"], { en: 30 }); }
+      else if (ad === "papatya") sac("yaprak", 12, cx + 24, D - 86, t, ["#fffaf2", "#fffaf2", "#f4bd55"], { en: 14, hiz: 50, vy: -14, agir: 26, omur: 2200, ara: 30 });
+      else if (ad === "yuz" || ad === "agiz") sac("kalp", 4, cx, D - 100, t, PEMBE, { en: 60 });
+      else if (ad === "sac") sac("yildiz", 6, x, y, t, ALTIN, { en: 30 });
+      else if (ad === "bitki" || ad === "bitkiSol") sac("yaprak", 9, x, y, t, ["#7f9f78", "#a4bd8e"], { en: 22, vy: -10, agir: 20, omur: 2000 });
+      else if (ad === "pencere") { sac("kayan", 1, cx + 148, 50, t, ["#fff"], { en: 0, hiz: 0, vy: 26, dal: 0, omur: 900 }); const p = parcalar.at(-1); if (p) p.vx = 60; }
+      else if (ad !== "fincan" && ad !== "goz") sac("yildiz", 5, x, y, t, ALTIN, { en: 22 });
+      return { ad, sira: n, sure, x: yer[0] * olcek, y: yer[1] * olcek };
+    }
+    // Basılı tutup okşama: kedi mırlamaya devam eder
+    function oksa(x, y, t) {
+      if (bul(x, y) !== "kedi") return false;
+      if (!sev || t >= sev.bit) return dokun(x, y, t);
+      sev.bit = t + 1800; sev.egim = Math.max(-2, Math.min(2, Math.round((x - (cx - 76)) / 8)));
+      if (tepki && tepki.ad === "kedi") tepki.sure = t - tepki.bas + 1800;
+      if (t - sonKalp > 260) { sonKalp = t; sac("kalp", 1, x, Math.min(y, D - 30), t, [["#f08aa8", "#f8b4c6", "#e06a90"][Math.floor(t / 260) % 3]], { en: 10 }); }
+      return true;
+    }
+    const yerler = () => ({ kedi: [cx - 74, D - 14], yuz: [cx, D - 46], selam: [cx * olcek, (D - 112) * olcek] });
+    return { boyutla, ciz, dokun, oksa, bul, yerler };
   }
   function pirilti(k, x, y, renk, evre) {
     const u = [1, 2, 4, 2][evre];
