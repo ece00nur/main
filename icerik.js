@@ -50,7 +50,7 @@ const ICERIK = {
     },
     {
       id: "projeler", ad: "PROJELER", ikon: "bilgisayar",
-      giris: "Fikirden gerçeğe dönüşen, sevgiyle kodladığım bazı işler.",
+      giris: "",
       kayitlar: [
         { baslik: "Flying Birds", metin: "Karakter seçimiyle oynanan, skor takibi ve liderlik tablosu içeren tarayıcı tabanlı bir atlama oyunu.",
           etiketler: ["HTML5 Canvas", "JavaScript", "Oyun Geliştirme"], link: "https://melina.com.tr/flyingbirds/" },
