@@ -66,6 +66,7 @@ const belgeAlani = (() => {
       is.append(dugme("Çerçeve değiştir", () => { b.cerceve = (b.cerceve + 1) % CERCEVE.length; ciz(); kaydet(); }));
       is.append(dugme("Sil", () => {
         if (b.resim && !confirm("Bu belge sayfadan silinsin mi?")) return;
+        if (b.resim && !b.resim.startsWith("data:")) depo.koy("silinenBelgeler", [...depo.al("silinenBelgeler", []), b.resim]);
         belgeler = belgeler.filter(x => x !== b); ciz(); kaydet();
       }));
       dis.append(is);
@@ -100,6 +101,12 @@ const belgeAlani = (() => {
     (async () => {
       const kayit = duzenle ? await Yukleme.oku("belgeler") : null;
       belgeler = kayit || (window.BELGELER || []).map(b => ({ ...b }));
+      // Dosyaya sonradan eklenen belgeler, tarayıcıda kayıt olsa da görünsün
+      if (kayit) {
+        const silinen = depo.al("silinenBelgeler", []);
+        const yeni = (window.BELGELER || []).filter(b => !b.resim.startsWith("data:") && !silinen.includes(b.resim) && !belgeler.some(x => x.resim === b.resim));
+        belgeler = [...yeni.map(b => ({ ...b })), ...belgeler];
+      }
       if (duzenle && !kayit) while (belgeler.length < 4) belgeler.push(bos(belgeler.length));
       ciz();
     })();

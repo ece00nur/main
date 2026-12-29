@@ -55,21 +55,30 @@ const Piksel = (() => {
   /* ---------- KARAKTER ---------- */
   function karakter(gozKapali) {
     const k = katman(104, 118), x0 = 52;
-    const SAC = "#80503a", SAC_K = "#5b3529", SAC_KK = "#432a2c", SAC_A = "#b27a52", SAC_P = "#e2b48a";
+    const SAC = "#5e2c42", SAC_K = "#411d35", SAC_KK = "#2c1427", SAC_A = "#8f4463", SAC_P = "#c07a9c";
     const TEN = "#f6d3ae", TEN_G = "#e8b48e", TEN_K = "#d3957a";
     const KAZAK = "#f0a3bb", KAZAK_K = "#d27a9a", KAZAK_A = "#f9c3d2";
     const ayna = f => { f(x => x, 1); f(x => 103 - x, -1); };
     const yan = (X, yon, x, y, w, h, renk) => k.r(yon > 0 ? X(x) : X(x + w - 1), y, w, h, renk);
 
-    // arkadaki uzun saç, uçları dışa kıvrık
-    k.e(x0, 37, 34, 33, SAC_K).r(18, 37, 68, 46, SAC_K).r(24, 80, 56, 24, SAC_K);
-    ayna((X, yon) => {
-      for (let y = 70; y < 116; y++) {
-        const t = (y - 70) / 46, dis = 18 - Math.sin(t * Math.PI * .75) * 9, ic = 34 - t * 10;
-        yan(X, yon, Math.round(dis), y, Math.max(1, Math.round(ic - dis)), 1, SAC);
-        yan(X, yon, Math.round(dis + (ic - dis) * .62), y, 2, 1, SAC_K);
-        if (y > 80 && y < 100) yan(X, yon, Math.round(dis) + 2, y, 1, 1, SAC_A);
+    // sarmal lüle: aşağı doğru dönen, ucu incelen tek tutam
+    const lule = (x, y1, y2, gen, faz, yon = 1, kok = 0) => {
+      for (let y = y1; y < y2; y++) {
+        const p = ((y + faz) % 10) / 10, uc = Math.min(1, (y2 - y) / 7);
+        const yari = gen / 2 * (.78 + .3 * Math.sin(Math.PI * p)) * (.35 + .65 * uc) * (kok ? Math.min(1, .2 + (y - y1) / kok) : 1);
+        const m = x + Math.sin((y + faz) / 10 * Math.PI) * 1.6 * yon + (kok ? Math.max(0, 1 - (y - y1) / kok) * 7 * (x < x0 ? 1 : -1) : 0), a = Math.round(m - yari), b = Math.round(m + yari);
+        for (let i = a; i <= b; i++) {
+          const u = (i - a) / Math.max(1, b - a), d = (p + (yon > 0 ? u : 1 - u) * .5 + 1) % 1;
+          k.r(i, y, 1, 1, i === a || i === b ? SAC_KK : d < .12 ? SAC_KK : d < .3 ? SAC_K : d < .52 ? SAC : d < .68 ? SAC_A : SAC);
+        }
       }
+    };
+
+    // arkadaki kabarık saç ve uzun lüleler
+    k.e(x0, 38, 35, 31, SAC_K).r(20, 38, 64, 38, SAC_K);
+    ayna((X, yon) => {
+      const f = yon > 0 ? 0 : 4;
+      lule(X(28), 60, 100, 9, 3 + f, yon); lule(X(13), 30, 76, 9, 1 + f, yon, 18); lule(X(20), 38, 97, 10, 6 + f, yon);
     });
 
     // boyun ve kazak
@@ -86,38 +95,30 @@ const Piksel = (() => {
       if (y > 72) k.r(x0 - w, y, w * 2, 1, TEN_G);
     }
 
-    // parçalı kâkül: [x, alt sınır]
-    const uc = [[18, 74], [26, 70], [28, 50], [34, 46], [39, 36], [43, 42], [51, 51], [57, 43], [62, 35], [67, 43], [74, 49], [77, 70], [86, 74]];
-    for (let x = 19; x < 85; x++) {
-      const i = uc.findIndex(p => p[0] > x), [xa, ya] = uc[i - 1], [xb, yb] = uc[i];
-      const alt = Math.round(ya + (yb - ya) * (x - xa) / (xb - xa));
-      const ust = Math.round(37 - 32 * Math.sqrt(Math.max(0, 1 - ((x - x0 + .5) / 33) ** 2)));
-      k.r(x, ust, 1, alt - ust, SAC).r(x, alt - 1, 1, 2, SAC_KK);
-      if (x > 27 && x < 77) k.r(x, alt + 1, 1, 2, TEN_G);
+    // tepe: dalgalı kenar, ayrıktan inen kıvrımlı teller
+    for (let y = 6; y < 40; y++) {
+      const w = 35 * Math.sqrt(Math.max(0, 1 - ((y - 38) / 32) ** 2)), d = Math.sin(y / 1.9) * 1.2;
+      if (y < 31) k.r(x0 - w - d, y, w * 2 + d * 2, 1, SAC);
+      else k.r(x0 - w - d, y, 14, 1, SAC).r(x0 + w + d - 14, y, 14, 1, SAC);
     }
-    // yanakları saran iki tutam
-    ayna((X, yon) => {
-      for (let y = 46; y < 92; y++) {
-        const w = y < 78 ? 9 : Math.max(1, 9 - Math.round((y - 78) * .6));
-        yan(X, yon, 19, y, w, 1, SAC);
-        yan(X, yon, 19 + w, y, 1, 1, SAC_KK);
-        if (y > 50 && y < 76) yan(X, yon, 21, y, 1, 1, SAC_A);
-      }
-    });
-    // saç telleri ve parlama
-    k.cizgi(39, 26, 39, 35, SAC_K).cizgi(62, 25, 62, 34, SAC_K).cizgi(46, 30, 49, 42, SAC_K).cizgi(30, 32, 28, 44, SAC_K).cizgi(74, 32, 76, 44, SAC_K);
-    for (let x = 26; x < 79; x++) {
-      const y = Math.round(18 + ((x - x0) / 10) ** 2 * 1.1);
-      if (![39, 40, 55, 56, 66, 67].includes(x)) k.r(x, y, 1, 3, SAC_A);
-      if (x > 30 && x < 38 || x > 42 && x < 47) k.r(x, y, 1, 2, SAC_P);
+    for (let x = 29; x < 76; x++) k.r(x, 38, 1, 5, TEN_G);
+    // kâkül: kısa lüleler
+    [[52, 38, 4], [45, 40, 1], [59, 40, 8], [38, 42, 6], [66, 42, 3], [31, 46, 2], [73, 46, 7]].forEach(([x, y, f]) => lule(x, 25, y, 9, f, x < x0 ? 1 : -1));
+    for (let n = -6; n <= 6; n++) for (let i = 0; i <= 40; i++) {
+      const t = i / 40, x = 48 + n * 6.2 * Math.pow(t, .55) + (n > 0 ? t * 2 : 0) + Math.sin(t * 13 + n) * 1.4, y = 8 + t * (21 + Math.abs(n) * 1.6);
+      if (Math.abs(x - x0) > 33 * Math.sqrt(Math.max(0, 1 - ((y - 38) / 32) ** 2))) continue;
+      k.r(x, y, 1, 1, SAC_K);
+      if (t > .3 && t < .72) k.r(x + 2, y, 2, 1, t > .4 && t < .55 && Math.abs(n) < 5 ? SAC_P : SAC_A);
     }
+    // yanaklara düşen lüleler
+    ayna((X, yon) => { lule(X(24), 38, 81, 9, yon > 0 ? 5 : 1, yon); });
     // çiçek toka
     k.r(74, 24, 4, 11, "#fffaf2").r(70, 28, 12, 4, "#fffaf2").r(72, 26, 8, 8, "#fffaf2").r(74, 28, 4, 4, "#f4bd55");
 
     // kocaman, ışıltılı gözler
     ayna((X, yon) => {
       const g = 33; // gözün dış kenarı
-      yan(X, yon, g + 2, 41, 5, 1, SAC_K); yan(X, yon, g + 1, 42, 2, 1, SAC_K);
+      yan(X, yon, g + 3, 43, 5, 1, SAC_K);
       if (gozKapali) {
         yan(X, yon, g + 2, 54, 8, 2, KOYU); yan(X, yon, g + 1, 56, 2, 2, KOYU); yan(X, yon, g + 9, 56, 2, 2, KOYU);
       } else {
@@ -196,7 +197,7 @@ const Piksel = (() => {
     const w = 104, k = katman(w + 2, 128), z = rastgele(77);
     k.r(1, 1, w, 126, "#a8705a").r(1, 1, w, 3, "#c98f6f");
     [[7, 36], [48, 36], [89, 36]].forEach(([y, h], s) => {
-      k.r(6, y, w - 10, h, "#5d3a4c");
+      k.r(6, y, w - 10, h, "#8f6577");
       if (s === 0) {
         rafKitap(k, 8, y + 8, 24, 28, z);
         k.r(35, y + 33, 14, 3, "#8a5a45").r(41, y + 28, 2, 5, "#8a5a45").e(42, y + 19, 10, 10, "#8fb3c9");
