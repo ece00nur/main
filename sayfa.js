@@ -65,7 +65,7 @@ function bolumAc(id) {
     }
     ust.append(baslik);
     if (k.tarih) ust.append(el("span", "", k.tarih));
-    li.append(ust, el("p", "", k.metin));
+    li.append(ust, ...(k.metin ? [el("p", "", k.metin)] : []));
     if (k.etiketler) {
       const e = el("div", "etiketler");
       e.append(...k.etiketler.map(x => el("span", "", x)));

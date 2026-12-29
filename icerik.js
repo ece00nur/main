@@ -43,7 +43,7 @@ const ICERIK = {
       id: "hakkimda", ad: "HAKKIMDA", ikon: "kalp",
       giris: "Merhaba, ben Ece! Kullanıcı dostu ve işlevsel arayüzler tasarlamayı, onları özenli kodla hayata geçirmeyi seviyorum. Küçük detaylarda büyük fark yaratmaya inanıyorum.",
       kayitlar: [
-        { baslik: "Frontend Geliştirici & UI/UX Tasarımcı", metin: "Kod yazarım, tasarım yaparım, problem çözerim." },
+        { baslik: "Frontend Geliştirici & UI/UX Tasarımcı", metin: "" },
         { baslik: "Yazılım Mühendisliği", tarih: "3. sınıf", metin: "İstiklal Bilim ve Teknoloji Üniversitesi" },
         { baslik: "Kahramanmaraş, Türkiye", metin: "Yeni projelere, stajlara ve iş birliklerine her zaman açığım." },
       ],
