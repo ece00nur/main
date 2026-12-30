@@ -63,7 +63,13 @@ const ICERIK = {
         { baslik: "MelDownloader", metin: "Instagram, YouTube, TikTok, Twitter/X ve Pinterest videolarını tek tıkla indiren, FFmpeg dahil kendi kendine yeterli bir Windows masaüstü uygulaması.",
           etiketler: ["Python", "FastAPI", "Masaüstü Uygulaması"], link: "https://melina.com.tr/meldownloader/", gorsel: "projeler/meldownloader.webp" },
         { baslik: "MelWeather", metin: "Galaksi temalı, cam (glassmorphism) tasarımlı bir hava durumu uygulaması. Kullanıcılar o anki havayla birlikte fotoğraf paylaşır, paylaşımlar herkese canlı görünür.",
-          etiketler: ["Kotlin", "Jetpack Compose", "Firebase", "Android"] },
+          etiketler: ["Kotlin", "Jetpack Compose", "Firebase", "Android"],
+          ekranlar: [
+            { resim: "projeler/melweather-giris.webp", ad: "Giriş" },
+            { resim: "projeler/melweather-ana-ekran.webp", ad: "Ana ekran" },
+            { resim: "projeler/melweather-anlar.webp", ad: "Paylaşımlar" },
+            { resim: "projeler/melweather-widget.webp", ad: "Widget" },
+          ] },
       ],
     },
     {

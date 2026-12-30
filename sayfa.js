@@ -78,6 +78,17 @@ function bolumAc(id) {
       d.append(el("span", "", "○○○"), i);
       li.append(d);
     }
+    // Telefon uygulamaları: yan yana dikey ekranlar
+    if (k.ekranlar) {
+      const g = el("div", "telefonlar");
+      for (const e of k.ekranlar) {
+        const d = Yukleme.dugme("", () => Yukleme.buyut(e.resim, `${k.baslik} · ${e.ad}`), "telefon"), i = el("img");
+        i.loading = "lazy"; i.src = e.resim; i.alt = `${k.baslik} ekran görüntüsü`;
+        d.append(i, el("span", "", e.ad));
+        g.append(d);
+      }
+      li.append(g);
+    }
     liste.append(li);
   }
   $("#icerik").replaceChildren(el("h2", "", b.ad), el("p", "giris", b.giris), ...(b.fotokartlar ? [fotoKlasoru()] : []), liste, ...(b.belgeler ? [belgeAlani()] : []));

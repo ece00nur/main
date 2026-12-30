@@ -127,6 +127,11 @@ h3 a { color: var(--pembe-koyu); }
 .ekran-resmi span { display: block; padding: 1px 8px 3px; font: 18px/1.1 var(--yazi); color: var(--lacivert); background: var(--seker); border-bottom: 3px solid var(--koyu); }
 .ekran-resmi img { display: block; width: 100%; aspect-ratio: 1.95; object-fit: cover; object-position: top; }
 .ekran-resmi:hover { transform: translateY(-2px); }
+.telefonlar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+.telefon { min-width: 0; padding: 0; color: inherit; background: none; border: 0; }
+.telefon img { display: block; width: 100%; aspect-ratio: 9 / 19.8; object-fit: cover; object-position: top; border: 3px solid var(--koyu); border-width: 12px 3px; outline: 3px solid var(--seker); background: var(--koyu); }
+.telefon span { display: block; margin-top: 8px; font: 20px/1.1 var(--yazi); }
+.telefon:hover { transform: translateY(-2px); }
 .etiketler span { padding: 0 8px 2px; font-size: 19px; background: var(--krem-acik); border: 2px solid var(--koyu); }
 footer { display: flex; gap: 24px; margin-top: 28px; }
 .duz { background: none; border: 0; padding: 4px 0; text-decoration: underline; text-underline-offset: 4px; }
@@ -213,7 +218,7 @@ textarea.belge-ad, input.belge-tarih { border-bottom: 2px dotted var(--yazi-renk
 .belge-bos small { font-size: 20px; }
 .ustunde .belge-cerceve { filter: brightness(.94); }
 .belge .kart-islem { margin-top: 10px; }
-@media (max-width: 560px) { .belgeler { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .belgeler { grid-template-columns: 1fr; } .telefonlar { grid-template-columns: 1fr 1fr; gap: 16px 18px; } }
 
 /* YORUMLAR */
 .yorum { position: fixed; right: 20px; bottom: 0; z-index: 5; width: min(320px, calc(100vw - 24px)); background: var(--pembe-acik); border: 3px solid var(--koyu); border-bottom: 0; font-size: 20px; }
