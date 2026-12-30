@@ -53,7 +53,13 @@ const belgeAlani = (() => {
       d.setAttribute("aria-label", `${b.ad || "Belge"}: büyüt`);
       i.src = b.resim; i.alt = b.ad || "Belge";
       d.append(i);
-      ic.append(d, alan(b, "ad", "Belgenin adı", 60, 2), alan(b, "tarih", "Kurum, tarih", 40));
+      ic.append(d, alan(b, "ad", "Belgenin adı", 60, 2), alan(b, "tarih", "Kurum, tarih", 60));
+      if (/^https?:/.test(b.link || "")) {
+        const a = el("a", "belge-link", "Belgeyi doğrula");
+        a.href = b.link; a.target = "_blank"; a.rel = "noopener";
+        a.setAttribute("aria-label", `${b.ad || "Belge"}: resmî sitede doğrula`);
+        ic.append(a);
+      }
     } else {
       const d = dugme("", () => sec(b), "belge-bos"), s = el("span", "belge-ikonlar");
       s.append(...["parsomen", "ask", "kilic"].map(x => Yukleme.tuval(Piksel.cikartma(x))));

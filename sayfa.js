@@ -71,6 +71,13 @@ function bolumAc(id) {
       e.append(...k.etiketler.map(x => el("span", "", x)));
       li.append(e);
     }
+    if (k.gorsel) {
+      const d = Yukleme.dugme("", () => Yukleme.buyut(k.gorsel, k.baslik), "ekran-resmi"), i = el("img");
+      d.setAttribute("aria-label", `${k.baslik} ekran görüntüsü: büyüt`);
+      i.loading = "lazy"; i.src = k.gorsel; i.alt = `${k.baslik} ekran görüntüsü`;
+      d.append(el("span", "", "○○○"), i);
+      li.append(d);
+    }
     liste.append(li);
   }
   $("#icerik").replaceChildren(el("h2", "", b.ad), el("p", "giris", b.giris), ...(b.fotokartlar ? [fotoKlasoru()] : []), liste, ...(b.belgeler ? [belgeAlani()] : []));

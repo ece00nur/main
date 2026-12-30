@@ -123,6 +123,10 @@ h3 { font-size: 27px; line-height: 1.2; font-weight: 400; }
 h3 a { color: var(--pembe-koyu); }
 .kayit-ust span { color: var(--pembe-koyu); flex: none; }
 .etiketler { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ekran-resmi { display: block; width: 100%; margin-top: 14px; padding: 0; text-align: left; background: var(--krem-acik); border: 3px solid var(--koyu); box-shadow: 0 4px 0 #43294a26; }
+.ekran-resmi span { display: block; padding: 1px 8px 3px; font: 18px/1.1 var(--yazi); color: var(--lacivert); background: var(--seker); border-bottom: 3px solid var(--koyu); }
+.ekran-resmi img { display: block; width: 100%; aspect-ratio: 1.95; object-fit: cover; object-position: top; }
+.ekran-resmi:hover { transform: translateY(-2px); }
 .etiketler span { padding: 0 8px 2px; font-size: 19px; background: var(--krem-acik); border: 2px solid var(--koyu); }
 footer { display: flex; gap: 24px; margin-top: 28px; }
 .duz { background: none; border: 0; padding: 4px 0; text-decoration: underline; text-underline-offset: 4px; }
@@ -187,7 +191,8 @@ input.kart-yazi { border-bottom-color: var(--cer); }
 .belge-alani { margin-top: 36px; }
 .ara-baslik { font: 17px/1.5 var(--baslik); margin-bottom: 18px; }
 .belgeler { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; }
-.belge { min-width: 0; }
+.belge { min-width: 0; display: flex; flex-direction: column; }
+.belge-cerceve { flex: 1; }
 .belge-cerceve { --yazi-renk: #4b51c4; display: flex; flex-direction: column; min-height: 306px; border: 36px solid transparent; border-image-slice: 48 fill; border-image-width: 36px; border-image-repeat: round; }
 .belge-cerceve.dantel { --yazi-renk: #7f4fa8; }
 .belge-cerceve.gece { --yazi-renk: #343a86; }
@@ -198,6 +203,7 @@ input.kart-yazi { border-bottom-color: var(--cer); }
 .belge-ad, .belge-tarih { width: 100%; padding: 0; text-align: center; color: var(--yazi-renk); background: none; border: 0; resize: none; overflow-wrap: anywhere; }
 .belge-ad { margin-top: 10px; font-size: 24px; line-height: 1.05; }
 .belge-tarih { margin-top: 2px; font-size: 19px; line-height: 1.3; }
+.belge-link { align-self: center; margin-top: 6px; font-size: 20px; line-height: 1.2; color: var(--yazi-renk); }
 textarea.belge-ad, input.belge-tarih { border-bottom: 2px dotted var(--yazi-renk); }
 .belge-bos { flex: 1; display: grid; place-content: center; justify-items: center; gap: 8px; width: 100%; padding: 0; color: var(--yazi-renk); background: none; border: 0; }
 .belge-ikonlar { display: flex; gap: 10px; margin-bottom: 8px; }
